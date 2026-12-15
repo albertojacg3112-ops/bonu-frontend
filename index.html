@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<!-- BONU v9.9.3-FIX-VER-TODOS 2026-12-15 (base v9.9.3-FASTSALES): BUG GRAVE corregido pide Alberto — al dar «Ver todos» en Flash y en ForeverLand se veían LOS MISMOS productos. Causa: openSection calculaba el filtro de Flash antes de revisar la sección pedida (con 4+ Flash, TODAS las secciones mostraban Flash). Ahora cada sección muestra SOLO lo suyo: Flash = sus exclusivos <$120; ForeverLand = PUROS juguetes de niños y niñas (mismo filtro __esJugueteNinos del slider de la home, <$250); demás secciones = su tipo exacto. También se quitó el fallback de Flash que metía todo el catálogo por precio. -->
 <!-- BONU v9.7-HERO-SEGURO 2026-12-14 (base v9.6-FLASH-VISIBLE, misma semilla Flash y mismo filtro ForeverLand; corrige el mapa de copias del hero con los 10 ids actuales + carpeta hero-local/ + sonda de actualizacion): [SEED-FLASH] 33 productos Flash REALES de CJ embebidos en la pagina (slider visible SIEMPRE, con o sin cuota) cubriendo TODA la lista de Alberto (tecnologia, audifonos, celulares, relojes, cocina, bano, lentes, ropa hombre/mujer, abrigos, ropa interior, estantes, cuchillos, cucharas...). [FOREVERLAND-LIMPIO] filtro de juguetes de niños en el navegador: lo que se colo no se muestra. Hero y voz: subir las carpetas hero-reserva/ y bunito-voz/. Basado en v9.5: ForeverLand SOLO juguetes de niños y niñas (el backend filtra por nombre y BORRA al arrancar lo que se coló: pastas de limpiar, sets de uñas, adornos, llaveros, juguetes de gatos...). Flash con la lista COMPLETA de Alberto (celulares, smart watch, audifonos, gadget de baño, ropa interior, abrigos, estantes, cuchillos, cucharas...) y el slide visible desde 2 productos (antes 4, por eso no se veía). el slide FLASH ya NO regala cashback ni acepta saldo BonüGift (regalo:false + sinCashback:true) y su ganancia mínima es 50% (sin el ajuste del 5%). ForeverLand: slider de juguetes debajo de Flash, ahora con el RANGO NUEVO de Alberto: $0.30 USD de costo → $250 MXN de precio final (antes $120), hasta 500 juguetes llenándose de 100 en 100, con la fórmula del dueño (costo +100% + envío real). -->
 <!-- BONU v9.9.3-FASTSALES 2026-12-15: MIÉRCOLES AMARILLOS — el botón amarillo "Fast Sales" del header abre la sección exclusiva SOLO los miércoles (hora CDMX): tecnología, gym, herramientas, gadgets, audífonos, ropa, calzados, celulares, bocinas, casa, maquillajes, belleza, fajas, medias, calcetas, ropa interior H/M, carteras, bolsas de mujer, bolsas deportivas, planchas, secadoras y rizadoras de cabello, freidoras de aire, licuadoras, pantalones, pans deportivo, ropa de niño, accesorios de auto, estantes y jardín — TODO debajo de $700 MXN con la fórmula del dueño (precio + 100% de ganancia + envío). Fuera de miércoles: ni sección, ni carrito, ni compra (el backend también rechaza el pedido). Base v9.9: llenador de categorías con presupuesto de lecturas. -->
 <!-- BONU v8.9-FLASH 2026-12-11: slider ⚡ FLASH al PRINCIPIO de la página de inicio (los primeros productos que se ven) + sección FLASH exclusiva con 200 productos especiales (100 AliExpress + 100 CJ, todos menores a $120 MXN con la fórmula de siempre, variados por categoría) + v8.8-LIMPIEZA (guardián: sin repetidos, categoría correcta, sin imágenes genéricas) -->
@@ -11454,12 +11455,37 @@ setInterval(function() {
 window.openSection = function(section) {
   /* [FASTSALES v9.9.3] Miércoles Amarillos: SOLO el miércoles, con sus propios productos */
   if (section === 'FastSales') { window.fastSalesAbrirSeccion(); return; }
-  /* [FLASH-PRIMERO 2026-12-11] la sección FLASH muestra SUS 200 exclusivos, variados
-     por categoría y TODOS menores a $120 MXN (regla de la casa); si la búsqueda
-     todavía no los trae, cae al orden por precio de siempre */
-  const __flashReal = productos.filter(p => p.tipo === 'Flash' && (parseFloat(p.precioFinal)||0) < 120);
-  const results = __flashReal.length >= 4 ? variarPorCategoria(__flashReal)
-    : (section === 'Flash' ? [...productos].sort((a,b)=>a.precioFinal-b.precioFinal) : productos.filter(p => p.tipo === section));
+  /* [FIX-VER-TODOS 2026-12-15] BUG GRAVE corregido (pide Alberto): antes el filtro
+     de Flash se calculaba ANTES de revisar la sección pedida, así que cuando había
+     4+ productos Flash, TODAS las secciones (ForeverLand incluida) mostraban los
+     mismos productos Flash al dar «Ver todos». Ahora CADA sección muestra SOLO
+     SUS productos:
+       · Flash          → sus exclusivos tipo='Flash' menores a $120 MXN, variados
+                          por categoría (jamás productos que no sean Flash; si aún
+                          no cargan, se ve «Sin productos» y no un relleno ajeno).
+       · ForeverLand    → PUROS JUGUETES de niños y niñas (misma regla del slider
+                          de la home: tipo='ForeverLand' que pruebe ser juguete por
+                          nombre + juguetes viejos del catálogo, <$250 MXN). Jamás
+                          Flash ni productos de otras secciones.
+       · Otras          → solo tipo exacto (Ofertas, Promociones, Top, Chic…). */
+  let results;
+  if (section === 'Flash') {
+    /* [FLASH-PRIMERO 2026-12-11] la sección FLASH muestra SUS exclusivos variados
+       por categoría y TODOS menores a $120 MXN (regla de la casa). El fallback
+       viejo «todo el catálogo por precio» se elimina: metía productos que NO
+       son Flash dentro de Flash (misma clase de bug que reportó Alberto). */
+    results = variarPorCategoria(productos.filter(p => p.tipo === 'Flash' && (parseFloat(p.precioFinal)||0) < 120));
+  } else if (section === 'ForeverLand') {
+    /* [FOREVERLAND-LIMPIO] filtro doble en el navegador (copia del slider de la
+       home v9.5): el nombre DEBE probar ser juguete de niños y niñas — misma regla
+       __esJugueteNinos del backend. Lo que se coló NO se muestra. */
+    const __esJug = window.__esJugueteNinos || function () { return true; };
+    results = variarPorCategoria(productos.filter(p =>
+      (p.tipo === 'ForeverLand' ? __esJug(p.nombre) : (p.tipo !== 'Flash' && String(p.categoria||'').toLowerCase() === 'juguetes' && __esJug(p.nombre))) &&
+      (parseFloat(p.precioFinal)||0) > 0 && (parseFloat(p.precioFinal)||0) < 250));
+  } else {
+    results = productos.filter(p => p.tipo === section);
+  }
   const icons = { Ofertas:'🔥', Promociones:'🌟', Especiales:'💻', Top:'🏆', Chic:'💖', Galante:'👔', Flash:'⚡', ForeverLand:'🧸', SuperBonü:'⭐' };
   document.getElementById('sp-grid').innerHTML = results.length ? results.map(p => cardHTML(p)).join('') : '<div class="col-span-4 text-center py-20 text-gray-400">Sin productos</div>';
   document.getElementById('sp-title').innerHTML = `${icons[section]||''} ${section} (${results.length})`;
