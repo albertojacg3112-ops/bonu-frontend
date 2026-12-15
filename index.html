@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- BONU v9.7-HERO-SEGURO 2026-12-14 (base v9.6-FLASH-VISIBLE, misma semilla Flash y mismo filtro ForeverLand; corrige el mapa de copias del hero con los 10 ids actuales + carpeta hero-local/ + sonda de actualizacion): [SEED-FLASH] 33 productos Flash REALES de CJ embebidos en la pagina (slider visible SIEMPRE, con o sin cuota) cubriendo TODA la lista de Alberto (tecnologia, audifonos, celulares, relojes, cocina, bano, lentes, ropa hombre/mujer, abrigos, ropa interior, estantes, cuchillos, cucharas...). [FOREVERLAND-LIMPIO] filtro de juguetes de niños en el navegador: lo que se colo no se muestra. Hero y voz: subir las carpetas hero-reserva/ y bunito-voz/. Basado en v9.5: ForeverLand SOLO juguetes de niños y niñas (el backend filtra por nombre y BORRA al arrancar lo que se coló: pastas de limpiar, sets de uñas, adornos, llaveros, juguetes de gatos...). Flash con la lista COMPLETA de Alberto (celulares, smart watch, audifonos, gadget de baño, ropa interior, abrigos, estantes, cuchillos, cucharas...) y el slide visible desde 2 productos (antes 4, por eso no se veía). el slide FLASH ya NO regala cashback ni acepta saldo BonüGift (regalo:false + sinCashback:true) y su ganancia mínima es 50% (sin el ajuste del 5%). ForeverLand: slider de juguetes debajo de Flash, ahora con el RANGO NUEVO de Alberto: $0.30 USD de costo → $250 MXN de precio final (antes $120), hasta 500 juguetes llenándose de 100 en 100, con la fórmula del dueño (costo +100% + envío real). -->
+<!-- BONU v9.9.3-FASTSALES 2026-12-15: MIÉRCOLES AMARILLOS — el botón amarillo "Fast Sales" del header abre la sección exclusiva SOLO los miércoles (hora CDMX): tecnología, gym, herramientas, gadgets, audífonos, ropa, calzados, celulares, bocinas, casa, maquillajes, belleza, fajas, medias, calcetas, ropa interior H/M, carteras, bolsas de mujer, bolsas deportivas, planchas, secadoras y rizadoras de cabello, freidoras de aire, licuadoras, pantalones, pans deportivo, ropa de niño, accesorios de auto, estantes y jardín — TODO debajo de $700 MXN con la fórmula del dueño (precio + 100% de ganancia + envío). Fuera de miércoles: ni sección, ni carrito, ni compra (el backend también rechaza el pedido). Base v9.9: llenador de categorías con presupuesto de lecturas. -->
 <!-- BONU v8.9-FLASH 2026-12-11: slider ⚡ FLASH al PRINCIPIO de la página de inicio (los primeros productos que se ven) + sección FLASH exclusiva con 200 productos especiales (100 AliExpress + 100 CJ, todos menores a $120 MXN con la fórmula de siempre, variados por categoría) + v8.8-LIMPIEZA (guardián: sin repetidos, categoría correcta, sin imágenes genéricas) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Bonü - Global Marketplace Enterprise</title>
@@ -226,6 +227,13 @@ button:active{transform:scale(0.97);}
 #logo-home .logo-font{font-size:1.15rem!important;}
 #main-header .cat-trigger>button{padding-left:.55rem!important;padding-right:.55rem!important;font-size:.78rem!important;}
 #flash-btn{font-size:.75rem!important;padding-left:.6rem!important;padding-right:.6rem!important;}
+/* [FASTSALES v9.9.3] Miércoles Amarillos */
+.fs-chip{background:rgba(250,204,21,.10);border:1.5px solid #facc15;color:#111;padding:.4rem .85rem;border-radius:9999px;font-size:.72rem;font-weight:700;cursor:pointer;transition:all .15s;}
+.fs-chip:hover{background:rgba(250,204,21,.35);}
+.fs-chip-on{background:#facc15;color:#000;box-shadow:0 2px 10px rgba(250,204,21,.5);}
+.fs-badge-mier{display:inline-block;background:#000;color:#facc15;font-weight:900;font-size:.62rem;letter-spacing:.08em;padding:3px 12px;border-radius:9999px;margin-top:8px;}
+#flash-modal .countdown{font-size:2.5rem;}
+#flash-modal #ver-ofertas-btn:disabled{cursor:not-allowed;}
 #search-input{font-size:16px!important;}
 footer{overflow-x:hidden;}
 footer a,.footer-link{max-width:100%;overflow-wrap:anywhere;}
@@ -1858,7 +1866,7 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
   </div>
 </div>
 <!-- ===== MODALES EXTRAS ===== -->
-<div class="flash-modal overlay" id="flash-modal"><div class="bg-gradient-to-r from-[#facc15] to-[#fbbf24] rounded-2xl p-8 text-center max-w-md relative"><button id="close-flash-btn" class="absolute top-2 right-4 text-3xl hover:text-gray-700 transition">&times;</button><h2 class="text-4xl font-black">FAST SALES</h2><div class="countdown text-5xl font-mono bg-black text-[#facc15] px-4 py-2 rounded-xl my-4" id="countdown">00:00:00</div><button id="ver-ofertas-btn" class="bg-black text-[#facc15] px-8 py-3 rounded-full font-bold hover:bg-gray-900 transition">VER OFERTAS</button></div></div>
+<div class="flash-modal overlay" id="flash-modal"><div class="bg-gradient-to-r from-[#facc15] to-[#fbbf24] rounded-2xl p-8 text-center max-w-md relative"><button id="close-flash-btn" class="absolute top-2 right-4 text-3xl hover:text-gray-700 transition">&times;</button><h2 class="text-4xl font-black">⚡ FAST SALES</h2><div class="fs-badge-mier">MIÉRCOLES AMARILLOS</div><p class="font-bold text-black/70 text-sm mt-2">Todo debajo de $700 MXN · precio del producto + 100% de ganancia + costo de envío</p><div id="fs-modal-estado" class="text-sm font-bold text-black/80 mt-3">…</div><div class="countdown text-5xl font-mono bg-black text-[#facc15] px-4 py-2 rounded-xl my-4" id="countdown">00:00:00</div><button id="ver-ofertas-btn" class="bg-black text-[#facc15] px-8 py-3 rounded-full font-bold hover:bg-gray-900 transition">VER OFERTAS</button><button id="ver-flash-btn" class="mt-3 block mx-auto text-black/70 underline text-sm font-bold">⚡ Ver ofertas Flash ahora (todos los días)</button><div id="fs-modal-chips" class="mt-3 text-[10.5px] text-black/60 font-semibold leading-snug">Tecnología · Audífonos · Celulares · Gadgets · Bocinas · Herramientas · Gym · Ropa H/M/Niños · Calzados · Fajas · Medias · Ropa interior · Carteras · Bolsas · Planchas · Secadoras · Rizadoras · Freidoras de aire · Licuadoras · Casa · Estantes · Jardín · Auto</div></div></div>
 <div class="sister-modal overlay" id="sister-modal"><div class="bg-white rounded-2xl p-8 max-w-lg relative"><button class="close-modal-x" data-close="sister-modal">&times;</button><h2 class="text-2xl font-bold mb-4">Tiendas Hermanas</h2><div id="sister-stores-modal-list" class="grid grid-cols-2 gap-3"></div></div></div>
 <div id="search-page" class="hidden fixed inset-0 bg-white z-[5000] overflow-y-auto"><div class="sticky top-0 bg-black text-white p-3 flex items-center gap-4"><button id="sp-back" class="text-white hover:text-[#facc15] transition"><i class="fa-solid fa-arrow-left"></i> Volver</button><span class="logo-font font-bold text-xl text-[#facc15]">Bonü</span><input type="text" id="sp-input" class="flex-1 bg-zinc-800 text-white rounded-full py-2 px-4 text-sm outline-none focus:ring-2 focus:ring-[#facc15]" placeholder="Buscar..."></div><div class="max-w-7xl mx-auto p-6"><h2 id="sp-title" class="text-2xl font-bold mb-4">Resultados</h2><div id="sp-banner-top" class="mb-4"></div><div id="sp-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div><div id="sp-banner-bottom" class="mt-6"></div></div></div><!-- ===== BANNER FLOTANTE (POP-UP CON X) ===== --><div id="flotante-overlay" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:16px;"><div style="position:relative;max-width:94vw;max-height:90vh;"><button id="flotante-x" title="Cerrar" aria-label="Cerrar" style="position:absolute;top:-20px;right:-20px;width:58px;height:58px;border-radius:50%;background:#ef4444;color:#fff;font-size:34px;font-weight:900;border:4px solid #ffffff;box-shadow:0 4px 18px rgba(0,0,0,.55);cursor:pointer;z-index:2;line-height:1;padding:0 0 5px 0;">&times;</button><a id="flotante-link" href="#" target="_blank" rel="noopener" style="display:block;"><img id="flotante-img" alt="Promoción Bonü" style="max-width:92vw;max-height:85vh;border-radius:1rem;display:block;box-shadow:0 10px 40px rgba(0,0,0,.6);"></a></div></div>
 <div class="loading-overlay" id="loading-overlay"><div class="spinner"></div><p class="text-white mt-3">Procesando...</p></div>
@@ -2284,7 +2292,7 @@ async function cargarCategoriasExtra() {
 }
 function etiquetaCategoria(c) { return c === 'Temporada' ? '🎄 Temporada' : c; }
 const SECCIONES = ['Ofertas', 'Promociones', 'Especiales', 'Top', 'Chic', 'Galante', 'Flash', 'ForeverLand', 'SuperBonü'];
-const TIPO_GLOW = { Ofertas: 'glow-offers', Promociones: 'glow-promociones', Especiales: 'glow-especiales', Top: 'glow-top', Chic: 'glow-chic', Galante: 'glow-galante', Flash: 'glow-flash', ForeverLand: 'glow-foreverland', SuperBonü: 'glow-superbonu' };
+const TIPO_GLOW = { Ofertas: 'glow-offers', Promociones: 'glow-promociones', Especiales: 'glow-especiales', Top: 'glow-top', Chic: 'glow-chic', Galante: 'glow-galante', Flash: 'glow-flash', FastSales: 'glow-flash', ForeverLand: 'glow-foreverland', SuperBonü: 'glow-superbonu' };
 const MEDIDAS = ['2','2 1/2','3','3 1/2','4','4 1/2','5','5 1/2','6','6 1/2','7','7 1/2','8','8 1/2','9','9 1/2','10','10 1/2','11']; /* [MEDIDAS-2 2026-12-03] ahora empieza en 2 y 2 1/2 */
 const TALLAS = ['XS','S','M','L','XL','XXL','XXXL'];
 const TAMANOS = ['40cm','50cm','60cm','70cm','80cm','90cm','100cm','110cm','120cm','130cm'];
@@ -6238,7 +6246,15 @@ document.addEventListener('click', function(e) {
   }
 });
 function addToCart(id) {
-  const p = productos.find(x => String(x.id) === String(id));
+  /* [FASTSALES v9.9.3] los Miércoles Amarillos SOLO se compran el miércoles */
+  let p = productos.find(x => String(x.id) === String(id));
+  if (!p && Array.isArray(window.__bonuFastSales)) {
+    const pfs = window.__bonuFastSales.find(x => String(x.id) === String(id));
+    if (pfs) {
+      if (!window.fastSalesEsMiercoles()) { toast('Fast Sales abre SOLO los miércoles ⚡', 'warn'); return; }
+      p = pfs;
+    }
+  }
   if(p && p.stock > 0) {
     if(p.stock < 1) { toast('Producto agotado', 'err'); return; }
     /* [VERSIONES-PRECIO 2026-11-20] si el producto tiene versiones con precio propio, hay que ELEGIR la versión antes de agregar */
@@ -7480,7 +7496,16 @@ function cerrarProductoYVolver() {
   if(!window.__ppEsPopstate) { try { window.history.pushState({}, '', '/'); } catch(eH) {} }
 }
 window.openPP = async function(id) {
-  const p = productos.find(x => String(x.id) === String(id));
+  /* [FASTSALES v9.9.3] los Miércoles Amarillos viven en su lista propia:
+     su página de producto SOLO abre el miércoles (hora CDMX). */
+  let p = productos.find(x => String(x.id) === String(id));
+  if (!p && Array.isArray(window.__bonuFastSales)) {
+    const pfs = window.__bonuFastSales.find(x => String(x.id) === String(id));
+    if (pfs) {
+      if (!window.fastSalesEsMiercoles()) { toast('Fast Sales abre SOLO los miércoles ⚡', 'warn'); return; }
+      p = pfs;
+    }
+  }
   if(!p) return;
   ppProduct = p;
   ppQty = 1;
@@ -11341,7 +11366,94 @@ window.pintarSpGrid = function(tempId) {
   });
 };
 window.filtrarTempSp = function(tempId) { window.pintarSpGrid(tempId); };
+
+/* ===== [FASTSALES v9.9.3 2026-12-15] MIÉRCOLES AMARILLOS — pedido de Alberto =====
+   El botón amarillo "Fast Sales" del header abre esta sección SOLO los MIÉRCOLES
+   (hora Ciudad de México). Estos productos viven FUERA del catálogo normal
+   (prepararLista los separa) y SOLO se pueden comprar el miércoles: el backend
+   también rechaza el pedido fuera de ese día. Todo debajo de $700 MXN con la
+   fórmula del dueño (precio del producto + 100% de ganancia + costo de envío). */
+window.fastSalesDiaCDMX = function() {
+  try { return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',weekday:'short'}).format(new Date())); }
+  catch(e) { return new Date(Date.now() - 6*3600*1000).getUTCDay(); }
+};
+window.fastSalesEsMiercoles = function() { return window.fastSalesDiaCDMX() === 3; };
+/* próximo miércoles 00:00 CDMX en milisegundos reales (CDMX = UTC-6 fijo, sin horario de verano) */
+window.fastSalesProximoMiercolesMs = function() {
+  const cdmx = new Date(Date.now() - 6*3600*1000);
+  const dias = (3 - cdmx.getUTCDay() + 7) % 7;
+  return Date.UTC(cdmx.getUTCFullYear(), cdmx.getUTCMonth(), cdmx.getUTCDate()) + dias*86400000 + 6*3600*1000;
+};
+window.fastSalesCats = ['Tecnología','Audífonos','Celulares y accesorios','Gadgets','Bocinas','Herramientas','Gym','Ropa de gym','Ropa de mujer','Ropa de hombre','Pantalones','Pans deportivo','Ropa de niños','Calzados','Ropa interior hombre','Ropa interior mujer','Medias y calcetas','Carteras y bolsas','Bolsas deportivas','Fajas','Maquillajes','Belleza','Belleza hombre y mujer','Planchas de cabello','Secadoras de cabello','Rizadoras de cabello','Freidoras de aire','Licuadoras','Para la casa','Estantes','Jardín','Accesorios de auto'];
+window.fastSalesFiltro = '';
+window.fastSalesAbrirSeccion = function() {
+  window.fastSalesFiltro = '';
+  if (!window.fastSalesEsMiercoles()) {
+    document.getElementById('sp-title').innerHTML = '⚡ FAST SALES — Miércoles Amarillos';
+    document.getElementById('sp-grid').innerHTML = '<div class="col-span-full text-center py-16"><div class="text-6xl mb-3">⚡</div><h3 class="text-2xl font-black mb-2">Los Miércoles Amarillos abren SOLO el miércoles</h3><p class="text-gray-500 mb-4 max-w-xl mx-auto">Fast Sales es exclusivo: tecnología, gym, herramientas, gadgets, audífonos, ropa, calzados, celulares, bocinas, casa, maquillajes, belleza, fajas, medias, ropa interior, carteras, bolsas, planchas, secadoras, rizadoras, freidoras de aire, licuadoras, pans, niños, auto, estantes y jardín — TODO debajo de $700 MXN.</p><div class="text-sm font-bold text-gray-600 mb-2">Faltan para el próximo miércoles:</div><div class="inline-block text-3xl font-mono bg-black text-[#facc15] px-5 py-2 rounded-xl" id="fs-countdown-seccion">…</div></div>';
+    window.openSearchPage();
+    return;
+  }
+  document.getElementById('sp-title').innerHTML = '⚡ FAST SALES — Miércoles Amarillos';
+  window.openSearchPage();
+  window.fastSalesRenderGrid();
+};
+window.fastSalesRenderGrid = function() {
+  const grid = document.getElementById('sp-grid');
+  if (!grid) return;
+  const todas = window.__bonuFastSales || [];
+  const catsUsadas = {};
+  todas.forEach(p => { if (p.fsCategoria) catsUsadas[p.fsCategoria] = (catsUsadas[p.fsCategoria] || 0) + 1; });
+  const cats = window.fastSalesCats.filter(c => catsUsadas[c]);
+  const activo = window.fastSalesFiltro;
+  const chips = cats.length ? '<div class="flex flex-wrap gap-2 mb-5 justify-center">' + '<button class="fs-chip ' + (!activo ? 'fs-chip-on' : '') + '" data-fs-cat="">Todo (' + todas.length + ')</button>' + cats.map(c => '<button class="fs-chip ' + (activo === c ? 'fs-chip-on' : '') + '" data-fs-cat="' + c + '">' + c + ' (' + catsUsadas[c] + ')</button>').join('') + '</div>' : '';
+  const lista = todas.filter(p => !activo || p.fsCategoria === activo);
+  grid.innerHTML = chips + (lista.length
+    ? '<div class="grid grid-cols-2 md:grid-cols-4 gap-4">' + lista.map(p => cardHTML(p)).join('') + '</div>'
+    : '<div class="col-span-full text-center py-20 text-gray-400">⚡ Fast Sales se está llenando… vuelve en unos minutos</div>');
+};
+document.addEventListener('click', function(e) {
+  const chip = e.target.closest('.fs-chip');
+  if (chip) { window.fastSalesFiltro = chip.dataset.fsCat || ''; window.fastSalesRenderGrid(); }
+});
+/* contador del modal y de la sección: al miércoles cuenta ABAJO (termina 23:59);
+   los demás días cuenta hacia el PRÓXIMO miércoles 00:00 CDMX */
+window.__fsDiaPrev = window.fastSalesDiaCDMX();
+setInterval(function() {
+  const mier = window.fastSalesEsMiercoles();
+  let target;
+  if (mier) {
+    const cdmx = new Date(Date.now() - 6*3600*1000);
+    target = Date.UTC(cdmx.getUTCFullYear(), cdmx.getUTCMonth(), cdmx.getUTCDate()) + 86400000 + 6*3600*1000;
+  } else {
+    target = window.fastSalesProximoMiercolesMs();
+  }
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff/86400000), h = Math.floor(diff%86400000/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+  const txt = (d > 0 ? d + 'd ' : '') + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  const cd = document.getElementById('countdown');
+  if (cd) cd.innerHTML = txt;
+  const estado = document.getElementById('fs-modal-estado');
+  if (estado) estado.innerHTML = mier ? '✅ ¡HOY ES MIÉRCOLES! Las ofertas están ABIERTAS' : '⛔ Abre SOLO los miércoles (hora CDMX) — faltan:';
+  const btn = document.getElementById('ver-ofertas-btn');
+  if (btn) {
+    btn.textContent = mier ? 'VER OFERTAS ⚡' : 'VUELVE EL MIÉRCOLES';
+    btn.disabled = !mier;
+    btn.style.opacity = mier ? '1' : '.45';
+    btn.style.pointerEvents = mier ? 'auto' : 'none';
+  }
+  const sec = document.getElementById('fs-countdown-seccion');
+  if (sec) sec.innerHTML = txt;
+  /* al cambiar de día (llega el miércoles 00:00 CDMX) refresca la tienda en silencio */
+  const hoy = window.fastSalesDiaCDMX();
+  if (hoy !== window.__fsDiaPrev) {
+    window.__fsDiaPrev = hoy;
+    try { if (typeof loadProducts === 'function') loadProducts({ silencioso: true }); } catch(eFSd) {}
+  }
+}, 1000);
 window.openSection = function(section) {
+  /* [FASTSALES v9.9.3] Miércoles Amarillos: SOLO el miércoles, con sus propios productos */
+  if (section === 'FastSales') { window.fastSalesAbrirSeccion(); return; }
   /* [FLASH-PRIMERO 2026-12-11] la sección FLASH muestra SUS 200 exclusivos, variados
      por categoría y TODOS menores a $120 MXN (regla de la casa); si la búsqueda
      todavía no los trae, cae al orden por precio de siempre */
@@ -11604,7 +11716,13 @@ async function cargarProductosFirebase() {
        producto en su categoría correcta y sin imágenes genéricas. */
     const __g = guardianTienda(out);
     window.__bonuGuardian = __g.stats;
-    return __g.lista;
+    /* [FASTSALES v9.9.3] los Miércoles Amarillos viven FUERA del catálogo normal:
+       ni General, ni búsqueda, ni categorías, ni sliders los mezclan. La sección
+       Fast Sales los lee de window.__bonuFastSales SOLO el miércoles. */
+    try {
+      window.__bonuFastSales = __g.lista.filter(p => p.tipo === 'FastSales');
+      return __g.lista.filter(p => p.tipo !== 'FastSales');
+    } catch (eFSsplit) { return __g.lista; }
   };
   const publicar = () => {
     /* [SEED-FLASH v9.6] mezcla los Flash embebidos para que el slider ⚡ FLASH se
@@ -12138,7 +12256,14 @@ document.getElementById('cart-btn-header')?.addEventListener('click', openCart);
 document.getElementById('checkout-btn')?.addEventListener('click', openCheckout);
 document.getElementById('flash-btn')?.addEventListener('click', () => openModal('flash-modal'));
 document.getElementById('close-flash-btn')?.addEventListener('click', () => closeModal('flash-modal'));
-document.getElementById('ver-ofertas-btn')?.addEventListener('click', () => { closeModal('flash-modal'); window.openSection('Flash'); });
+/* [FASTSALES v9.9.3] el botón amarillo del header abre los MIÉRCOLES AMARILLOS:
+   el miércoles abre la sección Fast Sales; los demás días el modal solo deja
+   ver el contador hacia el próximo miércoles. El Flash sigue alcanzable. */
+document.getElementById('ver-ofertas-btn')?.addEventListener('click', () => {
+  if (!window.fastSalesEsMiercoles()) { toast('Fast Sales abre SOLO los miércoles ⚡', 'warn'); return; }
+  closeModal('flash-modal'); window.openSection('FastSales');
+});
+document.getElementById('ver-flash-btn')?.addEventListener('click', () => { closeModal('flash-modal'); window.openSection('Flash'); });
 document.getElementById('wa-btn')?.addEventListener('click', () => window.open('https://wa.me/523222700732','_blank'));
 document.getElementById('btn-catalogos')?.addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('catalogos-drop').classList.toggle('hidden'); });
 document.getElementById('pp-cart-btn')?.addEventListener('click', openCart);
@@ -14157,7 +14282,7 @@ async function __bonuArranqueTienda() {
   const observer = new IntersectionObserver(entries => { if(entries[0].isIntersecting && productos.length && !loadingMore) renderNextBlock(); }, { threshold: 0.1 });
   const sentinel = document.getElementById('sentinel');
   if(sentinel) observer.observe(sentinel);
-  setInterval(() => { const target = new Date(); target.setHours(23,59,59); const diff = target - new Date(); const hours = Math.floor(diff/3600000); const minutes = Math.floor((diff%3600000)/60000); const seconds = Math.floor((diff%60000)/1000); document.getElementById('countdown').innerHTML = `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`; }, 1000);
+  /* [FASTSALES v9.9.3] el contador del modal ahora lo maneja el bloque Miércoles Amarillos (arriba) */
   const flashBannerEl = document.getElementById('flashBanner'); if(flashBannerEl && new Date().getDay() === 3) { flashBannerEl.style.display = 'flex'; const flashCountdown = setInterval(() => { const now = new Date(); const end = new Date(); end.setHours(23,59,59,999); const diff = end - now; if(diff <= 0) { clearInterval(flashCountdown); flashBannerEl.style.display = 'none'; } else { const hours = Math.floor(diff/3600000); const minutes = Math.floor((diff%3600000)/60000); const seconds = Math.floor((diff%60000)/1000); document.getElementById('flashCountdown').innerHTML = `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`; } }, 1000); } document.getElementById('closeFlashBanner')?.addEventListener('click', () => { if(flashBannerEl) flashBannerEl.style.display = 'none'; });
   const cookieBanner = document.getElementById('cookieBanner');
   if(cookieBanner && !localStorage.getItem('cookiesAccepted')) {
