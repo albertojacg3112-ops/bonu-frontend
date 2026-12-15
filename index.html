@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<!-- BONU v8.7-MOVIL-APP 2026-12-11: fecha de entrega + opciones producto + sin repetidos + bonugift arriba + volver funciona + SIN ESPACIO BLANCO DERECHA + hero grande en celular + APP INSTALABLE (PWA) -->
+<!-- BONU v9.7-HERO-SEGURO 2026-12-14 (base v9.6-FLASH-VISIBLE, misma semilla Flash y mismo filtro ForeverLand; corrige el mapa de copias del hero con los 10 ids actuales + carpeta hero-local/ + sonda de actualizacion): [SEED-FLASH] 33 productos Flash REALES de CJ embebidos en la pagina (slider visible SIEMPRE, con o sin cuota) cubriendo TODA la lista de Alberto (tecnologia, audifonos, celulares, relojes, cocina, bano, lentes, ropa hombre/mujer, abrigos, ropa interior, estantes, cuchillos, cucharas...). [FOREVERLAND-LIMPIO] filtro de juguetes de niños en el navegador: lo que se colo no se muestra. Hero y voz: subir las carpetas hero-reserva/ y bunito-voz/. Basado en v9.5: ForeverLand SOLO juguetes de niños y niñas (el backend filtra por nombre y BORRA al arrancar lo que se coló: pastas de limpiar, sets de uñas, adornos, llaveros, juguetes de gatos...). Flash con la lista COMPLETA de Alberto (celulares, smart watch, audifonos, gadget de baño, ropa interior, abrigos, estantes, cuchillos, cucharas...) y el slide visible desde 2 productos (antes 4, por eso no se veía). el slide FLASH ya NO regala cashback ni acepta saldo BonüGift (regalo:false + sinCashback:true) y su ganancia mínima es 50% (sin el ajuste del 5%). ForeverLand: slider de juguetes debajo de Flash, ahora con el RANGO NUEVO de Alberto: $0.30 USD de costo → $250 MXN de precio final (antes $120), hasta 500 juguetes llenándose de 100 en 100, con la fórmula del dueño (costo +100% + envío real). -->
+<!-- BONU v8.9-FLASH 2026-12-11: slider ⚡ FLASH al PRINCIPIO de la página de inicio (los primeros productos que se ven) + sección FLASH exclusiva con 200 productos especiales (100 AliExpress + 100 CJ, todos menores a $120 MXN con la fórmula de siempre, variados por categoría) + v8.8-LIMPIEZA (guardián: sin repetidos, categoría correcta, sin imágenes genéricas) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Bonü - Global Marketplace Enterprise</title>
 <meta name="description" content="Bonü Marketplace - El marketplace premium con cashback en cada compra">
@@ -62,6 +63,7 @@ button:active{transform:scale(0.97);}
 .glow-chic{border:1.5px solid rgba(236,72,153,0.4);box-shadow:0 4px 15px rgba(236,72,153,0.2);}
 .glow-galante{border:1.5px solid rgba(59,130,246,0.4);box-shadow:0 4px 15px rgba(59,130,246,0.2);}
 .glow-flash{border:1.5px solid var(--primary);box-shadow:0 4px 15px rgba(250,204,21,0.3);}
+.glow-foreverland{border:1.5px solid #f97316;box-shadow:0 4px 15px rgba(249,115,22,0.3);}
 .glow-superbonu{border:1.5px solid rgba(0,0,0,0.2);box-shadow:0 4px 15px rgba(0,0,0,0.1);background:linear-gradient(145deg,#fff,#fafafa);}
 .service-card{transition:all 0.3s;cursor:pointer;background:var(--white);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);border:1px solid rgba(250,204,21,0.2);}
 .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-xl);border-color:var(--primary);}
@@ -650,7 +652,7 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
           <h3 class="font-bold text-yellow-700 mb-3">✏️ Modo Editor - Administrador</h3>
           <div class="grid grid-cols-2 gap-3"><input type="text" id="edit-nombre" placeholder="Nombre" class="form-input text-sm"><input type="number" id="edit-precio" placeholder="Precio final" class="form-input text-sm"></div>
           <div class="grid grid-cols-2 gap-3 mt-2"><input type="number" id="edit-precio-original" placeholder="Precio original" class="form-input text-sm"><input type="number" id="edit-stock" placeholder="Stock" class="form-input text-sm"></div><div class="grid grid-cols-2 gap-3 mt-2"><input type="number" id="edit-precio6" placeholder="Precio 6 piezas (mayoreo)" class="form-input text-sm"><div class="text-xs text-gray-500 self-center">Deja vacío si no vende por 6</div></div>
-          <div class="grid grid-cols-2 gap-2 mt-2"><select id="edit-categoria" class="form-input text-sm"><option value="">Categoría</option></select><select id="edit-seccion" class="form-input text-sm"><option value="Ofertas">Ofertas</option><option value="Promociones">Promociones</option><option value="Especiales">Especiales</option><option value="Top">Top</option><option value="Chic">Chic</option><option value="Galante">Galante</option><option value="Flash">Flash</option><option value="SuperBonü">SuperBonü</option></select></div>
+          <div class="grid grid-cols-2 gap-2 mt-2"><select id="edit-categoria" class="form-input text-sm"><option value="">Categoría</option></select><select id="edit-seccion" class="form-input text-sm"><option value="Ofertas">Ofertas</option><option value="Promociones">Promociones</option><option value="Especiales">Especiales</option><option value="Top">Top</option><option value="Chic">Chic</option><option value="Galante">Galante</option><option value="Flash">Flash</option><option value="ForeverLand">ForeverLand</option><option value="SuperBonü">SuperBonü</option></select></div>
           <select id="edit-temporada" class="form-input text-sm mt-2" title="[TEMPORADAS 2026-11-20] Temporada del producto (opcional)"></select>
           <div class="grid grid-cols-2 gap-2 mt-2"><input type="text" id="edit-proveedor" placeholder="Proveedor" class="form-input text-sm"><input type="number" id="edit-costo-envio" placeholder="Costo envío" class="form-input text-sm"></div>
           <div class="grid grid-cols-2 gap-2 mt-2"><select id="edit-cashback-promo" class="form-input text-sm" title="Cashback que regalas en este producto (promo publicada)"><option value="5">Cashback 5% (base)</option></select><select id="edit-pct-bonugift" class="form-input text-sm" title="% máximo del precio pagable con saldo BonüGift"><option value="10">🎁 BonüGift máx 10%</option><option value="15">🎁 BonüGift máx 15%</option><option value="20">🎁 BonüGift máx 20%</option><option value="25">🎁 BonüGift máx 25%</option></select></div>
@@ -1043,6 +1045,18 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
           </div>
           <div id="catfix-resultado" class="hidden text-xs bg-green-50 border border-green-200 rounded-xl p-3"></div>
         </div>
+        <!-- [LIMPIEZA-1-CLIC 2026-12-11] Borrado REAL de repetidos + categorías + imágenes genéricas.
+             Usa window.__bonuGuardian (las listas del guardián) y la sesión admin de Alberto.
+             Solo borra los documentos SOBRANTES (se conserva el más viejo de cada repetido). -->
+        <div class="bg-white rounded-xl p-6 space-y-3 border-2 border-amber-400 mb-6" id="limpieza-panel">
+          <h2 class="text-xl font-bold mb-1">🧹 Limpieza de la tienda (1 clic)</h2>
+          <p class="text-xs text-gray-500">El guardián ya esconde a los visitantes todo producto repetido, mal categorizado o con imagen genérica. Este botón hace la limpieza DEFINITIVA en tu Firebase de una vez: <b>borra los repetidos</b> (se queda con el más viejo de cada grupo), <b>corrige las categorías</b> que estaban mal y <b>elimina los productos que solo traen imagen genérica</b> (fotos que no son del producto). Precios, fotos y descripciones de lo que se queda NO se tocan. Los productos de las órdenes ya pagadas nunca se borran.</p>
+          <div class="flex gap-2 flex-wrap items-center">
+            <button id="btn-limpieza-tienda" class="bg-amber-500 text-white font-bold px-4 py-2 rounded-xl hover:bg-amber-400 transition">🧹 Limpiar repetidos y categorías (1 clic)</button>
+            <span id="limpieza-progreso" class="text-xs text-gray-500"></span>
+          </div>
+          <div id="limpieza-resultado" class="hidden text-xs bg-green-50 border border-green-200 rounded-xl p-3"></div>
+        </div>
         <div class="bg-white rounded-xl p-6 space-y-4">
           <h2 class="text-xl font-bold mb-4">📦 Subir Producto</h2>
           <button id="btn-subir-propio" class="w-full bg-[#facc15] text-black font-bold py-2 rounded-xl hover:bg-amber-400 transition">📦 Producto Propio (yo lo surto)</button>
@@ -1050,7 +1064,7 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
             <div class="grid grid-cols-2 gap-3"><input type="text" id="p-sku" placeholder="SKU (opcional)" class="form-input"><input type="text" id="p-nombre" placeholder="Nombre del producto *" class="form-input"></div>
             <select id="p-cat" class="form-input"><option value="">Categoría *</option></select>
             <div class="flex gap-2"><input id="p-cat-nueva" class="form-input" placeholder="¿Falta una categoría? Escríbela aquí…" maxlength="40" style="min-width:0;"><button id="btn-agregar-categoria" type="button" class="bg-purple-600 text-white px-4 rounded-xl text-sm font-bold hover:bg-purple-700 transition whitespace-nowrap">➕ Agregar</button></div>
-            <select id="p-seccion" class="form-input"><option value="Ofertas">Ofertas</option><option value="Promociones">Promociones</option><option value="Especiales">Especiales</option><option value="Top">Top</option><option value="Chic">Chic</option><option value="Galante">Galante</option><option value="Flash">Flash</option><option value="SuperBonü">SuperBonü</option></select>
+            <select id="p-seccion" class="form-input"><option value="Ofertas">Ofertas</option><option value="Promociones">Promociones</option><option value="Especiales">Especiales</option><option value="Top">Top</option><option value="Chic">Chic</option><option value="Galante">Galante</option><option value="Flash">Flash</option><option value="ForeverLand">ForeverLand</option><option value="SuperBonü">SuperBonü</option></select>
             <select id="p-temporada" class="form-input" title="[TEMPORADAS 2026-11-20] Si eliges temporada, el producto solo se ve cuando esa temporada está ACTIVADA en tu panel"><option value="">Sin temporada (siempre visible)</option></select>
             <div class="grid grid-cols-2 gap-3"><input id="p-precio-unitario" type="number" step="0.01" placeholder="Precio 1 pieza *" class="form-input"><input id="p-precio-6" type="number" step="0.01" placeholder="Precio 6 piezas *" class="form-input"></div>
             <div class="grid grid-cols-3 gap-3"><div class="flex gap-1"><input id="p-precio-proveedor" type="number" placeholder="Precio proveedor *" class="form-input" style="min-width:0;"><select id="p-moneda-prov" class="form-input" style="width:66px;padding-left:6px;padding-right:6px;" title="[MONEDA-V2 2026-12-08] Escribe tu costo y elige USD si ese número está en DÓLARES: lo convierto a pesos al instante (dólar CJ mínimo $20). Para capturar en dólares: borra el campo, elige USD y escribe — se convierte solo al terminar."><option value="MXN">MXN</option><option value="USD">USD</option></select></div><input id="p-stock" type="number" placeholder="Stock" class="form-input"><input id="p-descuento" type="number" placeholder="Descuento %" class="form-input"></div>
@@ -2023,6 +2037,86 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
 <!-- [AUTOREPARADOR BONU 2026-11-13] fin -->
 <!-- [OCULTAR-PROV 2026-12-10] la lista del lote ahora vive en el servidor (colección privada); ya no viaja en la página -->
 <script>window.__CATFIX_DATA=[{"id":"POkmTCGZsiRdWFQxRWEW","de":"Ropa de mujer","a":"Suplementos","nombre":"Probiotic Health-care Gummies"},{"id":"hRZHYRY4NDc3ob15Ij59","de":"Electrodomésticos","a":"Salud","nombre":"Neck care Neck Skin Masajeadora Improves Shoulder And Neck Disco"},{"id":"CwedGCQlPKTHEnOzZfA4","de":"Tablets y laptops","a":"Hogar y jardín","nombre":"Cocina Cleaning Cocina Oil Cleaning Effervescent Tablet Househ"},{"id":"4s7PTHoMS5ZM5cCK8Ov2","de":"Juguetes","a":"Accesorios para mascotas","nombre":"Gato Toys Pillows Catnip Inside Indoor Interactive"},{"id":"x1wEZWH6n8kZw4fZAW7L","de":"Calzado de hombre","a":"Calzado de mujer","nombre":"Winter Mujer's Snow Botas Fleece Lined Thickened Comfort Anti-Sl"},{"id":"d0uwQevVoBa3Lt4002qv","de":"Juguetes","a":"Accesorios para mascotas","nombre":"3-Tier Tower Of Tracks Gato Juguete Interactive Gato Ball Track "},{"id":"HBaZWD73li9uYrMfDXsy","de":"Calzado de mujer","a":"Joyería y relojes","nombre":"Multicolor CZ Twisted Hoop Aretes Gold Tone Brass Mujer Party"},{"id":"uwTWVdffIw2MyPve5Fsr","de":"Ropa de mujer","a":"Calzado de mujer","nombre":"Mujer Pointed Toe Slouch Ankle Botas With Buckle Strap Hidden We"},{"id":"bAkSmI7MFBMEJdPAT9MQ","de":"Calzado de mujer","a":"Joyería y relojes","nombre":"Vintage Red Fruit Tree Drop Aretes Silver Gold Tone Brass Wome"},{"id":"QGqBYX8oVHmMlvhtUuNV","de":"Tecnología","a":"Joyería y relojes","nombre":"Anillo 4 Sizing Kit Complete US Sizes 4 To 15 Plastic Anillo Siz"},{"id":"9aPBTSxxMJjvm2xnpp3h","de":"Tablets y laptops","a":"Hogar y jardín","nombre":"Household Appliance Cleaning Dishwasher Cleaning Tablet Kitchenw"},{"id":"io0SMlxQCUjz4sFCoKWT","de":"Tecnología","a":"Salud","nombre":"Oral Care Tooth Surface Care Gel Pluma Gentle Teeth Care Care Pr"},{"id":"RZbSS9gH6A4DsS17t0Lu","de":"Ropa de gym","a":"Calzado de mujer","nombre":"Mujer Wild Leopard Print Rivet High-Top Retro Style Leopard Patt"},{"id":"Zb1U99AYMx9BkRg9hr2f","de":"Juguetes","a":"Accesorios para mascotas","nombre":"Perro Treat Dispenser Juguete Slow Feeder Puzzle Bowl For Small "},{"id":"uWypMIsKJARrXoPqnbDv","de":"Calzado de hombre","a":"Accesorios para hombre","nombre":"Hombre's Auto Buckle PU Leather Casual Vestido Belt"},{"id":"tZe8NxYIMrQA37LoAH8a","de":"Calzado de mujer","a":"Joyería y relojes","nombre":"Vintage Turquoise Color Round Drop Aretes Silver Tone Brass Wo"},{"id":"qTBnuE8U2yCr7SIx7ER8","de":"Calzado de hombre","a":"Calzado de mujer","nombre":"Fall Winter Mujer's Vintage Round Toe Furry Zapatos Fleece Lined"},{"id":"sGNPqWSlWfVjYoKEcRZB","de":"Tecnología","a":"Accesorios para mascotas","nombre":"2Pcs Interactive Perro Juguete Ball Automatic Bouncing For Indoo"},{"id":"nEmQGdJg5TvBA7D38k04","de":"Tablets y laptops","a":"Hogar y jardín","nombre":"Houseld Supplies JUE FISH Washing Machine Cleaning Tablet Univ C"},{"id":"kzZYylpNv0e1IQA9iW3L","de":"Tecnología","a":"Belleza y maquillajes","nombre":"Labial & Lip Gloss Moisturizing Lip Gloss And Lip Liner Pluma (V"},{"id":"IMxK3AOFWYyog01ayR18","de":"Ropa de gym","a":"Calzado de hombre","nombre":"Hombre's Waterproof Snow Botas Durable Winter Botas"},{"id":"QugiqBRL7XSEsn6d8f9V","de":"General","a":"Accesorios para mascotas","nombre":"BlackKnittedCollarDogVestCoatForSmallMediumDogsSleevelessWarmWin"},{"id":"IjztJgXKLUTvVHlZvkmT","de":"Lentes y gorras","a":"Ropa de hombre","nombre":"Hombre'sFleeceLinedHoodieLooseFitStreetwearPulloverHoodedSweatsh"},{"id":"1DVrZMurUL9JQZznBI7T","de":"Joyería y relojes","a":"Ropa de hombre","nombre":"Hombre'sFleeceLinedHoodie1977PrintLooseFitStreetwearPulloverHood"},{"id":"qKL5K16NOVknAaDkp3wV","de":"General","a":"Accesorios para mascotas","nombre":"MeshBreathableDogDiapersPetSanitaryPantsWithThruTheStrapBuckleWa"},{"id":"33iX9xw0amj2OsDB8YWT","de":"Calzado de hombre","a":"Accesorios para hombre","nombre":"Hombre Business PU Leather Automatic Buckle Belt"},{"id":"Tm2DqhssIIolueWxI5je","de":"General","a":"Ropa de mujer","nombre":"Mujer's Slimming Elegant Base Layer Top"},{"id":"HGrvD18QEqCWolIbi8EQ","de":"Calzado de hombre","a":"Calzado de mujer","nombre":"Mujer's Genuine Leather Furry Zapatos Fashion Fleece Lined Round"},{"id":"cj5bvoCZeIBIXk1RnTe9","de":"Juguetes","a":"Accesorios para mascotas","nombre":"Gato Feather Bouncy Ball Toys 6 PCS Gato Bulk Bouncy With Feathe"},{"id":"SMvQAk2UgU7T0BHMyJy2","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"CreamWhiteRoundPetMatWithOrangeHalfRoundBolsterPillowSoftQuilted"},{"id":"HBXVV9KD5x90Cy6xGypV","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"BeigePlushBearEarPetWarmHoodSoftCozyCatHatWithBrownTrimEarNeckPr"},{"id":"uamolywRPKlN6moxeayF","de":"Calzado de mujer","a":"Joyería y relojes","nombre":"Cute Gato Butterfly Crystal Stud Aretes Gold Tone Brass Mujer F"},{"id":"0xmFj4a4sOz2LUDVXGSQ","de":"Tecnología","a":"Juguetes","nombre":"Christmas Reindeer Antler Lentes Frame Decorative Party Eyeglas"},{"id":"SOHCRq5GiC41Km0A0TRw","de":"Tablets y laptops","a":"Hogar y jardín","nombre":"Cleaning Herramientas Clothing Cleaning Effervescent Tablet Clot"},{"id":"UObPwANnr5ioxc7V3t8Q","de":"Tecnología","a":"Herramientas","nombre":"Eléctrico Taladro Pluma With Inalámbrico Charging And Built-in L"},{"id":"xJbhDWWgOZ4bZGvJJgW7","de":"Celulares y Accesorios","a":"Belleza y maquillajes","nombre":"Spoon Cryo Sticks For Face And Eyes 304 Stainless Steel Facial I"},{"id":"ITiIXltpaYJXZpFMQDFJ","de":"Ropa de gym","a":"Calzado de hombre","nombre":"Simple and versatile Blade Sports Hombre's Zapatos"},{"id":"KbVOwbZhIkAZEDO01TbG","de":"General","a":"Accesorios para mascotas","nombre":"DogHoodieGrayFleeceLinedDogHoodieWithHoodAndMachineWashableDesig"},{"id":"j4UXTQuzuQrYJvx86dGb","de":"Calzado de hombre","a":"Bolsas","nombre":"Multi-functional Anti-theft Outdoor Phone Bolsa"},{"id":"8BLBYJspVXY22UKZ0Ece","de":"General","a":"Accesorios para mascotas","nombre":"LightweightDogWalkingProtectiveVestForSmallMediumDogsGreyGreenSl"},{"id":"iKhtSJ5cvKFVhJlWykwD","de":"Calzado de hombre","a":"Ropa de hombre","nombre":"Fall Halloween Camisa For Hombre Winter Thanksgiving"},{"id":"Lmpvl22NGw33NQhE4lQk","de":"General","a":"Ropa de mujer","nombre":"Mujer's Cross-front Long-sleeve Playera"},{"id":"OE944vLWLxxIEXGT9Z1y","de":"Calzado de hombre","a":"Calzado de mujer","nombre":"Autumn Winter Mujer's Fleece Lined Flat Slip-On Zapatos Unique V"},{"id":"vDVJ6kmwuOKtU9ZJPO4o","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"BlueGreenPetDiapersAdjustableVelcroDoggiePantiesComfortableFitLe"},{"id":"6clpYnvrmBgVmw0dhwC0","de":"Accesorios de mujer","a":"Belleza y maquillajes","nombre":"European And American Short Bob Wig For Mujer"},{"id":"Yk4vhIHGMeT41LhU1kYN","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"BeigeCartoonSmileyFaceDogBackpackHarnessAdjustableBlueStrapPetCa"},{"id":"hIhj050dc8AhCsqG8jrq","de":"Belleza y maquillajes","a":"Suplementos","nombre":"Googeer Body Care Drops For A Luz Figure And Bye-Bye Arm Fat"},{"id":"eBJb5pTY4TiyR9FZ8ktR","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"BlackPortablePetTreatPouchLargeCapacityDogTrainingWaistBagWithCl"},{"id":"LQqLKtSoRhuLAO3sLkGx","de":"Hogar y jardín","a":"Bolsas","nombre":"Waterproof High-capacity Portátil Cosmetic Bolsa"},{"id":"uCOAUKKEjdO4POUvHRkZ","de":"Tecnología","a":"Belleza y maquillajes","nombre":"Smooth Skin Care Pluma Set"},{"id":"DZYEoaIyq8xWErheccOo","de":"Tablets y laptops","a":"Hogar y jardín","nombre":"Cleaning Herramientas Washing Machine Cleaning Tablet Roller Rol"},{"id":"rh8hOGbcoLbmUCoOHYRb","de":"Calzado de hombre","a":"Ropa de hombre","nombre":"Hombre'sFleeceLinedCrewneckSweatshirtCasualLoosePulloverStreetwe"},{"id":"N2coxJJjXvtmIJeCHLKC","de":"Ropa de niños","a":"General","nombre":"Leopard-print Loafers"},{"id":"1RX9uql348pfQYg6xJuS","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"GreyPetSlingCarrierBagForSmallDogsCamouflageAdjustableWideShould"},{"id":"DNZAL0k9QiSma5bbsIus","de":"Belleza y maquillajes","a":"Suplementos","nombre":"Docteat Body Care Capsules Herbal E Ssence Gentle Body Care Dail"},{"id":"PK506EGUYzIHmAglVhN4","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"BlueMeshSoftPetBitePreventionConeAdjustableDogRecoveryCollarBrea"},{"id":"cYlh6qz1vVgJOcxAT1XQ","de":"Calzado de mujer","a":"Joyería y relojes","nombre":"Elegant Cubic Zirconia Huggie Aretes Gold Tone Brass Mujer Wed"},{"id":"GiFsEpqGiqdGMLC9yukD","de":"Tecnología","a":"General","nombre":"Popcorn Pluma 6pcs-box"},{"id":"wOI7BhuC6ODfgulM4tCb","de":"Calzado de mujer","a":"General","nombre":"Cartoon Sudadera"},{"id":"g0W89QvKdAp2bR2Q9myo","de":"Tablets y laptops","a":"Hogar y jardín","nombre":"Household Appliance Cleaning Jue Fish Water Cup Cleaning Efferve"},{"id":"q4NoEBnB3NAj29K3jVhf","de":"Ropa de hombre","a":"Accesorios para mascotas","nombre":"YellowHoodedReflectiveDogRaincoatWaterproofWindproofLightweightD"},{"id":"e8iUDklio4GA7SGuYr2y","de":"Lentes y gorras","a":"Calzado de mujer","nombre":"Pointed Toe With Metal Gorra & Chunky Block Heel"},{"id":"fu7ZXuQu5kfSkKK6y6Am","de":"Joyería y relojes","a":"Tecnología","nombre":"Suitable For Xiaomi 9Pro Wilderness Mountain Pattern Woven Nylon"},{"id":"BgWQciLb9q7PhHxzQbNH","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"PinkFeltParrotCapeLightweightWarmBirdClothesWithMushroomAcornCha"},{"id":"PIC1yvDNBdytHCqEAFNI","de":"Ropa de mujer","a":"Ropa de gym","nombre":"Mujer's Heat Trapping Sauna Camisa - Sweat Vest Compression Shap"},{"id":"tJbFZ1Y4nyOjrgOWoQ2l","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"GeometricColorBlockPetBandanaSoftBreathableTriangleScarfAdjustab"},{"id":"DK1U7bUnp1piqEKqpDSr","de":"Belleza y maquillajes","a":"Suplementos","nombre":"Docteat Body Care Drops Daily Gentle Body Care Mujer's Vitality"},{"id":"G5OR9X5MR2fzIVXBqEjw","de":"Hogar y jardín","a":"Luces y lámparas","nombre":"LED Illuminated Star Of Bethlehem Christmas Wall Hanging - Luz"},{"id":"g2CaTZjEIwkR7hbzUkaG","de":"Belleza y maquillajes","a":"Lociones","nombre":"Green Tomato Pore-Cleansing Blackhead-Removing Exfoliating Lotio"},{"id":"uD7dAbvOapF0caeZQrfp","de":"Ropa de mujer","a":"Joyería y relojes","nombre":"Vintage Rose Floral Anillo Silver Gold Tone Brass Mujer Botanica"},{"id":"REDcr1xywzzz19Av1N59","de":"Electrodomésticos","a":"Belleza y maquillajes","nombre":"Silicone Scalp Masaje Shampoo Brocha/Cepillo Ginkgo Leaf Shape W"},{"id":"aGXUUFYCM6N9BxgUaTEu","de":"Tecnología","a":"Belleza y maquillajes","nombre":"Nail Repair Pluma 1pcbox"},{"id":"4iEsgZyDsjdMAYKIhOrW","de":"Tablets y laptops","a":"Hogar y jardín","nombre":"Bathroom Cleaning Toilet Cleaner Effervescent Tablet Toilet Deo"},{"id":"SmDThGV7CdryKH4esVfW","de":"Ropa de gym","a":"Equipo de gym","nombre":"Hombre Copper-infused Knitted Fitness Wrist Wraps"},{"id":"PYiKiNqeLJi22521UIhc","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Portátil Virtual Reality VR Audífonos - HD Panoramic 3D Glasses "},{"id":"8D8W3wt4qPQnnh1CaUWC","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Black Wired Gaming Audífonos For PC"},{"id":"9JaTu0J60LFAXcBhYeLN","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Retro Mini On-Ear Inalámbrico Bluetooth Audífonos"},{"id":"RBE3Pl19G3byTWLIXsSG","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Audífonos Gaming Audífonos E-sports Wired"},{"id":"SiBHDPk1K7vC2b4yVgWL","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Single-plug Audífonos Gaming Audífonos For Laptops"},{"id":"CfiEaa8qTkOkFNABVkvK","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Gaming Illuminated Wired Audífonos Wholesale Universal For Compu"},{"id":"jeTRxHly6fiieo3u8n4m","de":"Tecnología","a":"Gadgets y bocinas","nombre":"75t TWS True Inalámbrico Bluetooth Sports Audífonos Inalámbrico"},{"id":"PcLU0JHrvK3R3vBN8hMB","de":"Tecnología","a":"Joyería y relojes","nombre":"Fashion Sports Reloj,Sports Reloj Time Management Outdoor Fitnes"},{"id":"ccf10rEZJJiZ12EYJ7A8","de":"Herramientas","a":"Juguetes","nombre":"Portátil Clay Gel Ball Maker Herramienta"},{"id":"VmqxFD5cvpioITQQYb8D","de":"Herramientas","a":"Juguetes","nombre":"Portátil Wooden Robot DIY Kit"},{"id":"kRbD2yndjsaiXb80izu1","de":"Ropa de niños","a":"Belleza y maquillajes","nombre":"Scalp Masaje Detangling Hair Brush for Niños & Adults, Hollow Pi"},{"id":"ImHDj1jH1h2aRWuCxKCD","de":"Tecnología","a":"Joyería y relojes","nombre":"Dual-time Student Street-style Reloj"},{"id":"p4oGMOL9O8Igor5Xndyo","de":"Ropa de niños","a":"Belleza y maquillajes","nombre":"Cute Cartoon Handle Hair Comb Detangling Comb para Mujer Girls N"},{"id":"Lgir0SehGxofQDheloPD","de":"Tecnología","a":"Joyería y relojes","nombre":"Quartz Waterproof Reloj For Elementary School Girls"},{"id":"PkbFQ5FsLjbzqUavedzG","de":"Calzado de hombre","a":"Accesorios para mascotas","nombre":"Perro Botas Black Soft Sole Perro Zapatos With Hook And Loop Str"},{"id":"Lcqx3D1UDS8oLE30DfHK","de":"Consolas y videojuegos","a":"Calzado de mujer","nombre":"Retro Color Block Tenis para Mujer, Lace-Up Low Top Casual Train"},{"id":"IuFKPFZ2emsYPMDB9GIa","de":"Tecnología","a":"Gadgets y bocinas","nombre":"KP-883 Best-selling Inalámbrico Bocina Bluetooth With Long Batte"},{"id":"Z7slewDvWoiy8grZrabp","de":"Consolas y videojuegos","a":"Calzado de mujer","nombre":"Mujer Retro Trainer Zapatos, Lace-Up Low Top Tenis With Contrast"},{"id":"b4q5L2q0qf7lQh5ibJBc","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Creative Portátil Frog Audífonos Bluetooth Audífonos"},{"id":"UXqmw1MM8k852aJ3GItE","de":"Consolas y videojuegos","a":"Calzado de mujer","nombre":"Leopard Print Retro Tenis para Mujer, Color Block Lace-Up Low To"},{"id":"NxEenXIfjAKQ14CHD2xI","de":"Tecnología","a":"Gadgets y bocinas","nombre":"KP-881 New Best-selling Inalámbrico Bocina Bluetooth Portátil Wi"},{"id":"Or6GQ14TD45kdobvanAo","de":"Hogar y jardín","a":"Luces y lámparas","nombre":"Portátil Christmas Luz Rotating Christmas Lámpara"},{"id":"NmPGJ57Rt2YtukxZU4sB","de":"Ropa de mujer","a":"Ropa de gym","nombre":"Sauna Short Pantalón para Hombre Sweat Sauna Traje Compression S"},{"id":"OtRUGThhZ3jmuUnCmFDY","de":"Belleza y maquillajes","a":"Cremas corporales","nombre":"EELHOE Body Crema Roller Hidratante Fresh Silky Non-greasy Gentl"},{"id":"mofnUT49ALDMFCR70YOI","de":"Calzado de hombre","a":"Accesorios para mascotas","nombre":"Pink Mesh Breathable Gato Non Slip Shoe Covers Adjustable Velcro"},{"id":"09A5knv5u3eeMSLvTmBR","de":"Juguetes","a":"Accesorios para mascotas","nombre":"Moon Plush Perro Tug Juguete With Bell Rope Knot Chew Juguete Fo"},{"id":"Ani1mxOn37NnVyfz2TYp","de":"Calzado de mujer","a":"Ropa de mujer","nombre":"Mujer Loose-fit Casual Suéter Wrinkle-resistant Finish"},{"id":"hEP8TC34hLzFPVPcBCed","de":"Electrodomésticos","a":"Salud","nombre":"Heated Cintura Masajeadora Belt With Stone Needle Hot Compress H"},{"id":"j8j6lt2ZaF9VRnR0jQvK","de":"Lentes y gorras","a":"Accesorios para mascotas","nombre":"Grey Drawstring Sun Visera Perro Gorra Hood For Small Medium Lar"},{"id":"I9dnXjwqhiGHICRQRibn","de":"Electrodomésticos","a":"Belleza y maquillajes","nombre":"Silicone Scalp Masajeadora Shampoo Brush Soft Silicone Bristle H"},{"id":"7L8WbdcBKreA4tmTJiDM","de":"Ropa de hombre","a":"Accesorios para mascotas","nombre":"Red Polka Dot Thickened Mascota Warm Vest Adjustable Velcro Perr"},{"id":"waEQkKHa38OmtcjkTG4h","de":"Juguetes","a":"Accesorios para mascotas","nombre":"Interactive Mascota Projector Juguete For Dogs And Cats"},{"id":"XNl2GExQ08eB8UJeIRUO","de":"Ropa de hombre","a":"Ropa de mujer","nombre":"Mujer Spliced Mesh Ruffle-Trimmed Round Neck Solid Color Long"},{"id":"ue7R0uaRfH2nt3CtK2U8","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"Mascota Leg Pantalón With Quick-Buckle Suspenders"},{"id":"x87iXtivnpFvFPcnWsfu","de":"Calzado de mujer","a":"Ropa de mujer","nombre":"Mujer Casual Loose Fit Round Neck Playera Short Sleeve Comfort"},{"id":"ms9qshf73HBVntPrqEgO","de":"Ropa de mujer","a":"Joyería y relojes","nombre":"Vintage Winged Scarab Hoop Aretes Dorado Tone Brass Mujer Egypti"},{"id":"hjcwLOYgrcDOdThDUQOd","de":"Juguetes","a":"Accesorios para mascotas","nombre":"Perro Snuffle Puzzle Mat & Picnic Box Juguete"},{"id":"Wdal5GoTXVDLo6xqB7oK","de":"General","a":"Accesorios para mascotas","nombre":"Warm Perro Cotton Chamarra With Corduroy Stand Collar & Built-In"},{"id":"j5hszz9Uqb8Iu9fYBh6F","de":"Ropa de hombre","a":"Ropa de mujer","nombre":"American Style Cotton Playera Mujer Loose Fit Short Sleeve Sum"},{"id":"omzrBW87pYWqgpPYTMnK","de":"Ropa de mujer","a":"Ropa de gym","nombre":"Mujer Tummy Control Butt Lifting Yoga Body Push Up Sports Sh"},{"id":"N6rSADJVPiqyMhUNnvvh","de":"Ropa de hombre","a":"Accesorios para mascotas","nombre":"Perro Down Abrigo With Teddy Fleece Ear Collar"},{"id":"yVG5C5ITY6PVmlmyoubv","de":"Ropa de hombre","a":"Ropa de mujer","nombre":"Sky Blue Satin Balloon Pantalón"},{"id":"N8IhP21TzWcPQSxjVgzE","de":"Calzado de hombre","a":"Ropa de hombre","nombre":"Hombre Playera Streetwear Aesthetic Graphic Tee Camisa"},{"id":"aDejR1Zi6EHC2xgUTUul","de":"Hogar y jardín","a":"Accesorios para mascotas","nombre":"Perro Harness With Organizador Pocket"},{"id":"glI1gfp7lk88D1H4KU1r","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Micrófono inalámbrico tipo C, micrófono de solapa pequeño con cl"},{"id":"iOnIKuYk3gQUvl8iPrDH","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Micrófono inalámbrico de solapa con conexión USB-C para iPhone 1"},{"id":"Bzw0wHBiTLWWiBHk0fG3","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Auriculares deportivos inalámbricos con conducción de aire abier"},{"id":"XXMvcaZQhC64PCX9D5yX","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Auriculares inalámbricos de conducción ósea para deporte y natac"},{"id":"u0IpAp8yUYo4kj3R8ND1","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Lenovo ThinkPlus, auriculares deportivos con tecnología de condu"},{"id":"vouQxyn31fUankQJhlhG","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Sanag B21S audífonos de conducción ósea verdadera auriculares Bl"},{"id":"GcKZfNBh9lnBK3D01BEv","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Auriculares Bluetooth T5 sobre la oreja auriculares inalámbricos"},{"id":"N22TsjgIf5D32BNI21oe","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Auriculares inalámbricos M19 con tecnología TWS, control táctil "},{"id":"J1OAEztvCQexPXvUuul6","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"Escurridor, colador y herramienta para preparar verduras, escurr"},{"id":"Qf31ZXeVDRfBOYztr071","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"Espumador de leche eléctrico portátil, recargable por USB batido"},{"id":"gVPpwXOpnCDn9WRthHjN","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"Licuadora portátil para frutas, ideal para uso personal en exter"},{"id":"RMwHmZIIqfHqg3n7X8tH","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"Rociador de Aceite para Cocinar - Dispensador de Aceite de Oliva"},{"id":"psnSid29sdBs4YxpqgbZ","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"Picadora de carne Manual de 500/900ML, picadora de ajo giratoria"},{"id":"0kplGb2kmFG5SbzjundP","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Auriculares Inalámbricos Bluetooth con Clip para Oreja, Manos Li"},{"id":"M9gVWoST93qXeqAfmiq2","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"Afilador de Cuchillos de 4 Segmentos, Afiladores para Cuchillos "},{"id":"HDRAp8VMQEoQITKr8B3w","de":"Joyería y relojes","a":"Tecnología","nombre":"Reloj Inteligente Deportivo para Hombre, Pantalla de 2.01 Pulgad"},{"id":"p6b8ioJuJ7Qqa4b6p1Eg","de":"Joyería y relojes","a":"Tecnología","nombre":"Reloj Inteligente de Grado Militar 2026, Reloj GPS con Linterna "},{"id":"e7539mmhCFb0JZKZpL4A","de":"Accesorios para hombre","a":"Lentes","nombre":"KINGSEVEN, gafas de sol polarizadas de aluminio vintage para hom"},{"id":"Y2jw0VJINylnTK9zIn60","de":"Accesorios de mujer","a":"Joyería y relojes","nombre":"Brazalete Apilable de Lujo para Damas con Números Romanos y Circ"},{"id":"663aSpg0mp9AtIWyPqEE","de":"Accesorios de mujer","a":"Belleza y maquillajes","nombre":"Diadema de lana coral de color beige claro, diseño de lazo, para"},{"id":"IJFpK8fWotCH1q7Ro4ka","de":"Accesorios de mujer","a":"Joyería y relojes","nombre":"Juego de 5/1 pulseras de acero inoxidable con circonitas brillan"},{"id":"HGtEvfJgfFpz3iGyeroq","de":"Calzado de mujer","a":"Calzado de hombre","nombre":"Pantuflas de felpa para hombre, ideales para el invierno, con su"},{"id":"k3NHdLRj72tlbadQoqUz","de":"Electrodomésticos","a":"Gadgets de cocina","nombre":"Licuadora eléctrica portátil para hacer jugo, mezclador de fruta"},{"id":"oDQvdwgBtcxVmNdiLpdw","de":"Consolas y videojuegos","a":"Gadgets y bocinas","nombre":"Auriculares Inalámbricos para Juegos MCHOSE V9 Pro 2, 4 Modos, A"},{"id":"R17xW7xLk46sO1hKEjpC","de":"Consolas y videojuegos","a":"Gadgets y bocinas","nombre":"Auriculares inalámbricos para juegos NUBWO G06 Pro con estación "},{"id":"XN5SObQMTIbfMQxylCZm","de":"Ropa de mujer","a":"Ropa de gym","nombre":"VEQKING Conjunto de Yoga de 2 Piezas para Mujer, Sin Costuras, E"},{"id":"m5lUTAhma7I0eTzUQUks","de":"Ropa de mujer","a":"Ropa de gym","nombre":"Pantalones Deportivos Versátiles para Mujer, Pantalones de Moda "},{"id":"yQ5YRWww8svXCuMIgSLP","de":"Ropa de gym","a":"Ropa de mujer","nombre":"Pantalón de Mujer de Pierna Ancha con Cintura Alta, Cordón Ajust"},{"id":"Q4ALnkKkAqdYhBh1of8w","de":"Juguetes","a":"Peluches","nombre":"Figuras de peluche de 20cm para escenario alienígena, muñecos de"},{"id":"2p3o7zQkHrgIneFt4i6k","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Auriculares inalámbricos Bluetooth Q102, tres en uno, TWS, tripl"},{"id":"LRxDeLURd5kNEFvdayip","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Audífonos Inalámbricos Originales Lenovo M47, Auriculares Blueto"},{"id":"XXg3i3LeykkzH0yZQktO","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Auriculares Bluetooth, Auriculares Deportivos Inalámbricos Doble"},{"id":"NCuyRBEEdT6pDl2OJ5oU","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"3 Auriculares inalámbricos Bluetooth con diseño intraauricular/d"},{"id":"E9hwrptjz8PpCtxGMoeW","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Audífonos Inalámbricos Deportivos Lenovo Originales 2026, con Pa"},{"id":"hTaadvNVbovdlfXGguWY","de":"Belleza y maquillajes","a":"Cremas faciales","nombre":"Salón de belleza Cordyceps Sinensis crema Facial hidratante nutr"},{"id":"xOFhtROIFB1nuu78uwFZ","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Auriculares Bluetooth 5,3, auriculares para juegos, auriculares "},{"id":"dyJbO5O5L5zWFlLF480Z","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Nuevos Auriculares Bluetooth 9D Estéreo con Bajos Profundos, Aur"},{"id":"Wy074SuXJGCyS13fIJkt","de":"Juguetes","a":"Peluches","nombre":"Metoo Angela muñeco de Navidad de peluche suave de invierno alce"},{"id":"k7QeRCXLVEpAGyBuGIEY","de":"Juguetes","a":"Peluches","nombre":"27 estilos Pokemon peluche serie Yveltal Lucario Aerodactyl Milo"},{"id":"fqZ0G3CicxAKX7kCTHQ5","de":"Juguetes","a":"Peluches","nombre":"Muñecas Metoo Angela originales de 38cm, dulce princesa de cuent"},{"id":"GLCR5rZhbdRA4L9OTkxD","de":"Juguetes","a":"Peluches","nombre":"Nuevo Peluche Kawaii Sanrio de 25cm, Perro Jade Kuromi, Muñeco d"},{"id":"vx8vx0M5kSIFWKv1jtgI","de":"Accesorios para hombre","a":"Joyería y relojes","nombre":"pulsera españa pulsera hombre Conjunto de pulseras de cuero tren"},{"id":"jVM93pu3KGnyYSGTbaxQ","de":"Accesorios para hombre","a":"Lentes","nombre":"Gafas de sol deportivas polarizadas cuadradas clásicas para homb"},{"id":"Ww6AZymCPWcNApEDbq2d","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Auriculares Bluetooth Universales con Gancho Abierto, Reducción "},{"id":"g2FHahVU9AdvNflPTOsn","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Original T75 TWS Control táctil auriculares inalámbricos Bluetoo"},{"id":"qjN76NLVu2DVX4VlioNp","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Audífonos Inalámbricos Bluetooth TWS Mini Slim con Aislamiento d"},{"id":"ssyeifgC8fS9vf33chSv","de":"Hogar y jardín","a":"Muebles de casa","nombre":"Carrito de almacenamiento multifuncional 2026 con estantes abier"},{"id":"04wqPMXe53NDcFNh6jR8","de":"Tecnología","a":"Gadgets y bocinas","nombre":"4K  Waterproof Sport Camera"},{"id":"0CyCX4l1gRKTwaCPsiOh","de":"Ropa de hombre","a":"Calzado de hombre","nombre":"Low-top canvas shoes"},{"id":"0t3PNOmaWEquQWCdyOqS","de":"General","a":"Electrodomésticos","nombre":"Air Conditioner Air Cooler Fan Water Cooling Fan Air Conditionin"},{"id":"1siEMCsPFSnFsSICPMhV","de":"Ropa de mujer","a":"Fajas","nombre":"Women's Lace Breathable High Waist Belly Contracting Fashion Bes"},{"id":"29mn4bzPu7HOebysXb9B","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Action camera accessories"},{"id":"2CYCySiDeB19AlzFHTJz","de":"Tecnología","a":"Herramientas","nombre":"Distance Measuring Instrument Electronic Measuring Ruler Tape Me"},{"id":"2NAJDfEHypGPPYVfC0Qg","de":"Belleza","a":"Belleza y maquillajes","nombre":"New 2 In 1 Hair Straightener Hot Comb Negative Ion Curling Tong "},{"id":"2tt04CeyNbvOlk41oI37","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"YD03 Wireless Bluetooth-compatible Headset TWS Large Screen Smar"},{"id":"3R0KTK4lHSTbDTaisH85","de":"General","a":"Calzado de hombre","nombre":"Canvas shoe lace up low"},{"id":"4BygmaiCRUF148fN41xP","de":"Consolas y videojuegos","a":"Gadgets y bocinas","nombre":"Headphones for gaming gaming"},{"id":"4iSZYGhp7fXW9ztth2jC","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"3 en 1 Cortador de Verduras Manual Accesorios de Cocina Rallador"},{"id":"4kFaADwXDJL0jcNw6ffl","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Action camera accessories"},{"id":"4Q0hn2X3dP6JdGgnXRcu","de":"General","a":"Ropa de mujer","nombre":"Solid Color Sanding V Waist High Waist Hip Lift Loose Casual Wid"},{"id":"4VPfc9ZlnB8LOxdB4QXb","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Mini folding drone"},{"id":"6zLHg7CIGF2Htoly9SfU","de":"Joyería y relojes","a":"Tecnología","nombre":"Fashion Best-seller T02 Smart Call Watch"},{"id":"74dxImpwOq6VPvx6YWqv","de":"Hogar y jardín","a":"Electrodomésticos","nombre":"Winter Air Heater Fan Heater Electric Home Heaters Mini Room Air"},{"id":"8EASv5TuIrVlMBkgTfQY","de":"Tecnología","a":"Luces y lámparas","nombre":"Night Light Galaxy Projector Starry Sky Projector 360 Rotate Pla"},{"id":"9K3qmqMdMZ6XhVr4Pj7M","de":"General","a":"Joyería y relojes","nombre":"European fashion elegant jewelry bride wedding accessories neckl"},{"id":"A0Yn1QVXu4Gsq4A9V4YY","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Cute Bunny Earphones Cute Bunny Earphones"},{"id":"A7E9PQJMs4Vm2MnvEDaU","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Wireless bluetooth headset"},{"id":"ALvWAgsjOPxfLkDqhbh5","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Wireless bluetooth headset"},{"id":"aXNCH0K6rV8tXhAeC3FA","de":"General","a":"Belleza y maquillajes","nombre":"Hair dryer low power"},{"id":"bAtxQQ1JNQ6P5fhPwCCV","de":"Tecnología","a":"Herramientas","nombre":"Distance Measuring Instrument Electronic Measuring Ruler Tape Me"},{"id":"bF9y5VVekyn0Ej7apiwF","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Wireless Bluetooth Headset Low Latency"},{"id":"Bpodg5pMVJwcTF0JPDri","de":"Hogar y jardín","a":"Luces y lámparas","nombre":"New Intelligent G Shaped LED Lamp Bluetooth Speake Wireless Char"},{"id":"BxWHGFEwvqCvbAEzot5A","de":"Ropa de mujer","a":"Belleza y maquillajes","nombre":"Self Cleaning Hair Brush For Women One-key Cleaning Hair Loss Ai"},{"id":"C13SnJNPKQkbUjbAga07","de":"General","a":"Tablets y laptops","nombre":"Bestseller 10 inch Pro 14 Tablet PC Android 12 Google"},{"id":"cBiujlewQGXDimnYoLqh","de":"Ropa de mujer","a":"Calzado de mujer","nombre":"Leather breathable low top shoes"},{"id":"ca2w0ZWQ8rjljy1QLkGu","de":"General","a":"Ropa de hombre","nombre":"Men's Solid Color Casual Loose Short Sleeves"},{"id":"cLyrHepcYvSMKFw56cBu","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"Portable Blender With USB Rechargeable Mini Kitchen Fruit Juice "},{"id":"DaiuDCroLuTlFoMwlZA4","de":"General","a":"Bolsas","nombre":"New Fashion Best-seller Mother Shoulder Messenger Elegant Lady B"},{"id":"dJdv4nRcpxCqqNDiKShW","de":"Equipo de gym","a":"Gadgets y bocinas","nombre":"Wireless Music Headband"},{"id":"dQgu9mAFvZ70AAdl8PiB","de":"Tecnología","a":"Accesorios para auto","nombre":"Auto Vacuum Cleaner Portable Handheld 12V 120W Mini Vacuum Clean"},{"id":"ehTlN69WlDVmx8yHRpiC","de":"General","a":"Tablets y laptops","nombre":"Bestseller 10 inch Pro 14 Tablet PC Android 12 Google"},{"id":"em2y83ZbsPZ7JCb1DXO9","de":"General","a":"Ropa de mujer","nombre":"Slim-fit Striped Mid-rise Stretch Flare Pants In European And Am"},{"id":"Etdj73l6BoUMN5w4HpyG","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Net microphone stand set"},{"id":"fKGLEGm2FgL9DYEzli4m","de":"Equipo de gym","a":"Gadgets y bocinas","nombre":"Wireless Music Headband"},{"id":"fS1TannZTRfgAkDb8POv","de":"Ropa de mujer","a":"Calzado de mujer","nombre":"Low top Martin boots"},{"id":"GDz2dok2cmzJwVFlCISH","de":"Ropa de mujer","a":"Ropa de gym","nombre":"Peach Yoga Pants Hip-lift And Belly Shaping Skinny Slimming Spor"},{"id":"gfUvvrTl3KFykh109TgF","de":"Equipo de gym","a":"Salud","nombre":"Back Stretcher Adjustable Back Cracker Massage Waist Neck Fitnes"},{"id":"GKpsAgG65tJ59NYKgbXU","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Magnetic Levitation Spacecraft UFO With Magnetic Levitation Func"},{"id":"gowjqskE90l4atTivaLg","de":"Tecnología","a":"Salud","nombre":"Outdoor Ultrasonic Mosquito Repellent Is Suitable For Children, "},{"id":"gVT10hgBgkEcV1VFQI0N","de":"General","a":"Ropa de mujer","nombre":"Strapless low-cut backless dress"},{"id":"hefLBZVONE0lxg50x58a","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"In-ear Headset With Microphone Earplugs Gaming Wired Headset"},{"id":"hERRcqkuvNjZV4xwAjHX","de":"Equipo de gym","a":"Gadgets de cocina","nombre":"Rechargeable Model Automatic Stirring Cup Coffee Cup High Value "},{"id":"Ii0PjrtueUqDii2pFa6m","de":"Tecnología","a":"Salud","nombre":"Outdoor Ultrasonic Mosquito Repellent Is Suitable For Children, "},{"id":"IOWxYzxZC5XBiPUCqUlj","de":"General","a":"Calzado de mujer","nombre":"Belt buckle low boots"},{"id":"IuRXP1gSou2MChlXG3Fd","de":"Tecnología","a":"Electrodomésticos","nombre":"Desk Dispenser Electric Water Gallon Automatic Water Bottle Disp"},{"id":"j9thgcBQH57QQmVuT20S","de":"Tecnología","a":"Celulares y Accesorios","nombre":"Wireless Charger For IPhone Fast Charger For Phone Fast Charging"},{"id":"jH9DkbL2GaVpp6c6o7bT","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"New Mini Transparent Wireless Bluetooth Headset Digital Display "},{"id":"JOCWtgI2Fmgn6bpT6hpl","de":"General","a":"Calzado de mujer","nombre":"Low heel cream shoes"},{"id":"JPgRvlxbTb39rs1kSP8e","de":"Tecnología","a":"Accesorios para auto","nombre":"Auto Vacuum Cleaner Portable Handheld 12V 120W Mini Vacuum Clean"},{"id":"jxzeBTHQzyN5bc46vAmZ","de":"Belleza","a":"Belleza y maquillajes","nombre":"New 2 In 1 Hair Straightener Hot Comb Negative Ion Curling Tong "},{"id":"kAbdDoGWt6pH3DnjgDoM","de":"Tecnología","a":"Gadgets y bocinas","nombre":"4K  Waterproof Sport Camera"},{"id":"KLmumHrho2TwKOe4G0Pm","de":"Ropa de mujer","a":"Ropa de gym","nombre":"Womens High-Waisted Yoga Pants With Butt-Lifting Effect"},{"id":"kQ1CzY91AC9yuqeI0Y7m","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Bluetooth headset binaural"},{"id":"kvOPr0jgD4WL2p2fxSpL","de":"Equipo de gym","a":"Hogar y jardín","nombre":"Wall Mounted Automatic Toothpaste Holder Bathroom Accessories Se"},{"id":"Kw2SpmcQHS02IJWVcHQK","de":"Ropa de hombre","a":"Calzado de hombre","nombre":"Men's casual low boots"},{"id":"L0DoRTxbPDoq31Vxx1Jz","de":"Equipo de gym","a":"Ropa de gym","nombre":"High Waist Trousers Yoga Clothes Long Sleeve Trousers"},{"id":"L3DojW06yLpXCR0tSWMT","de":"General","a":"Salud","nombre":"NE3 Ear Cleaner Otoscope Ear Wax Removal Tool With Camera LED Li"},{"id":"Ld2ZX74AmL6XRWyIDgwk","de":"Tecnología","a":"Gadgets y bocinas","nombre":"P30 Bluetooth Headset Low Power Gaming Low Latency"},{"id":"lExJjIkekm3WfNxJIUuc","de":"Tecnología","a":"Celulares y Accesorios","nombre":"Wireless Charger For IPhone Fast Charger For Phone Fast Charging"},{"id":"MahgGnfs2C6nXFFnHKZy","de":"Tecnología","a":"Celulares y Accesorios","nombre":"Compatible with Apple, Tripod Selfie Stick Mobile Universal Live"},{"id":"midxl106EDP3Z5tWZ5fL","de":"Belleza","a":"Belleza y maquillajes","nombre":"Electric Detangling Brush Scalp Massage Hair Brush"},{"id":"mk6jKojaRV0xU5WTz5Hm","de":"General","a":"Gadgets de cocina","nombre":"6blade Portable Blender Mini Juicer Cup Extractor Smoothie USB C"},{"id":"MuWzMOkD4b97uoGIgZHv","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"New OWS Wireless Bluetooth Headset Ear-mounted Ultra-long Standb"},{"id":"NJcK2991Ygjj8sM6kgAb","de":"Tecnología","a":"Herramientas","nombre":"Distance Measuring Instrument Electronic Measuring Ruler Tape Me"},{"id":"Nl68Gke5B5BJHqA9jWDx","de":"Hogar y jardín","a":"Juguetes","nombre":"Magnetic Building Blocks DIY Magnets Toys For Kids Designer Cons"},{"id":"nMrAf1uBcrcMOy0mpQ6m","de":"Ropa de mujer","a":"Belleza y maquillajes","nombre":"Women Eye Shadow Brush Cleaning Tool Portable Electric Makeup Br"},{"id":"NQk46phxvRd7MM1jPSrf","de":"Belleza","a":"Belleza y maquillajes","nombre":"Electric Detangling Brush Scalp Massage Hair Brush"},{"id":"o5kECNd0ut57dB6H0vTR","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"360 Rotate Universal Spill-proof Bowl Dishes"},{"id":"OKA1mlXPhgxVfbo46kUI","de":"General","a":"Joyería y relojes","nombre":"Fashion Hot Seller Shaped Zircon Necklace"},{"id":"otrSQDrLXoPwNfqs0Nl6","de":"Consolas y videojuegos","a":"Gadgets y bocinas","nombre":"Headphones for gaming gaming"},{"id":"oplvSkbuhU5JAGJaEr5U","de":"General","a":"Gadgets de cocina","nombre":"8 In 1 Mandoline Slicer Vegetable Slicer Potato Peeler Carrot On"},{"id":"oYCwinuEfJP8ofFw9jPt","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Net microphone stand set"},{"id":"P8sZNtr1bIYGx3KLYvl2","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Magnetic Bluetooth Earphones For Running XT11 Earphones Sports W"},{"id":"PlVWHogwDR9UaUgfM3NS","de":"Ropa de mujer","a":"Ropa de gym","nombre":"Spliced Contrasting-Color Athletic Yoga Leggings"},{"id":"PN6eCx1XdMpsAHr6ozbF","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Mini folding drone"},{"id":"Pokbx2cQ3Vuc92RcPsB0","de":"Belleza","a":"Belleza y maquillajes","nombre":"EMS Thermal Neck Lifting And Tighten Massager Electric Microcurr"},{"id":"PRJUhXoqeIVwzBvdJLah","de":"Joyería y relojes","a":"Tecnología","nombre":"Y90 Smart Watch GPS Blood Pressure Monitoring Health Smart Watch"},{"id":"pWHqBeKlaMmfOQX0LtbV","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"YD03 Wireless Bluetooth-compatible Headset TWS Large Screen Smar"},{"id":"QNyJDUMkiOVZHV72OF8v","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"New Mini Transparent Wireless Bluetooth Headset Digital Display "},{"id":"RhUurVAGuyxeEBmkXeFl","de":"Juguetes","a":"Accesorios para mascotas","nombre":"Electronic dog toy"},{"id":"RSeSVwwDQCokDthoYOBj","de":"General","a":"Calzado de hombre","nombre":"Large thermal low rise boots"},{"id":"RTresfm6AsaR9rIuCW4y","de":"Equipo de gym","a":"Ropa de hombre","nombre":"Men's Fashion Simple Short Sleeve T-shirt Top"},{"id":"rUUyhpWtJ8qkcLZ3ZLap","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Action camera accessories"},{"id":"rxRLYQyasyRZx6tkE9nl","de":"Consolas y videojuegos","a":"Gadgets y bocinas","nombre":"Headphones for gaming gaming"},{"id":"SfSSzNlZrJO0r7ZE1fgj","de":"General","a":"Ropa de mujer","nombre":"Lace Waistband With Goose Down Non-slip Slimming Tights"},{"id":"soo93KMfQmaaK6g4mBKm","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Noise-canceling Digital Display Gaming Bluetooth Headset AS07"},{"id":"SplGKCNBq4HvD61JhD4w","de":"Tecnología","a":"Gadgets y bocinas","nombre":"YD03 Wireless Bluetooth-compatible Headset TWS Large Screen Smar"},{"id":"tcZuc8TyAstXZgIIvkoe","de":"Equipo de gym","a":"Ropa de hombre","nombre":"Men's Fashion Simple Short Sleeve T-shirt Top"},{"id":"tNzN776xdEaVuBxD2U4K","de":"Tecnología","a":"Gadgets y bocinas","nombre":"YD03 Wireless Bluetooth-compatible Headset TWS Large Screen Smar"},{"id":"TfIaMsGxfPiFAJbR9OIB","de":"Equipo de gym","a":"Hogar y jardín","nombre":"Smoke Removal Air Purification Ashtray Anion Purification Practi"},{"id":"UCjRCcLUhGtzbdIk3TtH","de":"Belleza","a":"Belleza y maquillajes","nombre":"EMS Thermal Neck Lifting And Tighten Massager Electric Microcurr"},{"id":"ufvNxDP5p9FmMD7Q2W37","de":"Juguetes","a":"Accesorios para mascotas","nombre":"Electronic dog toy"},{"id":"uM3HmZmxeYE6gpdJ3mBQ","de":"Tecnología","a":"Luces y lámparas","nombre":"Night Light Galaxy Projector Starry Sky Projector 360 Rotate Pla"},{"id":"uyAU5yFjAPuKVXRHj92R","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Wireless Bluetooth Headset Headset"},{"id":"vgKydbLi97l3h4DyLZXl","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Bonü - B01 Bluetooth Headset Ear Hook Wear"},{"id":"vOg7AgnpXWqZTSyCK9Pm","de":"Ropa de mujer","a":"Calzado de mujer","nombre":"Summer low-top canvas shoes"},{"id":"vr7MkTWPGtrUFCsLG5Bm","de":"Joyería y relojes","a":"Tecnología","nombre":"Y90 Smart Watch GPS Blood Pressure Monitoring Health Smart Watch"},{"id":"Vydr1IUTexegIilYCOPO","de":"General","a":"Joyería y relojes","nombre":"Fashion Best-seller Cross Bracelet"},{"id":"vV5s0e9TPGmXpkMQuNoA","de":"Ropa de hombre","a":"Calzado de hombre","nombre":"New Low Heel 38-48 Men's Side Zipper Solid Low Boots"},{"id":"W44MwtCYSLbMZM7bf2S7","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Wireless Bluetooth Headset Cover"},{"id":"wdeatVJq90bjpKJtG7iw","de":"General","a":"Calzado de hombre","nombre":"Low-cut hiking shoes"},{"id":"wmkgsThQEjLjjdCX8YPg","de":"General","a":"Ropa de mujer","nombre":"Low-cut knotted solid jumpsuit"},{"id":"WuX2yU69Uyf7Kmd49Kyo","de":"General","a":"Gadgets y bocinas","nombre":"New Low-latency Gaming Headset"},{"id":"Wvt8lrT1Nnu0FsDfwJOq","de":"Joyería y relojes","a":"Tecnología","nombre":"Sports Smart Watch DZ09 Card Phone Watch"},{"id":"wZwN0f2dGuD713lpMTWq","de":"Tecnología","a":"Herramientas","nombre":"Distance Measuring Instrument Electronic Measuring Ruler Tape Me"},{"id":"x30ltugn5VdFeyRxnHCA","de":"Hogar y jardín","a":"Gadgets de cocina","nombre":"360 Rotate Universal Spill-proof Bowl Dishes"},{"id":"XN72JqZmnjznwZUh3u7t","de":"Belleza","a":"Belleza y maquillajes","nombre":"Self Cleaning Hair Brush For Women One-key Cleaning Hair Loss Ai"},{"id":"xTIAm05yCdUYaj3zC2wM","de":"Tecnología","a":"Celulares y Accesorios","nombre":"Compatible with Apple, Tripod Selfie Stick Mobile Universal Live"},{"id":"Xvmwo2x8S88nu3FSYAOa","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Magnetic Bluetooth Earphones For Running XT11 Earphones Sports W"},{"id":"xX8BQFzsnSEFJH0m57eN","de":"General","a":"Fajas","nombre":"High Waist Belly Shaping Panties Corset Butt-lift Underwear"},{"id":"y8riJTSbu9AAM8vFsYGa","de":"Tecnología","a":"Gadgets y bocinas","nombre":"W11 Gaming Bluetooth Headset G11 Ultra-low Latency And Low Power"},{"id":"YeDMREJ9vR05FTFZ4Yfm","de":"Ropa de niños","a":"Luces y lámparas","nombre":"Creative Note Board Creative Led Night Light USB Message Board H"},{"id":"YmAwEV2urnuwl10GwfkN","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Cute Bunny Earphones Cute Bunny Earphones"},{"id":"Z40macT2nRurCPeRHqZv","de":"Joyería y relojes","a":"Tecnología","nombre":"Sports Smart Watch DZ09 Card Phone Watch"},{"id":"zfTss49vP08IXMbb0SLD","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"In-ear Headset With Microphone Earplugs Gaming Wired Headset"},{"id":"zfy1iX3PCX7TpjBpcZjs","de":"Tecnología","a":"Gadgets y bocinas","nombre":"Magnetic Levitation Spacecraft UFO With Magnetic Levitation Func"},{"id":"zo6TVEqHO9kYoTPC2mvc","de":"Ropa de hombre","a":"Calzado de hombre","nombre":"Men's low-top business shoes"},{"id":"ZSQhho1bhK89wMUc71ol","de":"Celulares y Accesorios","a":"Gadgets y bocinas","nombre":"Action camera accessories"},{"id":"Zsyl7NLLNXcnQfobGB46","de":"Equipo de gym","a":"Ropa de gym","nombre":"Women's Exercise Yoga Clothes High Waist Hip Lift Pocket Sweatpa"}];</script>
+<script>
+/* ===== [SEED-FLASH v9.6 2026-12-14] PRODUCTOS FLASH EMBEBIDOS ======================
+   La cuota de Firestore agotada dejaba el llenado Flash en CERO y el slider nunca
+   aparecia. Ahora la pagina trae SU PROPA semilla: 33 productos REALES de CJ (pid,
+   variante y costo reales, buscados hoy), todos con la formula de la casa
+   (costo x 1.50, sin cashback, menos de $120 MXN) y cubriendo la LISTA COMPLETA de
+   Alberto: tecnologia, audifonos, celulares, relojes, gadget de cocina, gadget de
+   bano, lentes, ropa de hombre y de mujer, abrigos, ropa interior, estantes, juego
+   de cuchillos, juego de cucharas, juguetes, peluches, bolsas, luces y maquillaje.
+   - El slider FLASH se ve INMEDIATAMENTE al abrir la pagina, con o sin cuota.
+   - Cuando el llenado del backend traiga los Flash de la BD, se mezclan sin repetir
+     (si un nombre ya existe, la semilla se retira sola) y el slider crece a 200.
+   - Son comprables: su id lleva la variante CJ (seedflash-<vid>) y el backend v9.6
+     la usa para el pedido automatico. Sin ese parche, el pedido queda 'mapeo-
+     pendiente' con aviso por WhatsApp (se pasa manual, no se pierde nada).
+   ================================================================================ */
+window.__SEED_FLASH = [
+    {"id":"seedflash-2612121228221632000","sku":"CJNS3815775","nombre":"LED Digital Band Watch Kids Teen  White Silicone -White","descripcion":"LED Digital Band Watch Kids Teen  White Silicone -White","categoria":"Tecnología","precioFinal":19.99,"precioOriginal":22.99,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/12/12/f475f64b-92ef-4c6e-8194-359dafdb00aa_fine.jpeg"],"proveedor":"Bonü","refHash":"pzfnzn7","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612121228221630800","cjSku":"CJNS3815775","cjVidDefault":"2612121228221632000","costoCJUsd":0.67},
+    {"id":"seedflash-2612130803251626100","sku":"CJYD3816865","nombre":"The Phone Charger Features Smart Automatic Power-off When Fully Charged","descripcion":"The Phone Charger Features Smart Automatic Power-off When Fully Charged","categoria":"Tecnología","precioFinal":52.99,"precioOriginal":60.94,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/13/07/66a863df-7cf1-4817-9cd8-71a839e02e33_trans.jpeg"],"proveedor":"Bonü","refHash":"pfa4hyr","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130803251625200","cjSku":"CJYD3816865","cjVidDefault":"2612130803251626100","costoCJUsd":1.75},
+    {"id":"seedflash-2612080644031627900","sku":"CJYD3797608","nombre":"Microphone Speaker Microphone Home KTV Set Wireless Bluetooth For Children","descripcion":"Microphone Speaker Microphone Home KTV Set Wireless Bluetooth For Children","categoria":"Gadgets y bocinas","precioFinal":92.99,"precioOriginal":106.94,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/08/06/88ea4372-62ce-4447-acbe-6f707fd703fe_trans.jpeg"],"proveedor":"Bonü","refHash":"p1dfjw3a","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612080644031627000","cjSku":"CJYD3797608","cjVidDefault":"2612080644031627900","costoCJUsd":3.09},
+    {"id":"seedflash-2612130302431658000","sku":"CJJT3816275","nombre":"Business-style Shockproof Phone Case With Card Slot Holder","descripcion":"Business-style Shockproof Phone Case With Card Slot Holder","categoria":"Celulares y Accesorios","precioFinal":54.99,"precioOriginal":63.24,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/b9bff962-7dac-456a-9c53-a45a5683e741.jpg"],"proveedor":"Bonü","refHash":"plwnhgx","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130302431657100","cjSku":"CJJT3816275","cjVidDefault":"2612130302431658000","costoCJUsd":1.84},
+    {"id":"seedflash-2612130258361608300","sku":"CJJT3816265","nombre":"Flip-style Phone Case With Card Slots","descripcion":"Flip-style Phone Case With Card Slots","categoria":"Celulares y Accesorios","precioFinal":62.99,"precioOriginal":72.44,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/5d374bfd-aec1-4217-974e-461c012c2618.jpg"],"proveedor":"Bonü","refHash":"p95khq3","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130258361607400","cjSku":"CJJT3816265","cjVidDefault":"2612130258361608300","costoCJUsd":2.11},
+    {"id":"seedflash-2612140230431632600","sku":"CJYD3817694","nombre":"Ceramic Long-handled Spoon Extended Ramen Soup Spoon","descripcion":"Ceramic Long-handled Spoon Extended Ramen Soup Spoon","categoria":"Gadgets de cocina","precioFinal":12.99,"precioOriginal":14.94,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/28998160-92d8-48fe-9f49-3fdcb5019c4f.jpg"],"proveedor":"Bonü","refHash":"p1qgi7sf","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612140230431631600","cjSku":"CJYD3817694","cjVidDefault":"2612140230431632600","costoCJUsd":0.42},
+    {"id":"seedflash-2612090134151649700","sku":"CJJT3802149","nombre":"304 Stainless Steel Fork Knife And Spoon","descripcion":"304 Stainless Steel Fork Knife And Spoon","categoria":"Gadgets de cocina","precioFinal":116.99,"precioOriginal":134.54,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/09/01/7ff237fe-40e1-4180-b326-99f6c33c6df1.jpg"],"proveedor":"Bonü","refHash":"p1he6vof","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612090134151648800","cjSku":"CJJT3802149","cjVidDefault":"2612090134151649700","costoCJUsd":3.9},
+    {"id":"seedflash-xCJYD3815764","sku":"CJYD3815764","nombre":"Best-selling In-stock Sunflower Seed Shelling Gadget Hand-cranked Stress-relief Toy","descripcion":"Best-selling In-stock Sunflower Seed Shelling Gadget Hand-cranked Stress-relief Toy","categoria":"Gadgets de cocina","precioFinal":15.99,"precioOriginal":18.39,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/12/12/6b5c5dc8-ad07-4f3a-ada6-4ac3da1d7151_trans.jpeg"],"proveedor":"Bonü","refHash":"p1mfhc0r","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612121225491667000","cjSku":"CJYD3815764","cjVidDefault":"","costoCJUsd":0.53},
+    {"id":"seedflash-2612121117041653301","sku":"CJYD3815597","nombre":"Stainless Steel Five Layer Scallion Shears - Multi Blade Kitchen Herb Cutter for Green Oni","descripcion":"Stainless Steel Five Layer Scallion Shears - Multi Blade Kitchen Herb Cutter for Green Oni","categoria":"Gadgets de cocina","precioFinal":48.99,"precioOriginal":56.34,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/bb2802e7-2eae-4818-a86a-307ee3305d74.jpg"],"proveedor":"Bonü","refHash":"p1e8ecof","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612121117041652300","cjSku":"CJYD3815597","cjVidDefault":"2612121117041653301","costoCJUsd":1.62},
+    {"id":"seedflash-xCJYD3815236","sku":"CJYD3815236","nombre":"Diatomaceous Earth Water-absorbent And Stain-resistant Kitchen Floor Mat","descripcion":"Diatomaceous Earth Water-absorbent And Stain-resistant Kitchen Floor Mat","categoria":"Gadgets de cocina","precioFinal":17.99,"precioOriginal":20.69,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/a5741ef3-2a9f-4446-a2a3-f280e016dff6.jpg"],"proveedor":"Bonü","refHash":"ppq0bta","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612120859481639900","cjSku":"CJYD3815236","cjVidDefault":"","costoCJUsd":0.58},
+    {"id":"seedflash-2612130056451668000","sku":"CJYD3816111","nombre":"Multi-layer Sealed Storage Container For Cooked Food Refrigeration","descripcion":"Multi-layer Sealed Storage Container For Cooked Food Refrigeration","categoria":"Hogar y jardín","precioFinal":19.99,"precioOriginal":22.99,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/a55edf9d-8f8d-4a40-9c02-4a8fd3619c88.jpg"],"proveedor":"Bonü","refHash":"phnww0q","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130056451667100","cjSku":"CJYD3816111","cjVidDefault":"2612130056451668000","costoCJUsd":0.64},
+    {"id":"seedflash-2612130649241678900","sku":"CJYD3816638","nombre":"3-inch Low-pressure Shower Head With Booster Function","descripcion":"3-inch Low-pressure Shower Head With Booster Function","categoria":"Hogar y jardín","precioFinal":82.99,"precioOriginal":95.44,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/13/06/7dba73d9-954e-4c03-9c89-f0c22899e412_water.jpeg"],"proveedor":"Bonü","refHash":"p6dgnsx","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130649241678100","cjSku":"CJYD3816638","cjVidDefault":"2612130649241678900","costoCJUsd":2.76},
+    {"id":"seedflash-2612121134561654700","sku":"CJYD3815628","nombre":"No-drill Cable Organizer, Plug And Wire Holder, Wall-mounted Data Cable Clip, Power Cord S","descripcion":"No-drill Cable Organizer, Plug And Wire Holder, Wall-mounted Data Cable Clip, Power Cord S","categoria":"Hogar y jardín","precioFinal":38.99,"precioOriginal":44.84,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/12/11/cfc547d9-874b-4df9-b62b-72ff4b5ad8d6_trans.jpeg"],"proveedor":"Bonü","refHash":"p1mfjj97","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612121134561653800","cjSku":"CJYD3815628","cjVidDefault":"2612121134561654700","costoCJUsd":1.28},
+    {"id":"seedflash-xCJBQ3750571","sku":"CJBQ3750571","nombre":"Summer Sunglasses Integrated Visor Baseball Cap","descripcion":"Summer Sunglasses Integrated Visor Baseball Cap","categoria":"Lentes y gorras","precioFinal":73.99,"precioOriginal":85.09,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/eca0016d-541b-4a24-9ebf-19944a7b2f89.jpg"],"proveedor":"Bonü","refHash":"ps4ghq2","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2611250705561608100","cjSku":"CJBQ3750571","cjVidDefault":"","costoCJUsd":2.48},
+    {"id":"seedflash-2612121333511622000","sku":"CJYD3815915","nombre":"Womens Invisible Thong Breathable Sports T-back Low-rise Seamless Plus-size Underwear","descripcion":"Womens Invisible Thong Breathable Sports T-back Low-rise Seamless Plus-size Underwear","categoria":"Ropa de mujer","precioFinal":24.99,"precioOriginal":28.74,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/7d4bfc8e-7754-4ac1-af05-0442fba26d52.jpg"],"proveedor":"Bonü","refHash":"p14ru1yj","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612121333511621100","cjSku":"CJYD3815915","cjVidDefault":"2612121333511622000","costoCJUsd":0.81},
+    {"id":"seedflash-2612140131011657800","sku":"CJWZ3817428","nombre":"Solid-color Cable-knit Wool Socks For Women Thickened And Fleece-lined For Autumn And Wint","descripcion":"Solid-color Cable-knit Wool Socks For Women Thickened And Fleece-lined For Autumn And Wint","categoria":"Ropa de mujer","precioFinal":23.99,"precioOriginal":27.59,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/14/01/341924d8-2e30-4dda-ab6f-341e89453d55_trans.jpeg"],"proveedor":"Bonü","refHash":"p2qsh4b","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612140131011657000","cjSku":"CJWZ3817428","cjVidDefault":"2612140131011657800","costoCJUsd":0.78},
+    {"id":"seedflash-xCJCS3816644","sku":"CJCS3816644","nombre":"Women's Printed Loose-Fit Pullover Long-Sleeve Round-Neck Top","descripcion":"Women's Printed Loose-Fit Pullover Long-Sleeve Round-Neck Top","categoria":"Ropa de mujer","precioFinal":89.99,"precioOriginal":103.49,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/13/06/07575038-5adf-4c03-9734-4ecd591f921b_fine.jpeg"],"proveedor":"Bonü","refHash":"pd90qwq","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130652311676400","cjSku":"CJCS3816644","cjVidDefault":"","costoCJUsd":3.0},
+    {"id":"seedflash-2612130440561633700","sku":"CJYZ3816396","nombre":"Best-selling Multi-colored Versatile Stress-relief Toy","descripcion":"Best-selling Multi-colored Versatile Stress-relief Toy","categoria":"Juguetes","precioFinal":18.99,"precioOriginal":21.84,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/0b9f46eb-f5d0-4e9d-81ed-a9067027f424.jpg"],"proveedor":"Bonü","refHash":"p1j1j2vq","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130440561632600","cjSku":"CJYZ3816396","cjVidDefault":"2612130440561633700","costoCJUsd":0.63},
+    {"id":"seedflash-2612130730161654200","sku":"CJMR3813612","nombre":"Cute Star Plush Toy Pillow Waist Cushion","descripcion":"Cute Star Plush Toy Pillow Waist Cushion","categoria":"Juguetes","precioFinal":102.99,"precioOriginal":118.44,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/05330f42-7240-45b5-be16-c0908bde788a.jpg"],"proveedor":"Bonü","refHash":"pkmqz9","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130730161653400","cjSku":"CJMR3813612","cjVidDefault":"2612130730161654200","costoCJUsd":3.43},
+    {"id":"seedflash-xCJJT3816227","sku":"CJJT3816227","nombre":"Children's Toy Skeleton Building Blocks Assembly","descripcion":"Children's Toy Skeleton Building Blocks Assembly","categoria":"Juguetes","precioFinal":55.99,"precioOriginal":64.39,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/13/02/58eb2ece-189d-42b3-8caa-55a20d422fd5.jpg"],"proveedor":"Bonü","refHash":"p2wxq52","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130231541615900","cjSku":"CJJT3816227","cjVidDefault":"","costoCJUsd":1.86},
+    {"id":"seedflash-2612130853021661800","sku":"CJZT3816940","nombre":"Cloud-shaped Plush Pillow Creative Cushion","descripcion":"Cloud-shaped Plush Pillow Creative Cushion","categoria":"Peluches","precioFinal":90.99,"precioOriginal":104.64,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/e1a06992-631b-4b67-986c-6328fbba32f8.jpg"],"proveedor":"Bonü","refHash":"pa3qb21","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130853021660900","cjSku":"CJZT3816940","cjVidDefault":"2612130853021661800","costoCJUsd":3.05},
+    {"id":"seedflash-2612121241161653400","sku":"CJNS3815806","nombre":"Small Square Shoulder Bag Mini Women's","descripcion":"Small Square Shoulder Bag Mini Women's","categoria":"Bolsas","precioFinal":54.99,"precioOriginal":63.24,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/1b4e2bf4-0f35-4d1a-a2a7-53d23356b6d4.jpg"],"proveedor":"Bonü","refHash":"p1beewer","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612121241161652600","cjSku":"CJNS3815806","cjVidDefault":"2612121241161653400","costoCJUsd":1.84},
+    {"id":"seedflash-2612130619291629500","sku":"CJYD3816580","nombre":"Simple Outdoor Plastic Waterproof Wall Light","descripcion":"Simple Outdoor Plastic Waterproof Wall Light","categoria":"Luces y lámparas","precioFinal":107.99,"precioOriginal":124.19,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/14/01/ea543a1e-b485-406c-8f8c-652e6ae7a1df_fine.jpeg"],"proveedor":"Bonü","refHash":"p9xs2hu","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130619291628500","cjSku":"CJYD3816580","cjVidDefault":"2612130619291629500","costoCJUsd":3.6},
+    {"id":"seedflash-xCJYD3806426","sku":"CJYD3806426","nombre":"Hengfang Liquid Eyeliner Pen - Ultra Fine Tip Waterproof Smudge Proof Long Lasting Black E","descripcion":"Hengfang Liquid Eyeliner Pen - Ultra Fine Tip Waterproof Smudge Proof Long Lasting Black E","categoria":"Belleza y maquillajes","precioFinal":20.99,"precioOriginal":24.14,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/11/06/83035d9c-99f4-40f8-862e-04acb282b47e_water.jpeg"],"proveedor":"Bonü","refHash":"p15781xz","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612110631481635300","cjSku":"CJYD3806426","cjVidDefault":"","costoCJUsd":0.69},
+    {"id":"seedflash-2612110641571673000","sku":"CJYD3810722","nombre":"16-piece Skin-tone Eye Makeup Brush Set","descripcion":"16-piece Skin-tone Eye Makeup Brush Set","categoria":"Belleza y maquillajes","precioFinal":104.99,"precioOriginal":120.74,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/04b6c060-a99a-40f2-9f19-d22311f9c915.jpg"],"proveedor":"Bonü","refHash":"p191qn4n","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612110641571672100","cjSku":"CJYD3810722","cjVidDefault":"2612110641571673000","costoCJUsd":3.51},
+    {"id":"seedflash-2610180651421625700","sku":"CJYP3279869","nombre":"Mini Silicone Sleep Earbuds - Wireless Bluetooth Noise Cancelling Headphones with Long Bat","descripcion":"Mini Silicone Sleep Earbuds - Wireless Bluetooth Noise Cancelling Headphones with Long Bat","categoria":"Gadgets y bocinas","precioFinal":87.99,"precioOriginal":101.19,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/10/18/09/5df54112-43ba-41f7-aea1-785faf2eca41_trans.jpeg"],"proveedor":"Bonü","refHash":"p179mxga","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2610180651421624700","cjSku":"CJYP3279869","cjVidDefault":"2610180651421625700","costoCJUsd":2.94},
+    {"id":"seedflash-2107346561020715010","sku":"CJEJ3225207","nombre":"KP-116 Cross-border New Arrival True Wireless In-Ear Bluetooth Earbuds Ideal For Sports Ga","descripcion":"KP-116 Cross-border New Arrival True Wireless In-Ear Bluetooth Earbuds Ideal For Sports Ga","categoria":"Gadgets y bocinas","precioFinal":109.99,"precioOriginal":126.49,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/d340ac64-b8e5-48f3-a850-ea224edc04fa.jpg"],"proveedor":"Bonü","refHash":"p7q4f6a","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2107346560957800449","cjSku":"CJEJ3225207","cjVidDefault":"2107346561020715010","costoCJUsd":3.68},
+    {"id":"seedflash-2612070700461608700","sku":"CJYD3794420","nombre":"Men's Boxer Briefs 3-Pack - Comfortable Breathable Underwear Trunks for Daily Wear","descripcion":"Men's Boxer Briefs 3-Pack - Comfortable Breathable Underwear Trunks for Daily Wear","categoria":"Ropa de hombre","precioFinal":78.99,"precioOriginal":90.84,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/b492f4c4-53ea-4578-a535-a35d79be15e6.jpg"],"proveedor":"Bonü","refHash":"p6vw5cr","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612070700461607800","cjSku":"CJYD3794420","cjVidDefault":"2612070700461608700","costoCJUsd":2.65},
+    {"id":"seedflash-xCJYD3782893","sku":"CJYD3782893","nombre":"Men's Bamboo Fiber Boxer Briefs With Gun And Bullet Separation Breathable Open Fly Underwe","descripcion":"Men's Bamboo Fiber Boxer Briefs With Gun And Bullet Separation Breathable Open Fly Underwe","categoria":"Ropa de hombre","precioFinal":57.99,"precioOriginal":66.69,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/c8c9aaaa-30d3-4ef9-9129-06dae5c46776.jpg"],"proveedor":"Bonü","refHash":"ppk4yad","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612060328261642000","cjSku":"CJYD3782893","cjVidDefault":"","costoCJUsd":1.93},
+    {"id":"seedflash-2612130840361610001","sku":"CJYD3816921","nombre":"Footprint Mud Cat Dog Hand And Foot Memorial Keepsake","descripcion":"Footprint Mud Cat Dog Hand And Foot Memorial Keepsake","categoria":"Accesorios para mascotas","precioFinal":42.99,"precioOriginal":49.44,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/532dd517-4c75-496a-b2d5-f9a0042b7adb.jpg"],"proveedor":"Bonü","refHash":"p1e66z6g","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130840351619200","cjSku":"CJYD3816921","cjVidDefault":"2612130840361610001","costoCJUsd":1.42},
+    {"id":"seedflash-xCJYD3816749","sku":"CJYD3816749","nombre":"3D Digital Print Cartoon Dog Baseball Cap - Unisex Outdoor Casual Hat With Custom Logo Sup","descripcion":"3D Digital Print Cartoon Dog Baseball Cap - Unisex Outdoor Casual Hat With Custom Logo Sup","categoria":"Accesorios para mascotas","precioFinal":71.99,"precioOriginal":82.79,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/097f9823-9c7e-4f1a-8f56-ee0f13ef8a7f.jpg"],"proveedor":"Bonü","refHash":"p1hv43s4","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130718581653700","cjSku":"CJYD3816749","cjVidDefault":"","costoCJUsd":2.39},
+    {"id":"seedflash-xCJWJ3815379","sku":"CJWJ3815379","nombre":"Solid Color Knitted Poncho Sweater with Sleeves - Versatile Shawl Wrap Cape for Women Autu","descripcion":"Solid Color Knitted Poncho Sweater with Sleeves - Versatile Shawl Wrap Cape for Women Autu","categoria":"Ropa de mujer","precioFinal":79.99,"precioOriginal":91.99,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://oss-cf.cjdropshipping.com/product/2026/12/12/09/2a07489a-db96-4a4a-9d73-4a131ccdf41c.jpg"],"proveedor":"Bonü","refHash":"plgwnsp","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612120935341652300","cjSku":"CJWJ3815379","cjVidDefault":"","costoCJUsd":2.67},
+    {"id":"seedflash-2612130135321677300","sku":"CJYD3816138","nombre":"Wall-mounted Drill-free Knife Organizer For The Kitchen","descripcion":"Wall-mounted Drill-free Knife Organizer For The Kitchen","categoria":"Gadgets de cocina","precioFinal":36.99,"precioOriginal":42.54,"descuento":13,"stock":100,"tipo":"Flash","rating":0,"imagenes":["https://cf.cjdropshipping.com/quick/product/a0ede8ce-613c-4f5a-9467-eb7c12ad10d0.jpg"],"proveedor":"Bonü","refHash":"pba4vtj","costoEnvio":0,"envioGratis":true,"tasaIVA":16,"fechaAgregado":"2026-12-14T03:00:00.000Z","cashbackPromo":0,"sinCashback":true,"regalo":false,"pctBonuGift":0,"flashFuente":"CJ","cjPid":"CJ2612130135321676400","cjSku":"CJYD3816138","cjVidDefault":"2612130135321677300","costoCJUsd":1.23}
+];
+
+/* Mezcla la semilla con los productos de la BD sin duplicar ni uno (por nombre) */
+window.__semillaFlashMezcla = function (lista) {
+  try {
+    const base = Array.isArray(lista) ? lista : [];
+    const __normS = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const nombresBD = new Set(base.map(p => __normS(p.nombre)));
+    const extra = (window.__SEED_FLASH || []).filter(s => s && s.nombre && !nombresBD.has(__normS(s.nombre)));
+    if (!extra.length) return base;
+    return extra.concat(base);
+  } catch (eSeed) { return lista; }
+};
+
+/* Filtro de JUGUETES de ninos y ninas (copia fiel de flEsJugueteNinos del backend v9.5):
+   ForeverLand muestra SOLO juguetes aunque la BD todavia traiga colados. */
+window.__esJugueteNinos = function (nombre) {
+  const FL_NO_SUBSTR = ['decor','adorn','naviden','christma','xmas','ornament','statue','estatua','limpiez','clean','sharpe','afilad','cuchill','knife','knive','cuchar','spoon','fork','tenedor','cutlery','cubiert','keychain','key chain','llaver','catnip','maquillaj','makeup','cosmetic','perfum','fraganc','lipstick','labial','nail','postiz','shampoo','toothbrush','cepillo dental','jabon','soap','candle','vela','lamp','lampar','bols','bag','handbag','backpack','mochila','estant','shelf','shelv','organizad','organizer','storage','contened','hanger','percha','cortin','curtain','almohad','pillow','cojin','cushion','jarron','vase','herram','tool','screwdriver','destornill','taladr','drill','cargador','charger','usb','bater','batter','lighter','encended','ashtray','cenic','paragua','umbrella','carter','wallet','earring','arete','necklace','bracelet','pulser','joyer','jewelry','anillo','hairbrush','hair brush','razor','afeitad','sandal','zapato','slipper','pantufl','underwear','boxer','sosten','panty','braga','camiset','shirt','tshirt','dress','vestid','sudader','hoodie','jacket','abrigo','coat','clothing','tablet','laptop','computad','airpod','earphone','audifon','headphon','bocina','speaker','adult','rug','alfombra','tumbler','smart watch','smartwatch','thermo','termo','botella','bottle','lonchera','lunchbox','poster','compras','shopping','hamster','pendant','dije','colgante','charm','voodoo','bobblehead','llavero'];
+  const FL_NO_PALABRA = ['cat','dog','pet','gato','gatito','perro','perrito','cachorro','kitten','puppy','bird','pajaro','hamster','mascota','ring','bank','alcancia','comb','peine','sex'];
+  const FL_SI_PALABRA = ['toy','juguete','doll','muneca','muneco','peluche','plush','stuffed','puzzle','rompecabezas','bloque','bloques','block','blocks','building','brick','lego','fidget','squishy','squish','slime','antiestres','pop it','popit','spinner','action figure','figura','figure','figurine','dinosaur','dino','unicorn','unicornio','teddy','osito','kids','kid','nino','nina','ninos','ninas','children','child','baby','bebe','infant','toddler','educational','educativo','learning','montessori','stem','diecast','die cast','rc','radio control','remote control','coche','carrito','tren','train','marble run','canica','yoyo','yo yo','trompo','spinning top','kite','cometa','burbuja','bubble','plastilina','playdough','play doh','kinetic sand','arena magica','pistola de agua','water gun','water pistol','nerf','dart','bowling','chess','ajedrez','domino','board game','juego de mesa','cartas','card game','maze','laberinto','musical','piano','tambor','drum','xilofono','crayon','pintar','dibujo','drawing','sticker','pegatina','tatuaje','disfraz','costume','titere','puppet','marioneta','robot','walkie talkie','telescopio','telescope','pelota','ball','cocinita','play kitchen','magic cube','cubo magico','rubik','balloon','helicopter','truck','camion','excavator','excavadora','digger','bulldozer','vehicle','vehiculo','miniature','miniatura','pinata','rattle','sonaja','playhouse'];
+  try {
+    const t = String(nombre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+    if (!t) return false;
+    for (const s of FL_NO_SUBSTR) if (t.indexOf(s) >= 0) return false;
+    for (const p of FL_NO_PALABRA) if (new RegExp('(^| )' + p + '(s|es)?( |$)').test(t)) return false;
+    for (const b of FL_SI_PALABRA) if (new RegExp('(^| )' + b.split(' ').join(' +') + '(s|es)?( |$)').test(t)) return true;
+    return false;
+  } catch (eJ) { return false; }
+};
+</script>
 <script type="module">
 // =====================================================================
 // CONFIGURACIÓN Y CONSTANTES
@@ -2137,7 +2231,7 @@ const auth = getAuth(app);
 const stripe = Stripe(STRIPE_PK);
 
 // Categorías
-const CATEGORIAS = ['Ropa de hombre', 'Accesorios para hombre', 'Ropa de mujer', 'Accesorios de mujer', 'Bolsas', 'General', 'Tecnología', 'Ropa de niños', 'Joyería y relojes', 'Calzado de mujer', 'Calzado de hombre', 'Ropa de gym', 'Celulares y Accesorios', 'Hogar y jardín', 'Gadgets y bocinas', 'Juguetes', 'Tablets y laptops', 'Consolas y videojuegos', 'Lentes y gorras', 'Belleza y maquillajes', 'Electrodomésticos', 'Accesorios para auto', 'Herramientas', 'Libros y cursos', 'Accesorios para mascotas', 'Suplementos', 'Cremas faciales', 'Cremas corporales', 'Fajas', 'Salud', 'Perfumes', 'Lociones', 'Lentes', 'Peluches', 'Luces y lámparas', 'Gadgets de cocina', 'Papelería y oficina', 'Muebles de oficina', 'Muebles de casa', 'Blancos y almohadas'];
+const CATEGORIAS = ['Ropa de hombre', 'Accesorios para hombre', 'Ropa de mujer', 'Accesorios de mujer', 'Bolsas', 'General', 'Tecnología', 'Ropa de niños', 'Joyería y relojes', 'Calzado de mujer', 'Calzado de hombre', 'Ropa de gym', 'Equipo de gym', 'Celulares y Accesorios', 'Hogar y jardín', 'Gadgets y bocinas', 'Juguetes', 'Tablets y laptops', 'Consolas y videojuegos', 'Lentes y gorras', 'Belleza y maquillajes', 'Electrodomésticos', 'Accesorios para auto', 'Herramientas', 'Libros y cursos', 'Accesorios para mascotas', 'Suplementos', 'Cremas faciales', 'Cremas corporales', 'Fajas', 'Salud', 'Perfumes', 'Lociones', 'Lentes', 'Peluches', 'Luces y lámparas', 'Gadgets de cocina', 'Papelería y oficina', 'Muebles de oficina', 'Muebles de casa', 'Blancos y almohadas'];
 /* [CAT-TEMP 2026-11-20] «Temporada» también existe como CATEGORÍA al subir/editar productos:
    el admin la elige en el select de categoría y además asigna la temporada (Navidad, Halloween…) */
 const CATEGORIAS_FORM = CATEGORIAS.concat(['Temporada']);
@@ -2189,8 +2283,8 @@ async function cargarCategoriasExtra() {
   } catch (e) { console.warn('CATEGORIA-NUEVA:', e && e.message); }
 }
 function etiquetaCategoria(c) { return c === 'Temporada' ? '🎄 Temporada' : c; }
-const SECCIONES = ['Ofertas', 'Promociones', 'Especiales', 'Top', 'Chic', 'Galante', 'Flash', 'SuperBonü'];
-const TIPO_GLOW = { Ofertas: 'glow-offers', Promociones: 'glow-promociones', Especiales: 'glow-especiales', Top: 'glow-top', Chic: 'glow-chic', Galante: 'glow-galante', Flash: 'glow-flash', SuperBonü: 'glow-superbonu' };
+const SECCIONES = ['Ofertas', 'Promociones', 'Especiales', 'Top', 'Chic', 'Galante', 'Flash', 'ForeverLand', 'SuperBonü'];
+const TIPO_GLOW = { Ofertas: 'glow-offers', Promociones: 'glow-promociones', Especiales: 'glow-especiales', Top: 'glow-top', Chic: 'glow-chic', Galante: 'glow-galante', Flash: 'glow-flash', ForeverLand: 'glow-foreverland', SuperBonü: 'glow-superbonu' };
 const MEDIDAS = ['2','2 1/2','3','3 1/2','4','4 1/2','5','5 1/2','6','6 1/2','7','7 1/2','8','8 1/2','9','9 1/2','10','10 1/2','11']; /* [MEDIDAS-2 2026-12-03] ahora empieza en 2 y 2 1/2 */
 const TALLAS = ['XS','S','M','L','XL','XXL','XXXL'];
 const TAMANOS = ['40cm','50cm','60cm','70cm','80cm','90cm','100cm','110cm','120cm','130cm'];
@@ -2646,6 +2740,7 @@ const TRADUCCIONES = {
     'chic': 'Chic',
     'galante': 'Galante',
     'flash': 'Flash',
+    'foreverland': 'ForeverLand',
     'superbonu': 'Super Bonü',
     'servicios_plus': 'Servicios Plus',
     'envios_gratis': 'Envíos Gratis',
@@ -3055,6 +3150,7 @@ const TRADUCCIONES = {
     'chic': 'Chic',
     'galante': 'Galant',
     'flash': 'Flash',
+    'foreverland': 'ForeverLand',
     'superbonu': 'Super Bonü',
     'servicios_plus': 'Plus Services',
     'envios_gratis': 'Free Shipping',
@@ -3464,6 +3560,7 @@ const TRADUCCIONES = {
     'chic': 'Chic',
     'galante': 'Galant',
     'flash': 'Blitz',
+    'foreverland': 'ForeverLand',
     'superbonu': 'Super Bonü',
     'servicios_plus': 'Plus-Services',
     'envios_gratis': 'Kostenloser Versand',
@@ -3873,6 +3970,7 @@ const TRADUCCIONES = {
     'chic': 'Chic',
     'galante': 'Galante',
     'flash': 'Flash',
+    'foreverland': 'ForeverLand',
     'superbonu': 'Super Bonü',
     'servicios_plus': 'Serviços Plus',
     'envios_gratis': 'Frete Grátis',
@@ -4282,6 +4380,7 @@ const TRADUCCIONES = {
     'chic': 'أنيق',
     'galante': 'جذاب',
     'flash': 'فلاش',
+    'foreverland': 'فوريفيرلاند',
     'superbonu': 'سوبر Bonü',
     'servicios_plus': 'خدمات بلس',
     'envios_gratis': 'شحن مجاني',
@@ -5607,21 +5706,73 @@ window.__HERO_RESERVA = {
   "https://bonu-backend.onrender.com/img-db/imgmxa195rr4rvbtat.jpg": "/hero-reserva/slide6.jpg?v=2",
   "https://bonu-backend.onrender.com/img-db/imgmxa19619vhod4hr.jpg": "/hero-reserva/slide7.jpg?v=2",
   "https://bonu-backend.onrender.com/img-db/imgmxa196dc9q0c5xr.jpg": "/hero-reserva/slide8.jpg?v=2",
-  "https://bonu-backend.onrender.com/img-db/imgmxa196saynaivy9.jpg": "/hero-reserva/slide9.jpg?v=2"
-}; /* [HERO-RESERVA-DATA] Las 9 slides del admin tienen copia local; ?v=2 evita
-   la cache vieja de la CDN que servia HTML en vez de imagen. La slide 3 (imgur)
-   usa su copia slide3.jpg; si esa copia todavia no existe, el codigo prueba
-   la URL de imgur y, si imgur tampoco responde, la rotacion la salta SIN
-   congelar el carrusel. */
+  "https://bonu-backend.onrender.com/img-db/imgmxa196saynaivy9.jpg": "/hero-reserva/slide9.jpg?v=2",
+  /* [V9.7] copias de las 10 slides ACTUALES del admin (prefijos imgmxgc e imgmxj6),
+     buscadas por NOMBRE DE ARCHIVO para que sigan funcionando aunque la URL
+     venga relativa, con otra dominio o con ?v= cualquier cosa. */
+  "imgmxgcpyyr3hekees": "/hero-local/n1.jpg?v=1",
+  "imgmxgcr48sotxviqr": "/hero-local/n2.jpg?v=1",
+  "imgmxgcrm2ko8z5fwl": "/hero-local/n3.jpg?v=1",
+  "imgmxj6ng9hkhuejpz": "/hero-local/n4.jpg?v=1",
+  "imgmxj6oyczxg6xgj3": "/hero-local/n5.jpg?v=1",
+  "imgmxj6pee0xqvajtp": "/hero-local/n6.jpg?v=1",
+  "imgmxj6pwmvppmc5de": "/hero-local/n7.jpg?v=1",
+  "imgmxj6qa9qfn8cj20": "/hero-local/n8.jpg?v=1",
+  "imgmxj6qvnw3sxssr5": "/hero-local/n9.jpg?v=1",
+  "imgmxj6r8vqpet4tiq": "/hero-local/n10.jpg?v=1"
+}; /* [HERO-RESERVA-DATA v9.7] /hero-reserva/ = set 5-dic (ya en el hosting).
+   /hero-local/ = set nuevo 10 slides actuales (subir carpeta). */
+window.__HERO_LOCAL_SET = [
+  "/hero-local/n1.jpg?v=1",
+  "/hero-local/n2.jpg?v=1",
+  "/hero-local/n3.jpg?v=1",
+  "/hero-local/n4.jpg?v=1",
+  "/hero-local/n5.jpg?v=1",
+  "/hero-local/n6.jpg?v=1",
+  "/hero-local/n7.jpg?v=1",
+  "/hero-local/n8.jpg?v=1",
+  "/hero-local/n9.jpg?v=1",
+  "/hero-local/n10.jpg?v=1"
+];
 function __heroUrlReserva(u) {
   try {
     const R = window.__HERO_RESERVA || {};
     if (!u) return null;
-    return R[u] || R[String(u).split('?')[0]] || null;
+    if (R[u]) return R[u];
+    const sinQ = String(u).split('?')[0];
+    if (R[sinQ]) return R[sinQ];
+    /* [V9.7] matching por id de archivo: sirve con https://, http://, relativo,
+       con o sin extension, y aunque el dominio cambie. */
+    const m = String(sinQ).match(/img-db\/(img[0-9a-z]+)\.[a-z0-9]+$/i) ||
+              String(sinQ).match(/\/(img[0-9a-z]{6,})\.[a-z0-9]+$/i);
+    if (m && R[m[1]]) return R[m[1]];
+    return null;
   } catch (e) { return null; }
+}
+/* [V9.7] cuando una slide muestra su copia local, esto queda sondeando la URL
+   real del DB en silencio; en cuanto la cuota de Firebase vuelve y la imagen
+   real carga, la cambia sola (la pagina siempre termina mostrando lo del DB). */
+function __heroUpgradeABase(div, urlBase) {
+  if (!urlBase || String(urlBase).indexOf('data:') === 0) return;
+  if (String(urlBase).indexOf('/hero-') === 0) return; /* ya es local */
+  let vueltas = 0;
+  const intentar = () => {
+    vueltas++;
+    const p = new Image();
+    let listo = false;
+    const si = () => { if (!listo) { listo = true; try { div.querySelectorAll('img').forEach(x => { x.src = urlBase; }); } catch (e) {} } };
+    const no = () => { if (!listo) { listo = true; if (vueltas < 12) setTimeout(intentar, 300000); } };
+    p.onload = si;
+    p.onerror = no;
+    setTimeout(no, 15000);
+    p.src = urlBase + (urlBase.indexOf('?') >= 0 ? '&' : '?') + 'n=' + vueltas;
+  };
+  setTimeout(intentar, 30000);
 }
 function __heroListaRespaldo() {
   try {
+    const loc = window.__HERO_LOCAL_SET || [];
+    if (loc.length) return loc.map(u => ({ imageUrl: u, duration: 6 }));
     const claves = Object.keys(window.__HERO_RESERVA || {});
     if (claves.length) return claves.map(u => ({ imageUrl: u, duration: 6 }));
   } catch (eR) {}
@@ -5846,6 +5997,7 @@ function injectHeroSlides() {
     }
     heroContainer.appendChild(div);
     try { __heroAsegurar(div, __reserva || slide.imageUrl, __reserva ? slide.imageUrl : null); } catch (eHeroV) {}
+    try { if (__reserva) __heroUpgradeABase(div, slide.imageUrl); } catch (eHeroU) {}
   });
   startHeroSlider();
 }
@@ -7822,18 +7974,78 @@ function initBonuLiveBar(){
 // =====================================================================
 // CARGA DE PRODUCTOS Y RENDERIZADO
 // =====================================================================
+/* [FLASH-PRIMERO 2026-12-11] reparte productos intercalando categorías: el slider y la
+   sección ⚡ FLASH se ven VARIADOS (juguetes, audífonos, maquillaje, ropa, gorras,
+   lentes, joyería, cocina, mascotas...) y no 12 iguales seguidos. Dentro de cada
+   categoría salen los más baratos primero (es la sección Flash). */
+function variarPorCategoria(lista) {
+  const grupos = {};
+  (lista || []).forEach(p => { const c = p.categoria || 'General'; (grupos[c] = grupos[c] || []).push(p); });
+  Object.keys(grupos).forEach(k => grupos[k].sort((a,b) => (parseFloat(a.precioFinal)||0) - (parseFloat(b.precioFinal)||0)));
+  const llaves = Object.keys(grupos);
+  const out = [];
+  let quedan = true;
+  while(quedan) {
+    quedan = false;
+    for(const k of llaves) { if(grupos[k].length) { out.push(grupos[k].shift()); quedan = true; } }
+  }
+  return out;
+}
 function renderNextBlock() {
   if(loadingMore) return;
   if(!productos.length) return;
   loadingMore = true;
   const wrapper = document.getElementById('content-wrapper');
   if(!wrapper) { loadingMore = false; return; }
+  /* [FLASH-PRIMERO 2026-12-11] el slider ⚡ FLASH es el PRIMER bloque de productos
+     de la página de inicio (regla de Alberto). Sus productos son EXCLUSIVOS
+     (tipo='Flash': la búsqueda especial de 200 que hace el backend) y el resto
+     de la home los salta para que no se repitan en ningún otro lado.
+     REGLA DE LA CASA: en FLASH todo cuesta MENOS de $120 MXN — si algún producto
+     viejo quedó con tipo Flash y precio mayor, NO se muestra aquí. */
+  if(!slidersAdded.has('Flash') && typeof createSlider === 'function') {
+    const __flash = variarPorCategoria(productos.filter(p => p.tipo === 'Flash' && (parseFloat(p.precioFinal)||0) < 120));
+    /* [V9.5] se ve desde 2 productos: antes exigia 4 y con 0-3 nunca aparecia */
+    if(__flash.length >= 2) {
+      const __flashMuestra = __flash.slice(0, 12);
+      __flashMuestra.forEach(p => __homeYaMostrados.add(p.id));
+      wrapper.insertAdjacentHTML('beforeend', createSlider('Flash', '⚡ FLASH', __flashMuestra));
+      slidersAdded.add('Flash');
+      setTimeout(() => initSliderAuto('Flash'), 100);
+    }
+  }
+  /* [FOREVERLAND v9.5 2026-12-14] slider de JUGUETES SOLO para niños y niñas,
+     justo ABAJO del slide Flash (pide Alberto). Muestra TODOS los juguetes con
+     precio menor a $250 MXN
+     (rango nuevo que pidió Alberto: costo $0.30 USD → $250 MXN, antes $120):
+     los que trae el llenado FOREVERLAND del backend (tipo='ForeverLand', con
+     la fórmula del dueño: costo +100% de ganancia + envío real de CJ) y los
+     juguetes viejos del catálogo que ya cumplan. Los tipo='Flash' no se
+     duplican aquí (ya salen en su slide, regla de la casa). */
+  if(!slidersAdded.has('ForeverLand') && typeof createSlider === 'function') {
+    /* [V9.6] filtro doble en el navegador: el nombre DEBE probar ser juguete de
+       niños y niñas (misma regla flEsJugueteNinos del backend). Lo que se coló
+       (parches, cremas, adornos, llaveros...) NO se muestra aunque siga en la BD. */
+    const __esJug = window.__esJugueteNinos || function () { return true; };
+    const __fl = variarPorCategoria(productos.filter(p =>
+      (p.tipo === 'ForeverLand' ? __esJug(p.nombre) : (p.tipo !== 'Flash' && String(p.categoria||'').toLowerCase() === 'juguetes' && __esJug(p.nombre))) &&
+      (parseFloat(p.precioFinal)||0) > 0 && (parseFloat(p.precioFinal)||0) < 250 && !__homeYaMostrados.has(p.id)));
+    /* [V9.5] también desde 2; el backend SOLO manda juguetes de niños ahora */
+    if(__fl.length >= 2) {
+      const __flMuestra = __fl.slice(0, 12);
+      __flMuestra.forEach(p => __homeYaMostrados.add(p.id));
+      wrapper.insertAdjacentHTML('beforeend', createSlider('ForeverLand', '🧸 ForeverLand', __flMuestra));
+      slidersAdded.add('ForeverLand');
+      setTimeout(() => initSliderAuto('ForeverLand'), 120);
+    }
+  }
   /* [VARIEDAD-UNICA 2026-12-11] el grid salta los productos que ya salieron en sliders anteriores */
   let lote = [];
   while(__homeIdx < productos.length && lote.length < 16) {
     const __pLote = productos[__homeIdx];
-    if(!__homeYaMostrados.has(__pLote.id)) lote.push(__pLote);
     __homeIdx++;
+    if(__pLote.tipo === 'Flash' || __pLote.tipo === 'ForeverLand') continue; /* [FLASH-PRIMERO] Flash y ForeverLand solo salen en su slider y su sección */
+    if(!__homeYaMostrados.has(__pLote.id)) lote.push(__pLote);
   }
   if(lote.length) {
     let gridHtml = '<div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-4">';
@@ -7841,7 +8053,7 @@ function renderNextBlock() {
     gridHtml += '</div>';
     wrapper.insertAdjacentHTML('beforeend', gridHtml);
   }
-  const tiposOrden = ['Ofertas', 'Promociones', 'Especiales', 'Top', 'Chic', 'Galante', 'Flash', 'SuperBonü'];
+  const tiposOrden = ['Ofertas', 'Promociones', 'Especiales', 'Top', 'Chic', 'Galante', 'SuperBonü']; /* [FLASH-PRIMERO] Flash ya va PRIMERO, arriba del grid */
   const titulos = { Ofertas:'🔥 OFERTAS', Promociones:'🌟 PROMOCIONES', Especiales:'💻 ESPECIALES', Top:'🏆 TOP VENTAS', Chic:'💖 CHIC', Galante:'👔 GALANTE', Flash:'⚡ FLASH', SuperBonü:'⭐ SUPER BONÜ' };
   for(let tipo of tiposOrden) {
     if(!slidersAdded.has(tipo)) {
@@ -9537,6 +9749,9 @@ function cashbackEstimadoUI() {
   else if (subtotal > 45000 && todasQty6) pct = 10;
   let monto = 0, promoUsada = false;
   carrito.forEach(p => {
+    /* [FLASH-MARGEN50 v9.3] los productos Flash NO ganan cashback (regla del dueño):
+       se saltan aquí para que el cliente vea el monto real que recibirá */
+    if (p.sinCashback || p.tipo === 'Flash') return;
     const promo = Math.min(20, parseInt(p.cashbackPromo) || 0);
     if (promo > pct) promoUsada = true;
     monto += p.precioFinal * Math.max(pct, promo) / 100;
@@ -10043,7 +10258,7 @@ document.getElementById('btn-envio-incluido')?.addEventListener('click', async f
     const n = lista.length;
     if (!confirm('Voy a publicar ' + n + ' productos de golpe en tu tienda.\n• Cada uno ya lleva el envío INCLUIDO en el precio y el cliente verá Envío gratis.\n• Ganancia 100% sobre el costo; el envío se recupera tal cual.\n¿Continuar?')) return;
     this.disabled = true;
-    let ok = 0, fallos = 0;
+    let ok = 0, fallos = 0, guardianFuera = 0;
     const idsNuevos = [];
     for (const p of lista) {
       const fila = $tabla.querySelector('tr[data-pid="' + p.pid + '"]');
@@ -10051,9 +10266,16 @@ document.getElementById('btn-envio-incluido')?.addEventListener('click', async f
       try {
         let prefLote = {}; try { prefLote = SKU_PREFIJOS; } catch (ePref) { prefLote = {}; }
         const skuFinal = (prefLote[p.cat] || 'GE') + String(p.pid).slice(-8);
-        /* [OCULTAR-PROV 2026-12-10] claves del proveedor construidas por partes: el nombre
-           real de la columna nunca aparece en el código de la página. Después de publicar,
-           el servidor MUEVE esos datos a la colección privada y los borra del doc público. */
+        /* [GUARDIAN-TIENDA 2026-12-11] REGLA DE LA CASA ANTES DE PUBLICAR:
+           sin repetidos, categoría oficial correcta y sin imágenes genéricas.
+           Lo que no cumple NO entra a la tienda nunca más. */
+        const __chk = guardianValidarPublicacion({
+          nombre: p.nombre_es || p.nombre,
+          categoria: p.cat,
+          imagenes: [p.img].concat(p.imgs_extra || []),
+          sku: skuFinal
+        });
+        if (!__chk.ok) { guardianFuera++; console.warn('🧹 Guardián bloqueó un producto del lote (' + __chk.motivo + '): ' + (p.nombre_es || p.nombre)); continue; }
         const KCJ = { pid: 'c' + 'jPid', vid: 'c' + 'jVidDefault', vars: 'c' + 'jVariantes', map: 'c' + 'jMapeo' };
         const docRef = await addDoc(collection(db, 'productos'), {
           nombre: p.nombre_es || p.nombre,
@@ -10063,13 +10285,14 @@ document.getElementById('btn-envio-incluido')?.addEventListener('click', async f
           precioProveedor: p.costo_mxn,
           stock: p.stock || 50,
           descuento: 13,
-          categoria: p.cat,
+          categoria: __chk.categoria,
           tipo: secElegida,
           proveedor: 'Bonü',
           costoEnvio: 0,
           envioGratis: true,
           tasaIVA: 16,
-          descripcion: (p.nombre_es || p.nombre) + '. Producto importado por Bonü con calidad revisada. Envío gratis a todo México y ganas 5% de cashback en tu compra.',
+          /* [IA-TEXTOS 2026-12-14] el lote ya trae su descripcion escrita por IA en espanol (viene del lote JSON); el texto genrico queda solo como respaldo si el lote viejo no la trae. */
+          descripcion: p.descripcion || ((p.nombre_es || p.nombre) + '. Producto importado por Bonü con calidad revisada. Envío gratis a todo México y ganas 5% de cashback en tu compra.'),
           cashbackEnabled: true,
           regalo: true,
           pctBonuGift: 20,
@@ -10112,7 +10335,7 @@ document.getElementById('btn-envio-incluido')?.addEventListener('click', async f
     if ($progreso) $progreso.textContent = '';
     if ($resultado) {
       $resultado.classList.remove('hidden');
-      $resultado.innerHTML = '✅ <b>' + ok + ' productos publicados</b> y ya están en tu tienda.' + (fallos ? ' ⚠️ ' + fallos + ' fallaron: recarga (F5) e intenta otra vez con los que quedaron en la lista.' : ' Recarga la página (F5) para verlos.') ;
+      $resultado.innerHTML = '✅ <b>' + ok + ' productos publicados</b> y ya están en tu tienda.' + (guardianFuera ? ' 🧹 ' + guardianFuera + ' NO se publicaron porque estaban repetidos o sin foto real (regla de la casa).' : '') + (fallos ? ' ⚠️ ' + fallos + ' fallaron: recarga (F5) e intenta otra vez con los que quedaron en la lista.' : ' Recarga la página (F5) para verlos.') ;
     }
     toast('✅ Publicados ' + ok + ' productos de la lista', ok ? 'ok' : 'err');
     recargar();
@@ -10190,6 +10413,63 @@ document.getElementById('btn-envio-incluido')?.addEventListener('click', async f
     renderCatfix();
     this.disabled = false;
     try { await loadProducts(); } catch (_eL2) {}
+  });
+})();
+
+/* ========== [LIMPIEZA-1-CLIC 2026-12-11] Limpieza DEFINITIVA de la tienda ==========
+   Usa las listas que el GUARDIÁN calcula en cada carga (window.__bonuGuardian):
+     · repetidos      -> se BORRAN los documentos sobrantes (queda el más viejo)
+     · sinImagenReal  -> se BORRAN (productos que solo traen foto genérica)
+     · catCorregidas  -> se corrige el campo "categoria" en Firebase
+   Lo hace ALBERTO con su sesión admin (los mismos permisos del editor). ========== */
+(function() {
+  document.getElementById('btn-limpieza-tienda')?.addEventListener('click', async function() {
+    const stats = window.__bonuGuardian || { repetidos: [], sinImagenReal: [], catCorregidas: [] };
+    const nRep = (stats.repetidos || []).length;
+    const nSin = (stats.sinImagenReal || []).length;
+    const nCat = (stats.catCorregidas || []).length;
+    if (!nRep && !nSin && !nCat) { toast('🧹 La tienda ya está limpia: no hay repetidos, ni categorías mal puestas, ni fotos genéricas', 'ok'); return; }
+    if (!currentUser) { toast('Inicia sesión de admin primero', 'warn'); return; }
+    const $progL = document.getElementById('limpieza-progreso');
+    const $resL = document.getElementById('limpieza-resultado');
+    if (!confirm('Voy a limpiar la tienda de una vez:\n• Borrar ' + nRep + ' productos REPETIDOS (se conserva el más viejo de cada grupo).\n• Borrar ' + nSin + ' productos que solo traen imagen genérica (fotos que no son del producto).\n• Corregir la categoría de ' + nCat + ' productos.\nLos precios, fotos y descripciones de lo que se queda NO se tocan.\nHazlo cuando no haya nadie en el pago. ¿Continuar?')) return;
+    this.disabled = true;
+    let borrados = 0, cats = 0, fallos = 0;
+    try {
+      /* 1) BORRAR: repetidos + productos sin foto real (ids únicos) */
+      const paraBorrar = Array.from(new Set([].concat(stats.repetidos.map(x => x.id), stats.sinImagenReal.map(x => x.id)).filter(Boolean)));
+      for (let i = 0; i < paraBorrar.length; i += 300) {
+        const chunk = paraBorrar.slice(i, i + 300);
+        try {
+          const batch = writeBatch(db);
+          chunk.forEach(idB => { batch.delete(doc(db, 'productos', idB)); });
+          await batch.commit();
+          borrados += chunk.length;
+        } catch (eB) { fallos += chunk.length; console.error('Limpieza borrar:', eB); }
+        if ($progL) $progL.textContent = 'Borrando... ' + Math.min(borrados + fallos, paraBorrar.length) + ' de ' + paraBorrar.length;
+      }
+      /* 2) CORREGIR categorías de los que siguen vivos */
+      const catFix = stats.catCorregidas.filter(x => x.id && paraBorrar.indexOf(x.id) === -1);
+      for (let i = 0; i < catFix.length; i += 300) {
+        const chunk = catFix.slice(i, i + 300);
+        try {
+          const batch = writeBatch(db);
+          chunk.forEach(c => { batch.update(doc(db, 'productos', c.id), { categoria: c.a }); });
+          await batch.commit();
+          cats += chunk.length;
+        } catch (eB2) { fallos += chunk.length; console.error('Limpieza categorías:', eB2); }
+        if ($progL) $progL.textContent = 'Corrigiendo categorías... ' + Math.min(cats, catFix.length) + ' de ' + catFix.length;
+      }
+    } catch (eL) { fallos++; console.error('Limpieza:', eL); }
+    if ($progL) $progL.textContent = '';
+    if ($resL) {
+      $resL.classList.remove('hidden');
+      $resL.innerHTML = '🧹 <b>Limpieza terminada:</b> ' + borrados + ' productos borrados (repetidos y sin foto real) · ' + cats + ' categorías corregidas.' + (fallos ? ' ⚠️ ' + fallos + ' fallaron: recarga (F5) y dale al botón otra vez.' : ' Recarga la página (F5) para ver la tienda limpia.');
+    }
+    toast('🧹 Limpieza: ' + borrados + ' borrados · ' + cats + ' categorías corregidas', (borrados + cats) ? 'ok' : 'warn');
+    try { agregarLogAuditoria('Limpieza tienda', borrados + ' repetidos/sin-foto borrados, ' + cats + ' categorías corregidas'); } catch (_eLog) {}
+    this.disabled = false;
+    try { await loadProducts(); } catch (_eL3) {}
   });
 })();
 
@@ -10850,6 +11130,12 @@ document.getElementById('btn-submit-producto')?.addEventListener('click', async 
       fechaSubida: new Date().toISOString(),
       vendedorId: currentUser?.uid || 'admin'
     };
+    /* [GUARDIAN-TIENDA 2026-12-11] REGLA DE LA CASA al subir un producto a mano:
+       la categoría SIEMPRE sale de la lista oficial y, si ya existe un producto
+       con el mismo nombre y la misma foto, se avisa antes de duplicarlo. */
+    nuevoProducto.categoria = guardianCategoriaCorrecta({ categoria: nuevoProducto.categoria, nombre: nombre, id: '' });
+    const __dupMan = (productos || []).find(x => guardianNombreLlave(x.nombre) === guardianNombreLlave(nombre) && guardianPrimeraImg(x) === guardianPrimeraImg({ imagenes: imgUrlsPropio }));
+    if (__dupMan && !confirm('🧹 Ya existe un producto llamado "' + nombre + '" con la misma foto ("' + (__dupMan.nombre || '') + '").\n• Si es OTRA pieza distinta, dale a Aceptar para publicarlo.\n• Si es el MISMO producto, dale a Cancelar y mejor edita el que ya tienes (para no tener repetidos).')) return;
     await conTimeout(addDoc(collection(db, 'productos'), nuevoProducto), 30000, 'Firebase tardó demasiado guardando el producto. Revisa tu conexión.');
     agregarLogAuditoria('Creación de producto', `Producto "${nombre}" creado`);
     toast('✅ Producto subido: ' + nombre + (envioGratis ? ' · 🚚 publicado con Envío GRATIS: el envío ya va dentro del precio, el cliente nunca lo ve' : ''));
@@ -11011,6 +11297,25 @@ window.openCatPage = function(cat) {
     results = productos.slice();
   } else {
     results = productos.filter(p => p.categoria === cat);
+    /* [V9.9 CATEGORIAS-LLENAS 2026-12-15] con 250-300 productos por categoria
+       la carga general de 3000 ya no alcanza: cada pagina de categoria pide SU
+       lista completa directo a la API y redibuja al llegar (con candado de
+       titulo para no pisar la vista si el usuario ya navego a otra parte). */
+    try {
+      fetch(API_URL + '/api/products?categoria=' + encodeURIComponent(cat) + '&limit=500')
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.success && Array.isArray(d.productos) && d.productos.length) {
+            results = d.productos.slice();
+            window._spTempBase = results;
+            const __t = document.getElementById('sp-title');
+            if (__t && __t.textContent.indexOf(cat) >= 0) {
+              __t.innerHTML = `📁 ${cat} (${results.length})`;
+              if (window.pintarSpGrid) window.pintarSpGrid('');
+            }
+          }
+        }).catch(() => {});
+    } catch (eCat) {}
   }
   window._spTempBase = results;
   window._spTempCat = (cat === 'Temporada');
@@ -11037,8 +11342,13 @@ window.pintarSpGrid = function(tempId) {
 };
 window.filtrarTempSp = function(tempId) { window.pintarSpGrid(tempId); };
 window.openSection = function(section) {
-  const results = section === 'Flash' ? [...productos].sort((a,b)=>a.precioFinal-b.precioFinal) : productos.filter(p => p.tipo === section);
-  const icons = { Ofertas:'🔥', Promociones:'🌟', Especiales:'💻', Top:'🏆', Chic:'💖', Galante:'👔', Flash:'⚡', SuperBonü:'⭐' };
+  /* [FLASH-PRIMERO 2026-12-11] la sección FLASH muestra SUS 200 exclusivos, variados
+     por categoría y TODOS menores a $120 MXN (regla de la casa); si la búsqueda
+     todavía no los trae, cae al orden por precio de siempre */
+  const __flashReal = productos.filter(p => p.tipo === 'Flash' && (parseFloat(p.precioFinal)||0) < 120);
+  const results = __flashReal.length >= 4 ? variarPorCategoria(__flashReal)
+    : (section === 'Flash' ? [...productos].sort((a,b)=>a.precioFinal-b.precioFinal) : productos.filter(p => p.tipo === section));
+  const icons = { Ofertas:'🔥', Promociones:'🌟', Especiales:'💻', Top:'🏆', Chic:'💖', Galante:'👔', Flash:'⚡', ForeverLand:'🧸', SuperBonü:'⭐' };
   document.getElementById('sp-grid').innerHTML = results.length ? results.map(p => cardHTML(p)).join('') : '<div class="col-span-4 text-center py-20 text-gray-400">Sin productos</div>';
   document.getElementById('sp-title').innerHTML = `${icons[section]||''} ${section} (${results.length})`;
   window.setBannerSp({ Ofertas:'ofertas', Promociones:'promociones' }[section] || null, null);
@@ -11088,6 +11398,190 @@ async function cargarBunitoDatos() {
   } catch (e) { /* colección vieja sin reglas: se ignora */ }
   try { if (window.__bonuBunitoAplicar) window.__bonuBunitoAplicar(); } catch (e) {}
 }
+/* ============================================================
+   [GUARDIAN-TIENDA 2026-12-11] LA REGLA DE LA CASA (antecedente permanente)
+   Alberto: "ningún producto repetido, cada producto en SU categoría y jamás
+   imágenes genéricas que no son del producto". Este guardián revisa la lista
+   de productos CADA VEZ que la tienda carga datos (visitas y panel) y:
+
+     1) CATEGORÍA CORRECTA: toda categoría que NO esté en la lista oficial
+        CATEGORIAS (más las extra del panel) se corrige al instante con un
+        mapa de categorías viejas + un clasificador por palabras clave.
+        ANTECEDENTE: jamás se inventa una categoría nueva al publicar; si un
+        lote trae una rara, el guardián la regresa a la oficial que toca.
+
+     2) SIN REPETIDOS: dos documentos con el MISMO nombre (sin acentos ni
+        signos) y la MISMA primera foto —o el MISMO SKU— son el mismo
+        producto publicado varias veces: se conserva el MÁS VIEJO y los
+        demás jamás se muestran.
+
+     3) SIN IMÁGENES GENÉRICAS: picsum, placehold, dummyimage y parecidos
+        NO son fotos de un producto: se quitan de la lista de imágenes del
+        producto y, si se queda sin ninguna foto real, el producto no se
+        muestra en la tienda (para visitantes ni para nadie).
+
+   Las estadísticas quedan en window.__bonuGuardian y el botón
+   "🧹 Limpieza de la tienda" del panel usa esas mismas listas para
+   borrar de verdad en Firebase los repetidos y corregir categorías.
+   ============================================================ */
+const GUARDIAN_IMG_MALAS = /picsum\.photos|placeholder|dummyimage|fakeimg|imgholder|placehold\.co|via\.placeholder|no-?image|sin-?imagen|imagen-no|default-?(product|image)|img-?default/i;
+const GUARDIAN_MAPA_CATEGORIAS = {
+  'calzado de hombre': 'Calzado de hombre',
+  'mascotas y accesorios': 'Accesorios para mascotas',
+  'herramientas y accesorios de auto': 'Herramientas',
+  'equipo de gimnasio': 'Equipo de gym',
+  'ropa deportiva': 'Ropa de gym',
+  'accesorios para el hogar': 'Hogar y jardín'
+};
+/* Reclasificaciones puntuales decididas por Alberto (una camisa y unos
+   leggings NO son equipo de gimnasio): van a Ropa de gym. */
+const GUARDIAN_RECLASIFICAR = {
+  'gZNj8yBGcQRMc4joh3qP': 'Ropa de gym',
+  'puGk1cXruDFKoQW1TdMj': 'Ropa de gym'
+};
+function guardianNombreLlave(s) {
+  let t = String(s || '').toLowerCase();
+  try { t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (eN) {}
+  return t.replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+}
+/* Clasificador de respaldo: solo se usa si la categoría NO es oficial y no
+   está en el mapa. Devuelve SIEMPRE una categoría oficial. */
+function guardianClasificador(txt) {
+  const t = ' ' + String(txt || '').toLowerCase() + ' ';
+  const tiene = (re) => re.test(t);
+  if (tiene(/shoe|sneaker|sandal|slipper|boot|heel|zapato|botas?|tenis de/)) {
+    if (tiene(/kid|child|niñ|baby|beb[ée]|toddler|boys?|girls?/)) return 'Ropa de niños';
+    if (tiene(/women|woman|mujer|dam[ae]|ladies/)) return 'Calzado de mujer';
+    if (tiene(/men\b|man\b|hombre/)) return 'Calzado de hombre';
+    return 'Calzado de mujer';
+  }
+  if (tiene(/watch|reloj|earring|arete|necklace|collar|bracelet|pulsera|\bring\b|anillo|jewel|joyer|pendant|dije/)) return 'Joyería y relojes';
+  if (tiene(/dress|vestido|shirt|camisa|blouse|blusa|pants|pantal|jeans|hoodie|sudadera|jacket|chaqueta|coat|abrigo|skirt|falda|shorts|swimsuit|traje de bañ|bra\b|lingerie|pajama|pijama|underwear|polo\b|cardigan|jumpsuit|bodysuit|leggings?|top\b/)) {
+    if (tiene(/kid|child|niñ|baby|beb[ée]|toddler|boys?|girls?/)) return 'Ropa de niños';
+    if (tiene(/gym|fitness|sport|deportiv|yoga|training|running|compresi/)) return 'Ropa de gym';
+    if (tiene(/women|woman|mujer|dam[ae]|ladies|girl/)) return 'Ropa de mujer';
+    if (tiene(/men\b|man\b|hombre|boy/)) return 'Ropa de hombre';
+    return 'Ropa de mujer';
+  }
+  if (tiene(/toy|juguete|lego|puzzle|rompecabezas|doll|muñec|rc\b|control remot|kite|water gun|pistola de agua/)) { if (tiene(/pet\b|dog|cat\b|perro|gato|mascota/)) return 'Accesorios para mascotas'; return 'Juguetes'; }
+  if (tiene(/pet\b|dog|cat\b|perro|gato|mascota|hamster|bird|acuario|collar mascota/)) return 'Accesorios para mascotas';
+  if (tiene(/lipstick|labial|makeup|maquillaje|cosmetic|serum|facial|hair|cabello|shampoo|perfume|locion|loción|skin care|crema/)) return 'Belleza y maquillajes';
+  if (tiene(/supplement|suplemento|vitamin|vitamina|protein|proteina|collagen|col[aá]geno|gummies|capsule/)) return 'Suplementos';
+  if (tiene(/lamp|l[aá]mpara|night light|luz|candel|velador/)) return 'Luces y lámparas';
+  if (tiene(/kitchen|cocina|blender|licuadora|coffee|caf[eé]|cook|olla|sart[eé]n|knife|cuchillo|air fryer/)) return 'Gadgets de cocina';
+  if (tiene(/backpack|mochila|bag\b|bolsa|handbag|cartera|wallet|billetera|luggage|maleta/)) return 'Bolsas';
+  if (tiene(/tool|herramient|drill|taladro|screw|tornill|wrench|mult[ií]metro|measure|medidor/)) return 'Herramientas';
+  if (tiene(/car\b|auto\b|vehicle|veh[ií]culo|motorcycle|motocicleta|bike\b|biciclet|tire|llanta/)) return 'Accesorios para auto';
+  if (tiene(/plant|planta|garden|jard[ií]n|seed|semilla|maceta|hogar|cleaning|limpieza|storage|organizador/)) return 'Hogar y jardín';
+  if (tiene(/gym|fitness|dumbbell|mancuern|yoga mat|resistance|ab roller|tumbler|shaker|muñequera|wrist/)) return 'Equipo de gym';
+  if (tiene(/phone|celular|iphone|samsung|xiaomi|charger|cargador|power bank|cable usb|soporte celular/)) return 'Celulares y Accesorios';
+  if (tiene(/tablet|laptop|notebook|computad|macbook|ipad/)) return 'Tablets y laptops';
+  if (tiene(/ps4|ps5|playstation|xbox|nintendo|gamepad|joystick|consola|controller/)) return 'Consolas y videojuegos';
+  if (tiene(/speaker|bocina|headphone|headset|earphone|aud[ií]fono|bluetooth|drone|dron|projector|proyector|camera|c[aá]mara/)) return 'Gadgets y bocinas';
+  if (tiene(/health|salud|massager|masajeador|medical|m[eé]dico|therapy|terapia|postura/)) return 'Salud';
+  return 'General';
+}
+function guardianCategoriasOficiales() {
+  let extras = [];
+  try { if (Array.isArray(CATEGORIAS_EXTRA)) extras = CATEGORIAS_EXTRA; } catch (eX) {}
+  return CATEGORIAS.concat(extras);
+}
+/* Devuelve la categoría CORRECTA para un producto (solo categorías oficiales). */
+function guardianCategoriaCorrecta(p) {
+  if (p && GUARDIAN_RECLASIFICAR[p.id]) return GUARDIAN_RECLASIFICAR[p.id];
+  const cat = String((p && p.categoria) || '').trim();
+  if (guardianCategoriasOficiales().indexOf(cat) !== -1) return cat;
+  const llave = guardianNombreLlave(cat);
+  if (!llave) return 'General';
+  /* primero el clasificador por palabras (reconoce el producto de verdad);
+     si no puede clasificarlo (General) y la categoría vieja está en el mapa,
+     usa el mapa; si tampoco, General. SIEMPRE devuelve una categoría oficial. */
+  const clasif = guardianClasificador(guardianNombreLlave(p.nombre) + ' ' + llave);
+  if (clasif !== 'General') return clasif;
+  if (GUARDIAN_MAPA_CATEGORIAS[llave]) return GUARDIAN_MAPA_CATEGORIAS[llave];
+  return 'General';
+}
+function guardianUrlDeImagen(u) {
+  if (typeof u === 'string') return u;
+  if (u && typeof u === 'object' && typeof u.url === 'string') return u.url;
+  return '';
+}
+function guardianPrimeraImg(p) {
+  const ims = Array.isArray(p.imagenes) ? p.imagenes : [];
+  for (const u of ims) { const s = guardianUrlDeImagen(u); if (s) return s; }
+  return guardianUrlDeImagen(p.thumbnail) || guardianUrlDeImagen(p.large) || guardianUrlDeImagen(p.medium) || '';
+}
+/* Valida un producto ANTES de publicarlo (lotes del panel). Devuelve
+   { ok, categoria, motivo }. ok=false => el producto NO debe publicarse. */
+function guardianValidarPublicacion(datos) {
+  const nombre = String(datos.nombre || '');
+  const categoria = guardianCategoriaCorrecta({ categoria: datos.categoria, nombre: nombre });
+  const imgs = (Array.isArray(datos.imagenes) ? datos.imagenes : []).map(guardianUrlDeImagen).filter(Boolean);
+  const imgsBuenas = imgs.filter(s => !GUARDIAN_IMG_MALAS.test(s));
+  if (!imgsBuenas.length) return { ok: false, categoria: categoria, motivo: 'sin imagen real del producto (solo imagen genérica)' };
+  const llaveN = guardianNombreLlave(nombre);
+  const skus = new Set();
+  try { (productos || []).forEach(x => { if (x.sku) skus.add(String(x.sku).toLowerCase()); }); } catch (eP) {}
+  let repetido = null;
+  try { repetido = (productos || []).find(x => guardianNombreLlave(x.nombre) === llaveN && guardianPrimeraImg(x) === imgsBuenas[0]); } catch (eP2) {}
+  if (!repetido && datos.sku && skus.has(String(datos.sku).toLowerCase())) repetido = 'sku';
+  if (repetido) return { ok: false, categoria: categoria, motivo: 'ya existe en la tienda (producto repetido)' };
+  return { ok: true, categoria: categoria, motivo: '' };
+}
+/* El corazón del guardián: recibe la lista completa y regresa la lista LIMPIA. */
+function guardianTienda(lista) {
+  const stats = { repetidos: [], sinImagenReal: [], catCorregidas: [] };
+  if (!Array.isArray(lista)) return { lista: [], stats: stats };
+  /* PASO 1: categoría correcta + imágenes genéricas fuera */
+  for (const p of lista) {
+    const catNueva = guardianCategoriaCorrecta(p);
+    if (catNueva && catNueva !== p.categoria) {
+      stats.catCorregidas.push({ id: p.id, nombre: p.nombre || '', de: p.categoria || '', a: catNueva });
+      p.categoria = catNueva;
+    }
+    const ims = Array.isArray(p.imagenes) ? p.imagenes : [];
+    const imgsBuenas = ims.map(guardianUrlDeImagen).filter(s => s && !GUARDIAN_IMG_MALAS.test(s));
+    if (imgsBuenas.length !== ims.length) p.imagenes = imgsBuenas;
+    const th = guardianUrlDeImagen(p.thumbnail) || guardianUrlDeImagen(p.large) || guardianUrlDeImagen(p.medium);
+    if (!imgsBuenas.length && (!th || GUARDIAN_IMG_MALAS.test(th))) {
+      p.__sinImagen = true;
+      stats.sinImagenReal.push({ id: p.id, nombre: p.nombre || '' });
+    }
+  }
+  /* PASO 2: repetidos => grupos por (nombre + primera foto) o por SKU; sobrevive el MÁS VIEJO */
+  const grupos = [];
+  const porNombreImg = new Map();
+  const porSku = new Map();
+  for (const p of lista) {
+    const k1 = guardianNombreLlave(p.nombre) + '|' + guardianPrimeraImg(p);
+    const k2 = p.sku ? 'sku:' + String(p.sku).trim().toLowerCase() : '';
+    let g = porNombreImg.get(k1) || (k2 && porSku.get(k2)) || null;
+    if (!g) { g = []; grupos.push(g); }
+    if (k1 && !porNombreImg.has(k1)) porNombreImg.set(k1, g);
+    if (k2 && !porSku.has(k2)) porSku.set(k2, g);
+    g.push(p);
+  }
+  const fechaDe = (p) => String(p.fechaAgregado || p.fechaSubida || p.fechaCreacion || '9999');
+  for (const g of grupos) {
+    if (g.length < 2) continue;
+    g.sort((a, b) => fechaDe(a).localeCompare(fechaDe(b)));
+    const conservado = g[0];
+    for (let i = 1; i < g.length; i++) {
+      g[i].__repetido = true;
+      stats.repetidos.push({ id: g[i].id, nombre: g[i].nombre || '', conservado: conservado.id });
+    }
+  }
+  /* PASO 3: lista final (sin repetidos y sin productos sin foto real) */
+  const out = lista.filter(p => !p.__repetido && !p.__sinImagen);
+  try {
+    if (stats.repetidos.length || stats.sinImagenReal.length || stats.catCorregidas.length) {
+      console.log('🧹 Guardián de la tienda: ' + stats.repetidos.length + ' repetidos ocultos · ' +
+        stats.sinImagenReal.length + ' sin imagen real · ' + stats.catCorregidas.length + ' categorías corregidas');
+    }
+  } catch (eL) {}
+  return { lista: out, stats: stats };
+}
+
 async function cargarProductosFirebase() {
   /* ===== [CACHE-PROD 2026-12-09] La tienda lee los productos de una COPIA LOCAL =====
      El 9-dic la cuota de Firebase amaneció agotada por leer TODA la lista de productos
@@ -11106,9 +11600,16 @@ async function cargarProductosFirebase() {
   const prepararLista = (lista) => {
     let out = lista.filter(p => p.pendienteAprobacion !== true || esAdmin);
     if (!esAdmin) out = out.filter(p => temporadaEstaActiva(p.temporada));
-    return out;
+    /* [GUARDIAN-TIENDA 2026-12-11] REGLA DE LA CASA: sin repetidos, cada
+       producto en su categoría correcta y sin imágenes genéricas. */
+    const __g = guardianTienda(out);
+    window.__bonuGuardian = __g.stats;
+    return __g.lista;
   };
   const publicar = () => {
+    /* [SEED-FLASH v9.6] mezcla los Flash embebidos para que el slider ⚡ FLASH se
+       vea SIEMPRE (con o sin cuota de Firestore), sin duplicar ni un nombre */
+    try { productos = window.__semillaFlashMezcla ? window.__semillaFlashMezcla(productos) : productos; } catch (eSeedF) { console.warn('semilla flash:', eSeedF && eSeedF.message); }
     ordenarProductosVariados();
     console.log('✅ Productos cargados:', productos.length);
     window.__bonuProductos = productos;
@@ -11164,6 +11665,9 @@ async function cargarProductosFirebase() {
       publicar();
       console.log('📦 Firebase falló; tienda mostrada con la copia local (' + productos.length + ')');
     } else {
+      /* [SEED-FLASH v9.6] ni BD ni cache: la pagina abre SOLO con la semilla
+         Flash para que el slider ⚡ FLASH se vea SIEMPRE, ni un arranque vacio */
+      try { productos = window.__semillaFlashMezcla ? window.__semillaFlashMezcla([]) : []; publicar(); console.log('⚡ Tienda abierta con la semilla FLASH (' + productos.length + ' productos)'); } catch (eSeedSolo) {}
       toast('Error al cargar productos', 'err');
     }
   }
@@ -15441,14 +15945,18 @@ console.log('✅ Control de Hero y Banner optimizado');
 })();
 
 </script>
-/* ============================================================
-   BÜNITO — MÓDULO DEL PANEL ADMIN [BUNITO-ADMIN 2026-12-04 V3]
-   Pestaña "Bünito": frases de ventas, chistes, juego P/R, precios
-   reales, curiosas, platicar, FAQ, secciones propias, outfits y voz.
-   [V3] AHORA TODO SE GUARDA EN config/bunito (el MISMO documento
-   de config que ya usa el hero slider): NO hace falta tocar las
-   reglas de Firebase. Ya no sale el aviso de "reglas de nube".
-   ============================================================ */
+<!-- ============================================================
+     [FIX-FUGA-FOOTER 2026-12-11] Este aviso era un comentario de código
+     con asteriscos y barras, puesto FUERA del script, y el navegador lo
+     mostraba como texto visible debajo del pie de página. Ahora es un
+     comentario HTML y JAMÁS vuelve a verse en la página.
+     BÜNITO — MÓDULO DEL PANEL ADMIN [BUNITO-ADMIN 2026-12-04 V3]
+     Pestaña "Bünito": frases de ventas, chistes, juego P/R, precios
+     reales, curiosas, platicar, FAQ, secciones propias, outfits y voz.
+     [V3] AHORA TODO SE GUARDA EN config/bunito (el MISMO documento
+     de config que ya usa el hero slider): NO hace falta tocar las
+     reglas de Firebase. Ya no sale el aviso de "reglas de nube".
+     ============================================================ -->
 <script type="module">
 import { getFirestore, collection, getDocs, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
