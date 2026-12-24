@@ -402,6 +402,10 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
 /* ===== [BONUGIFT 2026-11-08] Barra de saldo abajo del buscador ===== */
 #bonugift-bar{display:none;background:#1c1917;border-bottom:2px solid #facc15;}
 #bonugift-bar.show{display:block;}
+/* [GALERIA 2026-12-24] miniaturas de producto en la ficha */
+#pp-galeria{display:none;gap:.5rem;overflow-x:auto;padding:.35rem 2px;margin-top:.5rem;}
+#pp-galeria .pp-thumb{width:58px;height:58px;object-fit:cover;border-radius:10px;border:2px solid #e5e7eb;cursor:pointer;flex:0 0 auto;}
+#pp-galeria .pp-thumb-act{border-color:#facc15;box-shadow:0 0 0 2px #fef9c3;}
 .bonugift-inner{max-width:80rem;margin:0 auto;padding:.55rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45rem 1.2rem;}
 .bonugift-saldo{display:flex;align-items:center;gap:.55rem;color:#fefce8;font-weight:700;font-size:.95rem;}
 .bonugift-saldo i{color:#facc15;}
@@ -787,7 +791,7 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
 <!-- [CAJA 2026-12-01] modal de la caja sorpresa -->
 <div id="cajaSorpresaModal" class="overlay"><div class="caja-modal-box relative"><button class="close-modal-x" data-close="cajaSorpresaModal">&times;</button><div class="p-6 text-center">
   <h3 class="font-extrabold text-xl mb-1" style="color:#facc15;">🎁 TU CAJA SORPRESA</h3>
-  <p class="text-xs text-zinc-400 mb-3">Solo las primeras 100 personas tienen su caja sorpresa</p>
+  <p class="text-xs text-zinc-400 mb-3">Solo las primeras 300 personas tienen su caja sorpresa</p>
   <div id="caja-escena-cerrada">
     <span class="caja-gift" id="caja-gift-icono">🎁</span>
     <p class="text-sm text-zinc-300 mt-2 mb-4">Puede traer <b class="text-[#facc15]">$1,000</b>, <b class="text-[#facc15]">$2,000</b> o <b class="text-[#facc15]">$2,500 MXN</b> en saldo BonüGift</p>
@@ -7309,6 +7313,33 @@ window.toggleRegaloCard = function(safeId) { const p = productos.find(x => Strin
 window.ponerRegaloCard = ponerRegaloCard;
 window.quitarRegaloCard = quitarRegaloCard;
 
+/* [GALERIA 2026-12-24] mini-galeria en la ficha: si p.imagenes trae 2+ fotos,
+   muestra miniaturas bajo la imagen principal; clic = cambia la foto grande.
+   Se crea el contenedor dinamicamente despues de pp-main-img (sin tocar HTML). */
+function __ppGaleria(p) {
+  const mi = document.getElementById('pp-main-img');
+  if (!mi) return;
+  let cont = document.getElementById('pp-galeria');
+  if (!cont) {
+    cont = document.createElement('div');
+    cont.id = 'pp-galeria';
+    mi.insertAdjacentElement('afterend', cont);
+  }
+  const lista = (p && Array.isArray(p.imagenes)) ? p.imagenes.filter(u => typeof u === 'string' && u.trim()) : [];
+  if (lista.length <= 1) { cont.style.display = 'none'; cont.innerHTML = ''; return; }
+  cont.innerHTML = lista.map((u, i) => `<img src="${u}" class="pp-thumb${i === 0 ? ' pp-thumb-act' : ''}" loading="lazy" onerror="this.style.display='none'">`).join('');
+  cont.style.display = 'flex';
+  cont.querySelectorAll('.pp-thumb').forEach(t => {
+    t.onclick = function() {
+      const m2 = document.getElementById('pp-main-img');
+      if (m2) m2.src = this.src;
+      cont.querySelectorAll('.pp-thumb').forEach(x => x.classList.remove('pp-thumb-act'));
+      this.classList.add('pp-thumb-act');
+    };
+  });
+}
+window.__ppGaleria = __ppGaleria;
+
 function cardHTML(p) {
   const glow = TIPO_GLOW[p.tipo]||'glow-offers';
   const img = p.imagenes?.[0]||`data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27400%27%20height=%27400%27%3E%3Crect%20width=%27400%27%20height=%27400%27%20rx=%2748%27%20fill=%27%23f3f4f6%27/%3E%3Crect%20x=%2712%27%20y=%2712%27%20width=%27376%27%20height=%27376%27%20rx=%2740%27%20fill=%27none%27%20stroke=%27%23d1d5db%27%20stroke-width=%276%27%20stroke-dasharray=%2714%2010%27/%3E%3Ctext%20x=%2750%25%27%20y=%2747%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2764%27%20font-weight=%27bold%27%20fill=%27%23c9ced6%27%20text-anchor=%27middle%27%3EBON%C3%9C%3C/text%3E%3Ctext%20x=%2750%25%27%20y=%2759%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2722%27%20fill=%27%23b3b9c2%27%20text-anchor=%27middle%27%3Eimagen%20no%20disponible%3C/text%3E%3C/svg%3E`;
@@ -7328,7 +7359,7 @@ function cardHTML(p) {
   const __envioCard = (p.costoEnvio !== undefined && p.costoEnvio !== null) ? (parseFloat(p.costoEnvio) || 0) : 0;
   return `<div class="product-card ${glow} group cursor-pointer fade-up" data-product-id="${safeId}">
     <div class="relative">
-      <img src="${img}" class="w-full h-52 object-cover" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27400%27%20height=%27400%27%3E%3Crect%20width=%27400%27%20height=%27400%27%20rx=%2748%27%20fill=%27%23f3f4f6%27/%3E%3Crect%20x=%2712%27%20y=%2712%27%20width=%27376%27%20height=%27376%27%20rx=%2740%27%20fill=%27none%27%20stroke=%27%23d1d5db%27%20stroke-width=%276%27%20stroke-dasharray=%2714%2010%27/%3E%3Ctext%20x=%2750%25%27%20y=%2747%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2764%27%20font-weight=%27bold%27%20fill=%27%23c9ced6%27%20text-anchor=%27middle%27%3EBON%C3%9C%3C/text%3E%3Ctext%20x=%2750%25%27%20y=%2759%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2722%27%20fill=%27%23b3b9c2%27%20text-anchor=%27middle%27%3Eimagen%20no%20disponible%3C/text%3E%3C/svg%3E'">
+      ${(p.imagenes&&p.imagenes.length>1)?'<div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full z-10">📷 '+p.imagenes.length+' fotos</div>':''}<img src="${img}" class="w-full h-52 object-cover" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27400%27%20height=%27400%27%3E%3Crect%20width=%27400%27%20height=%27400%27%20rx=%2748%27%20fill=%27%23f3f4f6%27/%3E%3Crect%20x=%2712%27%20y=%2712%27%20width=%27376%27%20height=%27376%27%20rx=%2740%27%20fill=%27none%27%20stroke=%27%23d1d5db%27%20stroke-width=%276%27%20stroke-dasharray=%2714%2010%27/%3E%3Ctext%20x=%2750%25%27%20y=%2747%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2764%27%20font-weight=%27bold%27%20fill=%27%23c9ced6%27%20text-anchor=%27middle%27%3EBON%C3%9C%3C/text%3E%3Ctext%20x=%2750%25%27%20y=%2759%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2722%27%20fill=%27%23b3b9c2%27%20text-anchor=%27middle%27%3Eimagen%20no%20disponible%3C/text%3E%3C/svg%3E'">
       ${pdfBadge}
       ${giftBadge}
       <div class="absolute bottom-2 right-2 bg-black/70 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer hover:bg-[#facc15] transition z-10" data-share="${safeId}"><i class="fa-solid fa-share-alt text-white text-xs"></i></div>
@@ -7425,7 +7456,7 @@ document.addEventListener('dblclick', function(e) {
 // =====================================================================
 /* [FECHA-ENTREGA 2026-12-11] El cliente ve la FECHA REAL de entrega:
    «Comprando hoy: se envía en 48–72 horas y llega estimado entre X y Y».
-   Preparación 2-3 días hábiles (48-72 hrs) + transporte 5-11 días naturales. */
+   Preparación 2-3 días hábiles (48-72 hrs) + entrega 2-7 días naturales desde la compra (tope legal de publicación: 15). */
 let __fechaEntregaCache = null;
 function __sumaDiasHabiles(desde, dias) {
   const d = new Date(desde.getTime());
@@ -7444,8 +7475,8 @@ function fechaEntregaDatos() {
   const hoy = new Date();
   const envioMin = __sumaDiasHabiles(hoy, 2);
   const envioMax = __sumaDiasHabiles(hoy, 3);
-  const llegaMin = new Date(envioMax.getTime() + 5 * 86400000);
-  const llegaMax = new Date(envioMax.getTime() + 11 * 86400000);
+  const llegaMin = new Date(hoy.getTime() + 2 * 86400000); /* [ENTREGA 2026-12-24] 2-7 dias, pedido del dueno */
+  const llegaMax = new Date(hoy.getTime() + 7 * 86400000); /* nunca mas de 7; tope autorizado 15 */
   const __d1 = llegaMin.getDate(), __d2 = llegaMax.getDate(), __m1 = llegaMin.toLocaleDateString('es-MX', { month: 'short' }).replace(/\./g, '');
   const __m2 = llegaMax.toLocaleDateString('es-MX', { month: 'short' }).replace(/\./g, '');
   const __rango = (__m1 === __m2) ? (__d1 + '–' + __d2 + ' ' + __m2) : (__fmtDiaMes(llegaMin) + ' – ' + __fmtDiaMes(llegaMax));
@@ -7517,7 +7548,7 @@ window.openPP = async function(id) {
   if(window.__ppOrigen === 'home') window.__ppHomeScroll = window.scrollY || 0;
   const __psb = document.getElementById('pp-share-btn'); if(__psb) __psb.dataset.share = String(p.id); // [FIX-COMPARTIR 2026-11-13]
   window.history.pushState({}, '', `/producto/${p.id}`);
-  const mainImg = document.getElementById('pp-main-img');
+  const mainImg = document.getElementById('pp-main-img'); try{__ppGaleria(p);}catch(e){} /* [GALERIA 2026-12-24] */
   if(mainImg) mainImg.src = p.imagenes?.[0] || `data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27400%27%20height=%27400%27%3E%3Crect%20width=%27400%27%20height=%27400%27%20rx=%2748%27%20fill=%27%23f3f4f6%27/%3E%3Crect%20x=%2712%27%20y=%2712%27%20width=%27376%27%20height=%27376%27%20rx=%2740%27%20fill=%27none%27%20stroke=%27%23d1d5db%27%20stroke-width=%276%27%20stroke-dasharray=%2714%2010%27/%3E%3Ctext%20x=%2750%25%27%20y=%2747%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2764%27%20font-weight=%27bold%27%20fill=%27%23c9ced6%27%20text-anchor=%27middle%27%3EBON%C3%9C%3C/text%3E%3Ctext%20x=%2750%25%27%20y=%2759%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2722%27%20fill=%27%23b3b9c2%27%20text-anchor=%27middle%27%3Eimagen%20no%20disponible%3C/text%3E%3C/svg%3E`;
   document.getElementById('pp-title').innerHTML = escapeHtml(p.nombre);
   const proveedorMostrar = 'Bonü';
