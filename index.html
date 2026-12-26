@@ -14475,9 +14475,23 @@ console.log('%c✅ Bonü Marketplace v26.0 - ADMIN MEJORADO CON TODAS LAS FUNCIO
    directo de la base de datos (una lectura) y se abre: el enlace compartido SIEMPRE
    abre el producto correcto, aunque el catálogo completo tarde en cargar. */
 function handleProductUrl() {
-  const path = window.location.pathname;
-  const match = path.match(/\/producto\/(.+)/);
-  if (match && match[1]) abrirProductoDesdeEnlace(decodeURIComponent(match[1]));
+  /* [COMPRA-DIRECTA-2 2026-12-26] Ningún enlace compartido se cae: acepta la ruta
+     /producto/<id> y también ?p=<id> / ?pid=<id>, tolera slash final y % suelto en la
+     URL (antes un carácter raro rompía decodeURIComponent y el producto no abría). */
+  try {
+    let __pid = '';
+    const __m = window.location.pathname.match(/\/producto\/(.+)/);
+    if (__m && __m[1]) __pid = decodeURIComponent(__m[1]);
+    if (!__pid) {
+      const __qs = new URLSearchParams(window.location.search);
+      __pid = __qs.get('p') || __qs.get('pid') || '';
+    }
+    __pid = String(__pid).trim().replace(/\/+$/, '');
+    if (__pid) abrirProductoDesdeEnlace(__pid);
+  } catch (eURL) {
+    const __m2 = window.location.pathname.match(/\/producto\/([^\/]+)/);
+    if (__m2 && __m2[1]) abrirProductoDesdeEnlace(__m2[1]);
+  }
 }
 async function abrirProductoDesdeEnlace(productId) {
   const __id = String(productId || '').trim();
