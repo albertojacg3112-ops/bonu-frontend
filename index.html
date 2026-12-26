@@ -2137,7 +2137,7 @@ window.__esJugueteNinos = function (nombre) {
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-analytics.js";
 import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, where, orderBy, getDoc, setDoc, writeBatch, increment, onSnapshot, limit, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
 
 const FB_CONFIG = { apiKey: "AIzaSyDtD_yOJgAJ5LvsIU-0zB5gEBiVJWsq7bE", authDomain: "bonumktp.firebaseapp.com", projectId: "bonumktp", storageBucket: "bonumktp.firebasestorage.app", messagingSenderId: "605171578462", appId: "1:605171578462:web:17a8078d5c843046a226cf", measurementId: "G-JM9DDYH4C6" };
 const API_URL = 'https://bonu-backend.onrender.com';
@@ -6422,18 +6422,30 @@ async function crearTokenCheckout() {
 
 async function openCheckout() {
   if (!carrito.length) { toast('Carrito vacío', 'warn'); return; }
-  if (!currentUser) { toast('Inicia sesión para comprar', 'warn'); return; }
+  /* [COMPRA-SIN-REGISTRO 2026-12-25] El checkout ya NO pide iniciar sesión: cualquier
+     visitante puede comprar. Si no tiene cuenta, se crea una SOLA VEZ con su correo
+     al confirmar el pago (ver prepararCuentaInvitada en proceedToPay) y le llega el
+     correo oficial para definir su contraseña cuando quiera. Todo lo demás igual. */
   closeCart();
-  showLoading(true);
-  try {
-    await crearTokenCheckout();
-    showLoading(false);
-    document.getElementById('checkout-total').innerHTML = fmt(checkoutTotalGlobal);
+  if (currentUser) {
+    showLoading(true);
+    try {
+      await crearTokenCheckout();
+      showLoading(false);
+      document.getElementById('checkout-total').innerHTML = fmt(checkoutTotalGlobal);
+      openModal('checkout-overlay');
+      calcularTotalesCheckout();
+    } catch (err) {
+      showLoading(false);
+      toast('Error al crear la orden: ' + err.message, 'err');
+    }
+  } else {
+    /* [COMPRA-SIN-REGISTRO 2026-12-25] invitado: la ventana abre de una, el total se
+       calcula en el navegador y el token de pago se crea al pulsar Realizar Compra */
+    const __totLocal = carrito.reduce((s, p) => s + p.precioFinal, 0);
     openModal('checkout-overlay');
     calcularTotalesCheckout();
-  } catch (err) {
-    showLoading(false);
-    toast('Error al crear la orden: ' + err.message, 'err');
+    document.getElementById('checkout-total').innerHTML = fmt(__totLocal);
   }
 }
 
@@ -6645,7 +6657,78 @@ function initPayPalButtons(total, checkoutToken) {
 
 document.querySelectorAll('.pay-method-tab').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.pay-method-tab').forEach(b => { b.classList.remove('active', 'border-[#facc15]', 'bg-[#fef9c3]'); b.classList.add('border-gray-200'); }); btn.classList.add('active', 'border-[#facc15]', 'bg-[#fef9c3]'); btn.classList.remove('border-gray-200'); metodoPago = btn.dataset.m; toast(`Método de pago: ${metodoPago === 'bonupay' ? 'BonuPay' : metodoPago === 'stripe' ? 'Stripe' : metodoPago === 'paypal' ? 'PayPal' : 'MercadoPago'}`); calcularTotalesCheckout(); /* [PAGO-DIRECTO 2026-12-11] el botón dice claramente con qué va a pagar */ const __nombres = { bonupay: 'Pagar con BonuPay', stripe: 'Pagar con Stripe', paypal: 'Pagar con PayPal', mercadopago: 'Pagar con MercadoPago' }; const __ppbtn = document.getElementById('proceed-pay-btn'); if(__ppbtn) __ppbtn.innerHTML = '<i class="fa-solid fa-lock mr-1"></i> ' + (__nombres[metodoPago] || 'Realizar Compra'); }); });
 
+/* =====================================================================
+   [COMPRA-SIN-REGISTRO 2026-12-25] CUENTA AUTOMÁTICA PARA INVITADOS
+   El cliente compra SIN registrarse: al confirmar el pago, si no tiene cuenta,
+   se crea una con el correo del checkout (misma mecánica del registro normal:
+   documento en clientes + BonüGift $1,000 + aviso WhatsApp) y se le envía el
+   correo oficial de Firebase para definir su contraseña cuando quiera.
+   Si el correo ya tiene cuenta, se le abre el acceso para entrar y seguir. */
+async function prepararCuentaInvitada(email, nombre, telefono, direccion) {
+  const passInv = 'Bonu' + Math.random().toString(36).slice(2, 10) + Math.floor(Math.random() * 9000 + 1000) + '!';
+  const cred = await createUserWithEmailAndPassword(auth, email, passInv);
+  const user = cred.user;
+  currentUser = user; /* el listener onAuthStateChanged lo confirma enseguida */
+  const promoPasosInv = { fb: false, tiktok: false, ig: false, compartido: false, whatsapp: false, dinamica: 'registro' };
+  await setDoc(doc(db, 'clientes', user.uid), {
+    nombre: nombre,
+    email: email,
+    tipo: 'cliente',
+    cashbackBalance: 0,
+    fechaRegistro: new Date().toISOString(),
+    emailVerified: true,
+    uid: user.uid,
+    aceptaMarketing: true,
+    telefono: telefono,
+    direccion: direccion,
+    promoBonuGift: { ...promoPasosInv, declaradoEn: new Date().toISOString(), codigo: null },
+    refBy: (() => { try { return localStorage.getItem('bonu_ref') || null; } catch(e) { return null; } })(),
+    likes: []
+  });
+  try { waAvisoRegistro({ nombre: nombre, email: email, telefono: telefono, direccion: direccion, tipo: 'cliente', pasos: 0 }); } catch(eWA) {}
+  /* BonüGift $1,000 igual que el registro normal (hasta 3 intentos por si Render está frío) */
+  (async () => {
+    let jc = null;
+    for (let intento = 1; intento <= 3 && !jc; intento++) {
+      try {
+        const rc = await fetch(API_URL + '/api/bonugift-claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, nombre: nombre, dinamica: 'registro', uid: user.uid, telefono: telefono, direccion: direccion }) });
+        const jj = await rc.json().catch(() => null);
+        if (jj && (jj.success || jj.yaReclamado || jj.agotado)) jc = jj;
+      } catch (eInt) { console.warn('BonüGift invitado intento ' + intento + ':', eInt && eInt.message); }
+      if (!jc && intento < 3) await new Promise(r => setTimeout(r, 3500));
+    }
+    if (jc && jc.success && jc.codigo && !jc.autoActivada) {
+      try { await fetch(API_URL + '/api/bonugift-activar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: jc.codigo, uid: user.uid, email: email }) }); } catch (eAct) {}
+    }
+    try { await loadUserCashback(); } catch (eCB) {}
+  })();
+  try { await sendPasswordResetEmail(auth, email); } catch (ePR) { console.warn('Correo de contraseña:', ePR && ePR.message); }
+  toast('✅ Tu cuenta quedó creada con tu correo — te llegó el correo para poner tu contraseña cuando quieras');
+  return user;
+}
 async function proceedToPay() {
+  /* [COMPRA-SIN-REGISTRO 2026-12-25] invitado: valida sus datos y crea su cuenta ANTES de cobrar */
+  if (!currentUser) {
+    const _gnombre = document.getElementById('sh-name')?.value.trim() || '';
+    const _gemail = document.getElementById('sh-email')?.value.trim() || '';
+    const _gtel = ((document.getElementById('sh-phone-code')?.value || '') + ' ' + (document.getElementById('sh-phone')?.value.trim() || '')).trim();
+    const _gdir = document.getElementById('sh-address')?.value.trim() || '';
+    if (!_gnombre || !_gemail || !_gdir) { toast('Escribe tu nombre, correo y dirección para completar la compra', 'warn'); return; }
+    if (!_gemail.includes('@') || !_gemail.includes('.')) { toast('Correo electrónico inválido', 'warn'); return; }
+    showLoading(true);
+    try {
+      await prepararCuentaInvitada(_gemail, _gnombre, _gtel, _gdir);
+    } catch (eGI) {
+      showLoading(false);
+      if (String(eGI && eGI.code) === 'auth/email-already-in-use') {
+        toast('Ese correo ya tiene cuenta en Bonü: inicia sesión y tu compra sigue al instante', 'warn');
+        try { openModal('clienteModal'); const _tab = document.querySelector('.auth-tab[data-tab="login"]'); if (_tab) _tab.click(); } catch (eAC) {}
+      } else {
+        toast('No pudimos preparar tu compra: ' + ((eGI && eGI.message) || eGI), 'err');
+      }
+      return;
+    }
+  }
   /* [BG-CHECKOUT 2026-11-18] El token se vuelve a crear JUSTO ANTES de pagar, con:
      - el saldo BonüGift que el cliente movió en el slider (el descuento SÍ se cobra descontado),
      - los datos de envío ya llenados en la ventana,
@@ -7153,12 +7236,17 @@ const BONU_URL_OG = 'https://bonu-backend.onrender.com/og/producto/';
    sin imagen TODO EL DÍA aunque el servidor ya estuviera corregido. Con v aleatorio, cada vez
    que se toca Compartir es un enlace nuevo para WhatsApp/Facebook -> piden la vista previa
    fresca y la imagen del producto sale siempre. */
-function bgUrlCompartir(pid) { const v = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); return `${BONU_URL_OG}${encodeURIComponent(String(pid))}?v=${v}`; }
+/* [COMPRA-DIRECTA 2026-12-25] El enlace compartido ahora va DIRECTO al producto en bonü.com.
+   El route /og/producto del backend viejo ya NO sirve la vista previa y redirige a la página
+   de inicio — por eso los enlaces compartidos NO abrían el producto (se perdían ventas).
+   Con el enlace directo, quien lo recibe abre el producto al instante y la vista previa de
+   WhatsApp/Facebook muestra la tarjeta oficial de Bonü (og:title + og:image del sitio). */
+function bgUrlCompartir(pid) { return 'https://xn--bon-joa.com/producto/' + encodeURIComponent(String(pid)); }
 
 // FUNCIONES GLOBALES (compartir, wishlist, categorías, secciones)
 // =====================================================================
 function abrirCompartir(productId) {
-  const p = productos.find(x => x.id === productId);
+  const p = productos.find(x => x.id === productId) || (typeof ppProduct !== 'undefined' && ppProduct && String(ppProduct.id) === String(productId) ? ppProduct : null); /* [COMPRA-DIRECTA 2026-12-25] comparte bien aunque el catálogo se haya refrescado */
   if(!p) return;
   const url = bgUrlCompartir(p.id); // [SHARE-IMG 2026-11-19] con ?v= para vista previa fresca
   document.getElementById('shareGrid').innerHTML = `
@@ -7176,7 +7264,7 @@ document.addEventListener('click', function(e) {
   if(el) {
     const platform = el.dataset.sharePlatform;
     const pid = el.dataset.pid;
-    const p = productos.find(x => x.id === pid);
+    const p = productos.find(x => x.id === pid) || (typeof ppProduct !== 'undefined' && ppProduct && String(ppProduct.id) === String(pid) ? ppProduct : null); /* [COMPRA-DIRECTA 2026-12-25] mismo respaldo que abrirCompartir */
     if(!p) return;
     const directUrl = bgUrlCompartir(p.id); // [SHARE-IMG 2026-11-19]
     const texto = `${p.nombre} — ${p.precioFinal ? '$'+p.precioFinal+' MXN' : ''} 🛍️ Bonü.com
@@ -14381,7 +14469,43 @@ console.log('%c✅ Bonü Marketplace v26.0 - ADMIN MEJORADO CON TODAS LAS FUNCIO
   }
   window.addEventListener('load', __bonuBooteoSeguro);
 })();
-function handleProductUrl() { const path = window.location.pathname; const match = path.match(/\/producto\/(.+)/); if(match && match[1]) { const productId = match[1]; const urlParams = new URLSearchParams(window.location.search); if(urlParams.has('ref') && urlParams.get('ref') === 'compartido') { const splash = document.createElement('div'); splash.className = 'splash-screen'; splash.innerHTML = `<div class="logo">Bonü</div><div class="sub">Global Marketplace Enterprise</div><div class="timer">3</div><div class="text-sm mt-4">Redirigiendo...</div>`; document.body.appendChild(splash); let count = 3; const timer = setInterval(() => { count--; const timerDiv = splash.querySelector('.timer'); if(timerDiv) timerDiv.textContent = count; if(count <= 0) { clearInterval(timer); setTimeout(() => { splash.remove(); window.location.href = window.location.pathname; }, 100); } }, 1000); } else { const checkInterval = setInterval(() => { if(productos.length > 0) { clearInterval(checkInterval); const product = productos.find(p => String(p.id) === String(productId)); if(product) window.openPP(product.id); else toast('Producto no encontrado', 'err'); } }, 200); } } }
+/* [COMPRA-DIRECTA 2026-12-25] Los enlaces compartidos abren el producto AL INSTANTE:
+   ya no hay splash de 3 segundos ni recarga de la página con ?ref=compartido.
+   Si el producto todavía no está en el catálogo local, se lee SOLO ese producto
+   directo de la base de datos (una lectura) y se abre: el enlace compartido SIEMPRE
+   abre el producto correcto, aunque el catálogo completo tarde en cargar. */
+function handleProductUrl() {
+  const path = window.location.pathname;
+  const match = path.match(/\/producto\/(.+)/);
+  if (match && match[1]) abrirProductoDesdeEnlace(decodeURIComponent(match[1]));
+}
+async function abrirProductoDesdeEnlace(productId) {
+  const __id = String(productId || '').trim();
+  if (!__id) return;
+  const __esta = () => productos.find(x => String(x.id) === __id) || (Array.isArray(window.__bonuFastSales) ? window.__bonuFastSales.find(x => String(x.id) === __id) : null);
+  let p = __esta();
+  if (p) { window.openPP(__id); return; }
+  try {
+    const snap = await getDoc(doc(db, 'productos', __id));
+    if (!snap.exists()) { toast('Producto no encontrado', 'err'); return; }
+    const o = Object.assign({}, snap.data(), { id: snap.id });
+    if (o.regalo === undefined) o.regalo = false;
+    const esAdminG = !!(typeof currentUser !== 'undefined' && currentUser && isAdmin);
+    if (o.pendienteAprobacion === true && !esAdminG) { toast('Producto no disponible por ahora', 'err'); return; }
+    if (!esAdminG && typeof temporadaEstaActiva === 'function' && !temporadaEstaActiva(o.temporada)) { toast('Producto no disponible por ahora', 'err'); return; }
+    p = o;
+    if (!__esta()) productos.push(o);
+  } catch (eDL) {
+    /* [COMPRA-DIRECTA 2026-12-25] si la lectura directa falla (red/cuota), usa la copia
+       local guardada del catálogo aunque sea vieja: el enlace abre su producto igual */
+    try {
+      const j = JSON.parse(localStorage.getItem('bonu_prod_cache_v1') || 'null');
+      const c = (j && Array.isArray(j.data)) ? j.data.find(x => String(x.id) === __id) : null;
+      if (c) { p = Object.assign({}, c, { id: c.id || __id }); if (!__esta()) productos.push(p); }
+    } catch (eCL) {}
+  }
+  if (p) window.openPP(__id); else toast('Producto no encontrado', 'err');
+}
 document.getElementById('backToHomeBtn')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 document.getElementById('logo-home')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 document.getElementById('logo-home-product-page')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
