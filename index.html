@@ -1905,7 +1905,7 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
     if (window.__BONU_AUTOREPARADOR__) return;
     window.__BONU_AUTOREPARADOR__ = true;
 
-    var API_HOST = 'bonu-backend.onrender.com';
+    var API_HOST = 'bonu-backend.alberto-jacg3112.workers.dev';
     var API_URL = 'https://' + API_HOST;
     var MAX_REINTENTOS = 4;
     var UMBRAL_OVERLAY_MS = 3000;
@@ -2137,7 +2137,7 @@ import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, q
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
 
 const FB_CONFIG = { apiKey: "AIzaSyDtD_yOJgAJ5LvsIU-0zB5gEBiVJWsq7bE", authDomain: "bonumktp.firebaseapp.com", projectId: "bonumktp", storageBucket: "bonumktp.firebasestorage.app", messagingSenderId: "605171578462", appId: "1:605171578462:web:17a8078d5c843046a226cf", measurementId: "G-JM9DDYH4C6" };
-const API_URL = 'https://bonu-backend.onrender.com';
+const API_URL = 'https://bonu-backend.alberto-jacg3112.workers.dev';
 const STRIPE_PK = 'pk_live_51TFIZ0Ip5jbbYkklL6wQneDvrAmhBnrI2kBxJmHZQpaSpMOkATXPDkIUj5U8hjoLb9LMulIOCcH8MBlUc4MUtgIO00ttKUfNlL';
 /* ============================================================
    [FIX-SUBIR 2026-11-16] Uploader bonu.
@@ -5708,15 +5708,15 @@ async function loadHeroSlides() {
    después (sin copia) se cargan en vivo con reintentos y, si de plano no llegan,
    la rotación las salta solas (nunca más el letrero gigante). */
 window.__HERO_RESERVA = {
-  "https://bonu-backend.onrender.com/img-db/imgmxa193s1aakfn0k.jpg": "/hero-reserva/slide1.jpg?v=2",
-  "https://bonu-backend.onrender.com/img-db/imgmxa1946ghbmtqjw.jpg": "/hero-reserva/slide2.jpg?v=2",
+  "https://bonu-backend.alberto-jacg3112.workers.dev/img-db/imgmxa193s1aakfn0k.jpg": "/hero-reserva/slide1.jpg?v=2",
+  "https://bonu-backend.alberto-jacg3112.workers.dev/img-db/imgmxa1946ghbmtqjw.jpg": "/hero-reserva/slide2.jpg?v=2",
   "https://i.imgur.com/DkjbMfz.jpeg": "/hero-reserva/slide3.jpg?v=2",
-  "https://bonu-backend.onrender.com/img-db/imgmxa194irsyfwrsk.jpg": "/hero-reserva/slide4.jpg?v=2",
-  "https://bonu-backend.onrender.com/img-db/imgmxa1958u0c5xx8e.jpg": "/hero-reserva/slide5.jpg?v=2",
-  "https://bonu-backend.onrender.com/img-db/imgmxa195rr4rvbtat.jpg": "/hero-reserva/slide6.jpg?v=2",
-  "https://bonu-backend.onrender.com/img-db/imgmxa19619vhod4hr.jpg": "/hero-reserva/slide7.jpg?v=2",
-  "https://bonu-backend.onrender.com/img-db/imgmxa196dc9q0c5xr.jpg": "/hero-reserva/slide8.jpg?v=2",
-  "https://bonu-backend.onrender.com/img-db/imgmxa196saynaivy9.jpg": "/hero-reserva/slide9.jpg?v=2",
+  "https://bonu-backend.alberto-jacg3112.workers.dev/img-db/imgmxa194irsyfwrsk.jpg": "/hero-reserva/slide4.jpg?v=2",
+  "https://bonu-backend.alberto-jacg3112.workers.dev/img-db/imgmxa1958u0c5xx8e.jpg": "/hero-reserva/slide5.jpg?v=2",
+  "https://bonu-backend.alberto-jacg3112.workers.dev/img-db/imgmxa195rr4rvbtat.jpg": "/hero-reserva/slide6.jpg?v=2",
+  "https://bonu-backend.alberto-jacg3112.workers.dev/img-db/imgmxa19619vhod4hr.jpg": "/hero-reserva/slide7.jpg?v=2",
+  "https://bonu-backend.alberto-jacg3112.workers.dev/img-db/imgmxa196dc9q0c5xr.jpg": "/hero-reserva/slide8.jpg?v=2",
+  "https://bonu-backend.alberto-jacg3112.workers.dev/img-db/imgmxa196saynaivy9.jpg": "/hero-reserva/slide9.jpg?v=2",
   /* [V9.7] copias de las 10 slides ACTUALES del admin (prefijos imgmxgc e imgmxj6),
      buscadas por NOMBRE DE ARCHIVO para que sigan funcionando aunque la URL
      venga relativa, con otra dominio o con ?v= cualquier cosa. */
@@ -7142,7 +7142,7 @@ try {
 // [FIX-COMPARTIR 2026-11-13] Enlace que genera vista previa del producto en WhatsApp/FB/TikTok/IG
 // [FIX-OG 2026-11-16] El backend sirve la vista previa en /og/producto/:id (verificado HTTP 200 con og:title/description/image);
 // la ruta vieja /p/:id devuelve 404 y por eso WhatsApp mostraba solo el enlace, sin imagen.
-const BONU_URL_OG = 'https://bonu-backend.onrender.com/og/producto/';
+const BONU_URL_OG = 'https://bonu-backend.alberto-jacg3112.workers.dev/og/producto/';
 /* [SHARE-IMG 2026-11-19] WhatsApp y Facebook guardan la vista previa POR ENLACE: si el enlace
    ya se compartió antes sin imagen, siguen mostrando la vieja aunque el servidor ya esté bien.
    [SHARE-IMG2 2026-11-19] El ?v= ahora es ÚNICO por cada compartición (antes solo cambiaba al
