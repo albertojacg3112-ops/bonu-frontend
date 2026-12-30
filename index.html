@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<!-- BONU v9.9.4-OCULTA-FORMULA 2026-12-17: pedido URGENTE de Alberto — el modal de Fast Sales mostraba al CLIENTE la fórmula interna de precios del dueño. ESO JAMÁS. Ahora el cliente solo ve: «Todo debajo de $700 MXN · Ofertas exclusivas solo los miércoles». También se limpió la fórmula explícita de los comentarios del código fuente del sitio (ver código fuente ya no revela nada); la fórmula sigue intacta en el cálculo y solo se documenta en el panel admin. -->
 <!-- BONU v9.9.3-FIX-VER-TODOS 2026-12-15 (base v9.9.3-FASTSALES): BUG GRAVE corregido pide Alberto — al dar «Ver todos» en Flash y en ForeverLand se veían LOS MISMOS productos. Causa: openSection calculaba el filtro de Flash antes de revisar la sección pedida (con 4+ Flash, TODAS las secciones mostraban Flash). Ahora cada sección muestra SOLO lo suyo: Flash = sus exclusivos <$120; ForeverLand = PUROS juguetes de niños y niñas (mismo filtro __esJugueteNinos del slider de la home, <$250); demás secciones = su tipo exacto. También se quitó el fallback de Flash que metía todo el catálogo por precio. -->
-<!-- BONU v9.7-HERO-SEGURO 2026-12-14 (base v9.6-FLASH-VISIBLE, misma semilla Flash y mismo filtro ForeverLand; corrige el mapa de copias del hero con los 10 ids actuales + carpeta hero-local/ + sonda de actualizacion): [SEED-FLASH] 33 productos Flash REALES de CJ embebidos en la pagina (slider visible SIEMPRE, con o sin cuota) cubriendo TODA la lista de Alberto (tecnologia, audifonos, celulares, relojes, cocina, bano, lentes, ropa hombre/mujer, abrigos, ropa interior, estantes, cuchillos, cucharas...). [FOREVERLAND-LIMPIO] filtro de juguetes de niños en el navegador: lo que se colo no se muestra. Hero y voz: subir las carpetas hero-reserva/ y bunito-voz/. Basado en v9.5: ForeverLand SOLO juguetes de niños y niñas (el backend filtra por nombre y BORRA al arrancar lo que se coló: pastas de limpiar, sets de uñas, adornos, llaveros, juguetes de gatos...). Flash con la lista COMPLETA de Alberto (celulares, smart watch, audifonos, gadget de baño, ropa interior, abrigos, estantes, cuchillos, cucharas...) y el slide visible desde 2 productos (antes 4, por eso no se veía). el slide FLASH ya NO regala cashback ni acepta saldo BonüGift (regalo:false + sinCashback:true) y su ganancia mínima es 50% (sin el ajuste del 5%). ForeverLand: slider de juguetes debajo de Flash, ahora con el RANGO NUEVO de Alberto: $0.30 USD de costo → $250 MXN de precio final (antes $120), hasta 500 juguetes llenándose de 100 en 100, con la fórmula del dueño (costo +100% + envío real). -->
-<!-- BONU v9.9.3-FASTSALES 2026-12-15: MIÉRCOLES AMARILLOS — el botón amarillo "Fast Sales" del header abre la sección exclusiva SOLO los miércoles (hora CDMX): tecnología, gym, herramientas, gadgets, audífonos, ropa, calzados, celulares, bocinas, casa, maquillajes, belleza, fajas, medias, calcetas, ropa interior H/M, carteras, bolsas de mujer, bolsas deportivas, planchas, secadoras y rizadoras de cabello, freidoras de aire, licuadoras, pantalones, pans deportivo, ropa de niño, accesorios de auto, estantes y jardín — TODO debajo de $700 MXN con la fórmula del dueño (precio + 100% de ganancia + envío). Fuera de miércoles: ni sección, ni carrito, ni compra (el backend también rechaza el pedido). Base v9.9: llenador de categorías con presupuesto de lecturas. -->
+<!-- BONU v9.7-HERO-SEGURO 2026-12-14 (base v9.6-FLASH-VISIBLE, misma semilla Flash y mismo filtro ForeverLand; corrige el mapa de copias del hero con los 10 ids actuales + carpeta hero-local/ + sonda de actualizacion): [SEED-FLASH] 33 productos Flash REALES de CJ embebidos en la pagina (slider visible SIEMPRE, con o sin cuota) cubriendo TODA la lista de Alberto (tecnologia, audifonos, celulares, relojes, cocina, bano, lentes, ropa hombre/mujer, abrigos, ropa interior, estantes, cuchillos, cucharas...). [FOREVERLAND-LIMPIO] filtro de juguetes de niños en el navegador: lo que se colo no se muestra. Hero y voz: subir las carpetas hero-reserva/ y bunito-voz/. Basado en v9.5: ForeverLand SOLO juguetes de niños y niñas (el backend filtra por nombre y BORRA al arrancar lo que se coló: pastas de limpiar, sets de uñas, adornos, llaveros, juguetes de gatos...). Flash con la lista COMPLETA de Alberto (celulares, smart watch, audifonos, gadget de baño, ropa interior, abrigos, estantes, cuchillos, cucharas...) y el slide visible desde 2 productos (antes 4, por eso no se veía). el slide FLASH ya NO regala cashback ni acepta saldo BonüGift (regalo:false + sinCashback:true) y su ganancia mínima es 50% (sin el ajuste del 5%). ForeverLand: slider de juguetes debajo de Flash, ahora con el RANGO NUEVO de Alberto: $0.30 USD de costo → $250 MXN de precio final (antes $120), hasta 500 juguetes llenándose de 100 en 100, con la fórmula interna del dueño. -->
+<!-- BONU v9.9.3-FASTSALES 2026-12-15: MIÉRCOLES AMARILLOS — el botón amarillo "Fast Sales" del header abre la sección exclusiva SOLO los miércoles (hora CDMX): tecnología, gym, herramientas, gadgets, audífonos, ropa, calzados, celulares, bocinas, casa, maquillajes, belleza, fajas, medias, calcetas, ropa interior H/M, carteras, bolsas de mujer, bolsas deportivas, planchas, secadoras y rizadoras de cabello, freidoras de aire, licuadoras, pantalones, pans deportivo, ropa de niño, accesorios de auto, estantes y jardín — TODO debajo de $700 MXN con la fórmula interna del dueño. Fuera de miércoles: ni sección, ni carrito, ni compra (el backend también rechaza el pedido). Base v9.9: llenador de categorías con presupuesto de lecturas. -->
 <!-- BONU v8.9-FLASH 2026-12-11: slider ⚡ FLASH al PRINCIPIO de la página de inicio (los primeros productos que se ven) + sección FLASH exclusiva con 200 productos especiales (100 AliExpress + 100 CJ, todos menores a $120 MXN con la fórmula de siempre, variados por categoría) + v8.8-LIMPIEZA (guardián: sin repetidos, categoría correcta, sin imágenes genéricas) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Bonü - Global Marketplace Enterprise</title>
@@ -402,10 +403,6 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
 /* ===== [BONUGIFT 2026-11-08] Barra de saldo abajo del buscador ===== */
 #bonugift-bar{display:none;background:#1c1917;border-bottom:2px solid #facc15;}
 #bonugift-bar.show{display:block;}
-/* [GALERIA 2026-12-24] miniaturas de producto en la ficha */
-#pp-galeria{display:none;gap:.5rem;overflow-x:auto;padding:.35rem 2px;margin-top:.5rem;}
-#pp-galeria .pp-thumb{width:58px;height:58px;object-fit:cover;border-radius:10px;border:2px solid #e5e7eb;cursor:pointer;flex:0 0 auto;}
-#pp-galeria .pp-thumb-act{border-color:#facc15;box-shadow:0 0 0 2px #fef9c3;}
 .bonugift-inner{max-width:80rem;margin:0 auto;padding:.55rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45rem 1.2rem;}
 .bonugift-saldo{display:flex;align-items:center;gap:.55rem;color:#fefce8;font-weight:700;font-size:.95rem;}
 .bonugift-saldo i{color:#facc15;}
@@ -714,7 +711,7 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
         <div><h3 class="font-bold text-[#facc15] mb-3 text-sm uppercase">CONÓCENOS</h3><ul class="space-y-2 text-sm"><li><a href="#" data-legal="acerca" class="footer-link hover:text-[#facc15] transition">Acerca de Bonü</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Trabaja con Nosotros</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Blog</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Prensa</a></li></ul></div>
-        <div><h3 class="font-bold text-[#facc15] mb-3 text-sm uppercase">AYUDA</h3><ul class="space-y-2 text-sm"><li><a href="mailto:bonu.marketplace@gmail.com" class="footer-link hover:text-[#facc15] transition">bonu.marketplace@gmail.com</a></li><li><a href="tel:+523222700732" class="footer-link hover:text-[#facc15] transition">322 270 0732</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Centro de Ayuda</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Preguntas Frecuentes</a></li></ul></div>
+        <div><h3 class="font-bold text-[#facc15] mb-3 text-sm uppercase">AYUDA</h3><ul class="space-y-2 text-sm"><li><a href="/cdn-cgi/l/email-protection#e1838e8f94cf8c80938a8495918d808284a1868c80888dcf828e8c" class="footer-link hover:text-[#facc15] transition"><span class="__cf_email__" data-cfemail="6705080912490a06150c0213170b06040227000a060e0b4904080a">[email&#160;protected]</span></a></li><li><a href="tel:+523222700732" class="footer-link hover:text-[#facc15] transition">322 270 0732</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Centro de Ayuda</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Preguntas Frecuentes</a></li></ul></div>
         <div><h3 class="font-bold text-[#facc15] mb-3 text-sm uppercase">POLÍTICAS</h3><ul class="space-y-2 text-sm"><li><a href="#" data-legal="envios" class="footer-link hover:text-[#facc15] transition">Políticas de envíos</a></li><li><a href="#" data-legal="devoluciones" class="footer-link hover:text-[#facc15] transition">Políticas de Devoluciones</a></li><li><a href="#" data-legal="terminos" class="footer-link hover:text-[#facc15] transition">Términos y Condiciones</a></li><li><a href="#" data-legal="privacidad" class="footer-link hover:text-[#facc15] transition">Políticas de Privacidad</a></li><li><a href="#" data-legal="cookies" class="footer-link hover:text-[#facc15] transition">Políticas de Cookies</a></li><li><a href="#" data-legal="cashback" class="footer-link hover:text-[#facc15] transition">Políticas de Cashback</a></li><li><a href="#" data-legal="vendedores" class="footer-link hover:text-[#facc15] transition">Políticas para Vendedores</a></li></ul></div>
         <div><h3 class="font-bold text-[#facc15] mb-3 text-sm uppercase">NEGOCIOS</h3><ul class="space-y-2 text-sm"><li><a href="#" class="footer-link hover:text-[#facc15] transition">Vendedores</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Afiliados</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Ganar Dinero</a></li><li><a href="#" class="footer-link hover:text-[#facc15] transition">Alianzas Comerciales</a></li></ul></div>
       </div>
@@ -791,7 +788,7 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
 <!-- [CAJA 2026-12-01] modal de la caja sorpresa -->
 <div id="cajaSorpresaModal" class="overlay"><div class="caja-modal-box relative"><button class="close-modal-x" data-close="cajaSorpresaModal">&times;</button><div class="p-6 text-center">
   <h3 class="font-extrabold text-xl mb-1" style="color:#facc15;">🎁 TU CAJA SORPRESA</h3>
-  <p class="text-xs text-zinc-400 mb-3">Solo las primeras 300 personas tienen su caja sorpresa</p>
+  <p class="text-xs text-zinc-400 mb-3">Solo las primeras 100 personas tienen su caja sorpresa</p>
   <div id="caja-escena-cerrada">
     <span class="caja-gift" id="caja-gift-icono">🎁</span>
     <p class="text-sm text-zinc-300 mt-2 mb-4">Puede traer <b class="text-[#facc15]">$1,000</b>, <b class="text-[#facc15]">$2,000</b> o <b class="text-[#facc15]">$2,500 MXN</b> en saldo BonüGift</p>
@@ -1871,7 +1868,7 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
   </div>
 </div>
 <!-- ===== MODALES EXTRAS ===== -->
-<div class="flash-modal overlay" id="flash-modal"><div class="bg-gradient-to-r from-[#facc15] to-[#fbbf24] rounded-2xl p-8 text-center max-w-md relative"><button id="close-flash-btn" class="absolute top-2 right-4 text-3xl hover:text-gray-700 transition">&times;</button><h2 class="text-4xl font-black">⚡ FAST SALES</h2><div class="fs-badge-mier">MIÉRCOLES AMARILLOS</div><p class="font-bold text-black/70 text-sm mt-2">Todo debajo de $700 MXN · precio del producto + 100% de ganancia + costo de envío</p><div id="fs-modal-estado" class="text-sm font-bold text-black/80 mt-3">…</div><div class="countdown text-5xl font-mono bg-black text-[#facc15] px-4 py-2 rounded-xl my-4" id="countdown">00:00:00</div><button id="ver-ofertas-btn" class="bg-black text-[#facc15] px-8 py-3 rounded-full font-bold hover:bg-gray-900 transition">VER OFERTAS</button><button id="ver-flash-btn" class="mt-3 block mx-auto text-black/70 underline text-sm font-bold">⚡ Ver ofertas Flash ahora (todos los días)</button><div id="fs-modal-chips" class="mt-3 text-[10.5px] text-black/60 font-semibold leading-snug">Tecnología · Audífonos · Celulares · Gadgets · Bocinas · Herramientas · Gym · Ropa H/M/Niños · Calzados · Fajas · Medias · Ropa interior · Carteras · Bolsas · Planchas · Secadoras · Rizadoras · Freidoras de aire · Licuadoras · Casa · Estantes · Jardín · Auto</div></div></div>
+<div class="flash-modal overlay" id="flash-modal"><div class="bg-gradient-to-r from-[#facc15] to-[#fbbf24] rounded-2xl p-8 text-center max-w-md relative"><button id="close-flash-btn" class="absolute top-2 right-4 text-3xl hover:text-gray-700 transition">&times;</button><h2 class="text-4xl font-black">⚡ FAST SALES</h2><div class="fs-badge-mier">MIÉRCOLES AMARILLOS</div><p class="font-bold text-black/70 text-sm mt-2">Todo debajo de $700 MXN · Ofertas exclusivas solo los miércoles</p><div id="fs-modal-estado" class="text-sm font-bold text-black/80 mt-3">…</div><div class="countdown text-5xl font-mono bg-black text-[#facc15] px-4 py-2 rounded-xl my-4" id="countdown">00:00:00</div><button id="ver-ofertas-btn" class="bg-black text-[#facc15] px-8 py-3 rounded-full font-bold hover:bg-gray-900 transition">VER OFERTAS</button><button id="ver-flash-btn" class="mt-3 block mx-auto text-black/70 underline text-sm font-bold">⚡ Ver ofertas Flash ahora (todos los días)</button><div id="fs-modal-chips" class="mt-3 text-[10.5px] text-black/60 font-semibold leading-snug">Tecnología · Audífonos · Celulares · Gadgets · Bocinas · Herramientas · Gym · Ropa H/M/Niños · Calzados · Fajas · Medias · Ropa interior · Carteras · Bolsas · Planchas · Secadoras · Rizadoras · Freidoras de aire · Licuadoras · Casa · Estantes · Jardín · Auto</div></div></div>
 <div class="sister-modal overlay" id="sister-modal"><div class="bg-white rounded-2xl p-8 max-w-lg relative"><button class="close-modal-x" data-close="sister-modal">&times;</button><h2 class="text-2xl font-bold mb-4">Tiendas Hermanas</h2><div id="sister-stores-modal-list" class="grid grid-cols-2 gap-3"></div></div></div>
 <div id="search-page" class="hidden fixed inset-0 bg-white z-[5000] overflow-y-auto"><div class="sticky top-0 bg-black text-white p-3 flex items-center gap-4"><button id="sp-back" class="text-white hover:text-[#facc15] transition"><i class="fa-solid fa-arrow-left"></i> Volver</button><span class="logo-font font-bold text-xl text-[#facc15]">Bonü</span><input type="text" id="sp-input" class="flex-1 bg-zinc-800 text-white rounded-full py-2 px-4 text-sm outline-none focus:ring-2 focus:ring-[#facc15]" placeholder="Buscar..."></div><div class="max-w-7xl mx-auto p-6"><h2 id="sp-title" class="text-2xl font-bold mb-4">Resultados</h2><div id="sp-banner-top" class="mb-4"></div><div id="sp-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div><div id="sp-banner-bottom" class="mt-6"></div></div></div><!-- ===== BANNER FLOTANTE (POP-UP CON X) ===== --><div id="flotante-overlay" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:16px;"><div style="position:relative;max-width:94vw;max-height:90vh;"><button id="flotante-x" title="Cerrar" aria-label="Cerrar" style="position:absolute;top:-20px;right:-20px;width:58px;height:58px;border-radius:50%;background:#ef4444;color:#fff;font-size:34px;font-weight:900;border:4px solid #ffffff;box-shadow:0 4px 18px rgba(0,0,0,.55);cursor:pointer;z-index:2;line-height:1;padding:0 0 5px 0;">&times;</button><a id="flotante-link" href="#" target="_blank" rel="noopener" style="display:block;"><img id="flotante-img" alt="Promoción Bonü" style="max-width:92vw;max-height:85vh;border-radius:1rem;display:block;box-shadow:0 10px 40px rgba(0,0,0,.6);"></a></div></div>
 <div class="loading-overlay" id="loading-overlay"><div class="spinner"></div><p class="text-white mt-3">Procesando...</p></div>
@@ -1902,7 +1899,7 @@ table.ga-tabla td{padding:6px 8px;border-bottom:1px solid #f3f4f6;font-size:.82r
 <div class="back-to-home" id="backToHomeBtn"><i class="fa-solid fa-home"></i> Volver al inicio</div>
 <div id="cookieBanner" class="cookie-banner" style="display:none;"><span>🍪 Este sitio utiliza cookies para mejorar tu experiencia.</span><button id="acceptCookies">Aceptar</button></div>
 <!-- [AUTOREPARADOR BONU 2026-11-13] inicio -->
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 (function () {
     'use strict';
     if (window.__BONU_AUTOREPARADOR__) return;
@@ -2137,7 +2134,7 @@ window.__esJugueteNinos = function (nombre) {
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-analytics.js";
 import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, where, orderBy, getDoc, setDoc, writeBatch, increment, onSnapshot, limit, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
 
 const FB_CONFIG = { apiKey: "AIzaSyDtD_yOJgAJ5LvsIU-0zB5gEBiVJWsq7bE", authDomain: "bonumktp.firebaseapp.com", projectId: "bonumktp", storageBucket: "bonumktp.firebasestorage.app", messagingSenderId: "605171578462", appId: "1:605171578462:web:17a8078d5c843046a226cf", measurementId: "G-JM9DDYH4C6" };
 const API_URL = 'https://bonu-backend.onrender.com';
@@ -6422,30 +6419,18 @@ async function crearTokenCheckout() {
 
 async function openCheckout() {
   if (!carrito.length) { toast('Carrito vacío', 'warn'); return; }
-  /* [COMPRA-SIN-REGISTRO 2026-12-25] El checkout ya NO pide iniciar sesión: cualquier
-     visitante puede comprar. Si no tiene cuenta, se crea una SOLA VEZ con su correo
-     al confirmar el pago (ver prepararCuentaInvitada en proceedToPay) y le llega el
-     correo oficial para definir su contraseña cuando quiera. Todo lo demás igual. */
+  if (!currentUser) { toast('Inicia sesión para comprar', 'warn'); return; }
   closeCart();
-  if (currentUser) {
-    showLoading(true);
-    try {
-      await crearTokenCheckout();
-      showLoading(false);
-      document.getElementById('checkout-total').innerHTML = fmt(checkoutTotalGlobal);
-      openModal('checkout-overlay');
-      calcularTotalesCheckout();
-    } catch (err) {
-      showLoading(false);
-      toast('Error al crear la orden: ' + err.message, 'err');
-    }
-  } else {
-    /* [COMPRA-SIN-REGISTRO 2026-12-25] invitado: la ventana abre de una, el total se
-       calcula en el navegador y el token de pago se crea al pulsar Realizar Compra */
-    const __totLocal = carrito.reduce((s, p) => s + p.precioFinal, 0);
+  showLoading(true);
+  try {
+    await crearTokenCheckout();
+    showLoading(false);
+    document.getElementById('checkout-total').innerHTML = fmt(checkoutTotalGlobal);
     openModal('checkout-overlay');
     calcularTotalesCheckout();
-    document.getElementById('checkout-total').innerHTML = fmt(__totLocal);
+  } catch (err) {
+    showLoading(false);
+    toast('Error al crear la orden: ' + err.message, 'err');
   }
 }
 
@@ -6657,78 +6642,7 @@ function initPayPalButtons(total, checkoutToken) {
 
 document.querySelectorAll('.pay-method-tab').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.pay-method-tab').forEach(b => { b.classList.remove('active', 'border-[#facc15]', 'bg-[#fef9c3]'); b.classList.add('border-gray-200'); }); btn.classList.add('active', 'border-[#facc15]', 'bg-[#fef9c3]'); btn.classList.remove('border-gray-200'); metodoPago = btn.dataset.m; toast(`Método de pago: ${metodoPago === 'bonupay' ? 'BonuPay' : metodoPago === 'stripe' ? 'Stripe' : metodoPago === 'paypal' ? 'PayPal' : 'MercadoPago'}`); calcularTotalesCheckout(); /* [PAGO-DIRECTO 2026-12-11] el botón dice claramente con qué va a pagar */ const __nombres = { bonupay: 'Pagar con BonuPay', stripe: 'Pagar con Stripe', paypal: 'Pagar con PayPal', mercadopago: 'Pagar con MercadoPago' }; const __ppbtn = document.getElementById('proceed-pay-btn'); if(__ppbtn) __ppbtn.innerHTML = '<i class="fa-solid fa-lock mr-1"></i> ' + (__nombres[metodoPago] || 'Realizar Compra'); }); });
 
-/* =====================================================================
-   [COMPRA-SIN-REGISTRO 2026-12-25] CUENTA AUTOMÁTICA PARA INVITADOS
-   El cliente compra SIN registrarse: al confirmar el pago, si no tiene cuenta,
-   se crea una con el correo del checkout (misma mecánica del registro normal:
-   documento en clientes + BonüGift $1,000 + aviso WhatsApp) y se le envía el
-   correo oficial de Firebase para definir su contraseña cuando quiera.
-   Si el correo ya tiene cuenta, se le abre el acceso para entrar y seguir. */
-async function prepararCuentaInvitada(email, nombre, telefono, direccion) {
-  const passInv = 'Bonu' + Math.random().toString(36).slice(2, 10) + Math.floor(Math.random() * 9000 + 1000) + '!';
-  const cred = await createUserWithEmailAndPassword(auth, email, passInv);
-  const user = cred.user;
-  currentUser = user; /* el listener onAuthStateChanged lo confirma enseguida */
-  const promoPasosInv = { fb: false, tiktok: false, ig: false, compartido: false, whatsapp: false, dinamica: 'registro' };
-  await setDoc(doc(db, 'clientes', user.uid), {
-    nombre: nombre,
-    email: email,
-    tipo: 'cliente',
-    cashbackBalance: 0,
-    fechaRegistro: new Date().toISOString(),
-    emailVerified: true,
-    uid: user.uid,
-    aceptaMarketing: true,
-    telefono: telefono,
-    direccion: direccion,
-    promoBonuGift: { ...promoPasosInv, declaradoEn: new Date().toISOString(), codigo: null },
-    refBy: (() => { try { return localStorage.getItem('bonu_ref') || null; } catch(e) { return null; } })(),
-    likes: []
-  });
-  try { waAvisoRegistro({ nombre: nombre, email: email, telefono: telefono, direccion: direccion, tipo: 'cliente', pasos: 0 }); } catch(eWA) {}
-  /* BonüGift $1,000 igual que el registro normal (hasta 3 intentos por si Render está frío) */
-  (async () => {
-    let jc = null;
-    for (let intento = 1; intento <= 3 && !jc; intento++) {
-      try {
-        const rc = await fetch(API_URL + '/api/bonugift-claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, nombre: nombre, dinamica: 'registro', uid: user.uid, telefono: telefono, direccion: direccion }) });
-        const jj = await rc.json().catch(() => null);
-        if (jj && (jj.success || jj.yaReclamado || jj.agotado)) jc = jj;
-      } catch (eInt) { console.warn('BonüGift invitado intento ' + intento + ':', eInt && eInt.message); }
-      if (!jc && intento < 3) await new Promise(r => setTimeout(r, 3500));
-    }
-    if (jc && jc.success && jc.codigo && !jc.autoActivada) {
-      try { await fetch(API_URL + '/api/bonugift-activar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: jc.codigo, uid: user.uid, email: email }) }); } catch (eAct) {}
-    }
-    try { await loadUserCashback(); } catch (eCB) {}
-  })();
-  try { await sendPasswordResetEmail(auth, email); } catch (ePR) { console.warn('Correo de contraseña:', ePR && ePR.message); }
-  toast('✅ Tu cuenta quedó creada con tu correo — te llegó el correo para poner tu contraseña cuando quieras');
-  return user;
-}
 async function proceedToPay() {
-  /* [COMPRA-SIN-REGISTRO 2026-12-25] invitado: valida sus datos y crea su cuenta ANTES de cobrar */
-  if (!currentUser) {
-    const _gnombre = document.getElementById('sh-name')?.value.trim() || '';
-    const _gemail = document.getElementById('sh-email')?.value.trim() || '';
-    const _gtel = ((document.getElementById('sh-phone-code')?.value || '') + ' ' + (document.getElementById('sh-phone')?.value.trim() || '')).trim();
-    const _gdir = document.getElementById('sh-address')?.value.trim() || '';
-    if (!_gnombre || !_gemail || !_gdir) { toast('Escribe tu nombre, correo y dirección para completar la compra', 'warn'); return; }
-    if (!_gemail.includes('@') || !_gemail.includes('.')) { toast('Correo electrónico inválido', 'warn'); return; }
-    showLoading(true);
-    try {
-      await prepararCuentaInvitada(_gemail, _gnombre, _gtel, _gdir);
-    } catch (eGI) {
-      showLoading(false);
-      if (String(eGI && eGI.code) === 'auth/email-already-in-use') {
-        toast('Ese correo ya tiene cuenta en Bonü: inicia sesión y tu compra sigue al instante', 'warn');
-        try { openModal('clienteModal'); const _tab = document.querySelector('.auth-tab[data-tab="login"]'); if (_tab) _tab.click(); } catch (eAC) {}
-      } else {
-        toast('No pudimos preparar tu compra: ' + ((eGI && eGI.message) || eGI), 'err');
-      }
-      return;
-    }
-  }
   /* [BG-CHECKOUT 2026-11-18] El token se vuelve a crear JUSTO ANTES de pagar, con:
      - el saldo BonüGift que el cliente movió en el slider (el descuento SÍ se cobra descontado),
      - los datos de envío ya llenados en la ventana,
@@ -7236,17 +7150,12 @@ const BONU_URL_OG = 'https://bonu-backend.onrender.com/og/producto/';
    sin imagen TODO EL DÍA aunque el servidor ya estuviera corregido. Con v aleatorio, cada vez
    que se toca Compartir es un enlace nuevo para WhatsApp/Facebook -> piden la vista previa
    fresca y la imagen del producto sale siempre. */
-/* [COMPRA-DIRECTA 2026-12-25] El enlace compartido ahora va DIRECTO al producto en bonü.com.
-   El route /og/producto del backend viejo ya NO sirve la vista previa y redirige a la página
-   de inicio — por eso los enlaces compartidos NO abrían el producto (se perdían ventas).
-   Con el enlace directo, quien lo recibe abre el producto al instante y la vista previa de
-   WhatsApp/Facebook muestra la tarjeta oficial de Bonü (og:title + og:image del sitio). */
-function bgUrlCompartir(pid) { return 'https://xn--bon-joa.com/producto/' + encodeURIComponent(String(pid)); }
+function bgUrlCompartir(pid) { const v = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); return `${BONU_URL_OG}${encodeURIComponent(String(pid))}?v=${v}`; }
 
 // FUNCIONES GLOBALES (compartir, wishlist, categorías, secciones)
 // =====================================================================
 function abrirCompartir(productId) {
-  const p = productos.find(x => x.id === productId) || (typeof ppProduct !== 'undefined' && ppProduct && String(ppProduct.id) === String(productId) ? ppProduct : null); /* [COMPRA-DIRECTA 2026-12-25] comparte bien aunque el catálogo se haya refrescado */
+  const p = productos.find(x => x.id === productId);
   if(!p) return;
   const url = bgUrlCompartir(p.id); // [SHARE-IMG 2026-11-19] con ?v= para vista previa fresca
   document.getElementById('shareGrid').innerHTML = `
@@ -7264,7 +7173,7 @@ document.addEventListener('click', function(e) {
   if(el) {
     const platform = el.dataset.sharePlatform;
     const pid = el.dataset.pid;
-    const p = productos.find(x => x.id === pid) || (typeof ppProduct !== 'undefined' && ppProduct && String(ppProduct.id) === String(pid) ? ppProduct : null); /* [COMPRA-DIRECTA 2026-12-25] mismo respaldo que abrirCompartir */
+    const p = productos.find(x => x.id === pid);
     if(!p) return;
     const directUrl = bgUrlCompartir(p.id); // [SHARE-IMG 2026-11-19]
     const texto = `${p.nombre} — ${p.precioFinal ? '$'+p.precioFinal+' MXN' : ''} 🛍️ Bonü.com
@@ -7401,33 +7310,6 @@ window.toggleRegaloCard = function(safeId) { const p = productos.find(x => Strin
 window.ponerRegaloCard = ponerRegaloCard;
 window.quitarRegaloCard = quitarRegaloCard;
 
-/* [GALERIA 2026-12-24] mini-galeria en la ficha: si p.imagenes trae 2+ fotos,
-   muestra miniaturas bajo la imagen principal; clic = cambia la foto grande.
-   Se crea el contenedor dinamicamente despues de pp-main-img (sin tocar HTML). */
-function __ppGaleria(p) {
-  const mi = document.getElementById('pp-main-img');
-  if (!mi) return;
-  let cont = document.getElementById('pp-galeria');
-  if (!cont) {
-    cont = document.createElement('div');
-    cont.id = 'pp-galeria';
-    mi.insertAdjacentElement('afterend', cont);
-  }
-  const lista = (p && Array.isArray(p.imagenes)) ? p.imagenes.filter(u => typeof u === 'string' && u.trim()) : [];
-  if (lista.length <= 1) { cont.style.display = 'none'; cont.innerHTML = ''; return; }
-  cont.innerHTML = lista.map((u, i) => `<img src="${u}" class="pp-thumb${i === 0 ? ' pp-thumb-act' : ''}" loading="lazy" onerror="this.style.display='none'">`).join('');
-  cont.style.display = 'flex';
-  cont.querySelectorAll('.pp-thumb').forEach(t => {
-    t.onclick = function() {
-      const m2 = document.getElementById('pp-main-img');
-      if (m2) m2.src = this.src;
-      cont.querySelectorAll('.pp-thumb').forEach(x => x.classList.remove('pp-thumb-act'));
-      this.classList.add('pp-thumb-act');
-    };
-  });
-}
-window.__ppGaleria = __ppGaleria;
-
 function cardHTML(p) {
   const glow = TIPO_GLOW[p.tipo]||'glow-offers';
   const img = p.imagenes?.[0]||`data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27400%27%20height=%27400%27%3E%3Crect%20width=%27400%27%20height=%27400%27%20rx=%2748%27%20fill=%27%23f3f4f6%27/%3E%3Crect%20x=%2712%27%20y=%2712%27%20width=%27376%27%20height=%27376%27%20rx=%2740%27%20fill=%27none%27%20stroke=%27%23d1d5db%27%20stroke-width=%276%27%20stroke-dasharray=%2714%2010%27/%3E%3Ctext%20x=%2750%25%27%20y=%2747%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2764%27%20font-weight=%27bold%27%20fill=%27%23c9ced6%27%20text-anchor=%27middle%27%3EBON%C3%9C%3C/text%3E%3Ctext%20x=%2750%25%27%20y=%2759%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2722%27%20fill=%27%23b3b9c2%27%20text-anchor=%27middle%27%3Eimagen%20no%20disponible%3C/text%3E%3C/svg%3E`;
@@ -7447,7 +7329,7 @@ function cardHTML(p) {
   const __envioCard = (p.costoEnvio !== undefined && p.costoEnvio !== null) ? (parseFloat(p.costoEnvio) || 0) : 0;
   return `<div class="product-card ${glow} group cursor-pointer fade-up" data-product-id="${safeId}">
     <div class="relative">
-      ${(p.imagenes&&p.imagenes.length>1)?'<div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full z-10">📷 '+p.imagenes.length+' fotos</div>':''}<img src="${img}" class="w-full h-52 object-cover" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27400%27%20height=%27400%27%3E%3Crect%20width=%27400%27%20height=%27400%27%20rx=%2748%27%20fill=%27%23f3f4f6%27/%3E%3Crect%20x=%2712%27%20y=%2712%27%20width=%27376%27%20height=%27376%27%20rx=%2740%27%20fill=%27none%27%20stroke=%27%23d1d5db%27%20stroke-width=%276%27%20stroke-dasharray=%2714%2010%27/%3E%3Ctext%20x=%2750%25%27%20y=%2747%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2764%27%20font-weight=%27bold%27%20fill=%27%23c9ced6%27%20text-anchor=%27middle%27%3EBON%C3%9C%3C/text%3E%3Ctext%20x=%2750%25%27%20y=%2759%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2722%27%20fill=%27%23b3b9c2%27%20text-anchor=%27middle%27%3Eimagen%20no%20disponible%3C/text%3E%3C/svg%3E'">
+      <img src="${img}" class="w-full h-52 object-cover" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27400%27%20height=%27400%27%3E%3Crect%20width=%27400%27%20height=%27400%27%20rx=%2748%27%20fill=%27%23f3f4f6%27/%3E%3Crect%20x=%2712%27%20y=%2712%27%20width=%27376%27%20height=%27376%27%20rx=%2740%27%20fill=%27none%27%20stroke=%27%23d1d5db%27%20stroke-width=%276%27%20stroke-dasharray=%2714%2010%27/%3E%3Ctext%20x=%2750%25%27%20y=%2747%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2764%27%20font-weight=%27bold%27%20fill=%27%23c9ced6%27%20text-anchor=%27middle%27%3EBON%C3%9C%3C/text%3E%3Ctext%20x=%2750%25%27%20y=%2759%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2722%27%20fill=%27%23b3b9c2%27%20text-anchor=%27middle%27%3Eimagen%20no%20disponible%3C/text%3E%3C/svg%3E'">
       ${pdfBadge}
       ${giftBadge}
       <div class="absolute bottom-2 right-2 bg-black/70 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer hover:bg-[#facc15] transition z-10" data-share="${safeId}"><i class="fa-solid fa-share-alt text-white text-xs"></i></div>
@@ -7544,7 +7426,7 @@ document.addEventListener('dblclick', function(e) {
 // =====================================================================
 /* [FECHA-ENTREGA 2026-12-11] El cliente ve la FECHA REAL de entrega:
    «Comprando hoy: se envía en 48–72 horas y llega estimado entre X y Y».
-   Preparación 2-3 días hábiles (48-72 hrs) + entrega 2-7 días naturales desde la compra (tope legal de publicación: 15). */
+   Preparación 2-3 días hábiles (48-72 hrs) + transporte 5-11 días naturales. */
 let __fechaEntregaCache = null;
 function __sumaDiasHabiles(desde, dias) {
   const d = new Date(desde.getTime());
@@ -7563,8 +7445,8 @@ function fechaEntregaDatos() {
   const hoy = new Date();
   const envioMin = __sumaDiasHabiles(hoy, 2);
   const envioMax = __sumaDiasHabiles(hoy, 3);
-  const llegaMin = new Date(hoy.getTime() + 2 * 86400000); /* [ENTREGA 2026-12-24] 2-7 dias, pedido del dueno */
-  const llegaMax = new Date(hoy.getTime() + 7 * 86400000); /* nunca mas de 7; tope autorizado 15 */
+  const llegaMin = new Date(envioMax.getTime() + 5 * 86400000);
+  const llegaMax = new Date(envioMax.getTime() + 11 * 86400000);
   const __d1 = llegaMin.getDate(), __d2 = llegaMax.getDate(), __m1 = llegaMin.toLocaleDateString('es-MX', { month: 'short' }).replace(/\./g, '');
   const __m2 = llegaMax.toLocaleDateString('es-MX', { month: 'short' }).replace(/\./g, '');
   const __rango = (__m1 === __m2) ? (__d1 + '–' + __d2 + ' ' + __m2) : (__fmtDiaMes(llegaMin) + ' – ' + __fmtDiaMes(llegaMax));
@@ -7636,7 +7518,7 @@ window.openPP = async function(id) {
   if(window.__ppOrigen === 'home') window.__ppHomeScroll = window.scrollY || 0;
   const __psb = document.getElementById('pp-share-btn'); if(__psb) __psb.dataset.share = String(p.id); // [FIX-COMPARTIR 2026-11-13]
   window.history.pushState({}, '', `/producto/${p.id}`);
-  const mainImg = document.getElementById('pp-main-img'); try{__ppGaleria(p);}catch(e){} /* [GALERIA 2026-12-24] */
+  const mainImg = document.getElementById('pp-main-img');
   if(mainImg) mainImg.src = p.imagenes?.[0] || `data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27400%27%20height=%27400%27%3E%3Crect%20width=%27400%27%20height=%27400%27%20rx=%2748%27%20fill=%27%23f3f4f6%27/%3E%3Crect%20x=%2712%27%20y=%2712%27%20width=%27376%27%20height=%27376%27%20rx=%2740%27%20fill=%27none%27%20stroke=%27%23d1d5db%27%20stroke-width=%276%27%20stroke-dasharray=%2714%2010%27/%3E%3Ctext%20x=%2750%25%27%20y=%2747%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2764%27%20font-weight=%27bold%27%20fill=%27%23c9ced6%27%20text-anchor=%27middle%27%3EBON%C3%9C%3C/text%3E%3Ctext%20x=%2750%25%27%20y=%2759%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2722%27%20fill=%27%23b3b9c2%27%20text-anchor=%27middle%27%3Eimagen%20no%20disponible%3C/text%3E%3C/svg%3E`;
   document.getElementById('pp-title').innerHTML = escapeHtml(p.nombre);
   const proveedorMostrar = 'Bonü';
@@ -8164,7 +8046,7 @@ function renderNextBlock() {
      precio menor a $250 MXN
      (rango nuevo que pidió Alberto: costo $0.30 USD → $250 MXN, antes $120):
      los que trae el llenado FOREVERLAND del backend (tipo='ForeverLand', con
-     la fórmula del dueño: costo +100% de ganancia + envío real de CJ) y los
+     la fórmula interna del dueño) y los
      juguetes viejos del catálogo que ya cumplan. Los tipo='Flash' no se
      duplican aquí (ya salen en su slide, regla de la casa). */
   if(!slidersAdded.has('ForeverLand') && typeof createSlider === 'function') {
@@ -11491,8 +11373,7 @@ window.filtrarTempSp = function(tempId) { window.pintarSpGrid(tempId); };
    El botón amarillo "Fast Sales" del header abre esta sección SOLO los MIÉRCOLES
    (hora Ciudad de México). Estos productos viven FUERA del catálogo normal
    (prepararLista los separa) y SOLO se pueden comprar el miércoles: el backend
-   también rechaza el pedido fuera de ese día. Todo debajo de $700 MXN con la
-   fórmula del dueño (precio del producto + 100% de ganancia + costo de envío). */
+   también rechaza el pedido fuera de ese día. Todo debajo de $700 MXN con la fórmula interna del dueño. */
 window.fastSalesDiaCDMX = function() {
   try { return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',weekday:'short'}).format(new Date())); }
   catch(e) { return new Date(Date.now() - 6*3600*1000).getUTCDay(); }
@@ -14469,57 +14350,7 @@ console.log('%c✅ Bonü Marketplace v26.0 - ADMIN MEJORADO CON TODAS LAS FUNCIO
   }
   window.addEventListener('load', __bonuBooteoSeguro);
 })();
-/* [COMPRA-DIRECTA 2026-12-25] Los enlaces compartidos abren el producto AL INSTANTE:
-   ya no hay splash de 3 segundos ni recarga de la página con ?ref=compartido.
-   Si el producto todavía no está en el catálogo local, se lee SOLO ese producto
-   directo de la base de datos (una lectura) y se abre: el enlace compartido SIEMPRE
-   abre el producto correcto, aunque el catálogo completo tarde en cargar. */
-function handleProductUrl() {
-  /* [COMPRA-DIRECTA-2 2026-12-26] Ningún enlace compartido se cae: acepta la ruta
-     /producto/<id> y también ?p=<id> / ?pid=<id>, tolera slash final y % suelto en la
-     URL (antes un carácter raro rompía decodeURIComponent y el producto no abría). */
-  try {
-    let __pid = '';
-    const __m = window.location.pathname.match(/\/producto\/(.+)/);
-    if (__m && __m[1]) __pid = decodeURIComponent(__m[1]);
-    if (!__pid) {
-      const __qs = new URLSearchParams(window.location.search);
-      __pid = __qs.get('p') || __qs.get('pid') || '';
-    }
-    __pid = String(__pid).trim().replace(/\/+$/, '');
-    if (__pid) abrirProductoDesdeEnlace(__pid);
-  } catch (eURL) {
-    const __m2 = window.location.pathname.match(/\/producto\/([^\/]+)/);
-    if (__m2 && __m2[1]) abrirProductoDesdeEnlace(__m2[1]);
-  }
-}
-async function abrirProductoDesdeEnlace(productId) {
-  const __id = String(productId || '').trim();
-  if (!__id) return;
-  const __esta = () => productos.find(x => String(x.id) === __id) || (Array.isArray(window.__bonuFastSales) ? window.__bonuFastSales.find(x => String(x.id) === __id) : null);
-  let p = __esta();
-  if (p) { window.openPP(__id); return; }
-  try {
-    const snap = await getDoc(doc(db, 'productos', __id));
-    if (!snap.exists()) { toast('Producto no encontrado', 'err'); return; }
-    const o = Object.assign({}, snap.data(), { id: snap.id });
-    if (o.regalo === undefined) o.regalo = false;
-    const esAdminG = !!(typeof currentUser !== 'undefined' && currentUser && isAdmin);
-    if (o.pendienteAprobacion === true && !esAdminG) { toast('Producto no disponible por ahora', 'err'); return; }
-    if (!esAdminG && typeof temporadaEstaActiva === 'function' && !temporadaEstaActiva(o.temporada)) { toast('Producto no disponible por ahora', 'err'); return; }
-    p = o;
-    if (!__esta()) productos.push(o);
-  } catch (eDL) {
-    /* [COMPRA-DIRECTA 2026-12-25] si la lectura directa falla (red/cuota), usa la copia
-       local guardada del catálogo aunque sea vieja: el enlace abre su producto igual */
-    try {
-      const j = JSON.parse(localStorage.getItem('bonu_prod_cache_v1') || 'null');
-      const c = (j && Array.isArray(j.data)) ? j.data.find(x => String(x.id) === __id) : null;
-      if (c) { p = Object.assign({}, c, { id: c.id || __id }); if (!__esta()) productos.push(p); }
-    } catch (eCL) {}
-  }
-  if (p) window.openPP(__id); else toast('Producto no encontrado', 'err');
-}
+function handleProductUrl() { const path = window.location.pathname; const match = path.match(/\/producto\/(.+)/); if(match && match[1]) { const productId = match[1]; const urlParams = new URLSearchParams(window.location.search); if(urlParams.has('ref') && urlParams.get('ref') === 'compartido') { const splash = document.createElement('div'); splash.className = 'splash-screen'; splash.innerHTML = `<div class="logo">Bonü</div><div class="sub">Global Marketplace Enterprise</div><div class="timer">3</div><div class="text-sm mt-4">Redirigiendo...</div>`; document.body.appendChild(splash); let count = 3; const timer = setInterval(() => { count--; const timerDiv = splash.querySelector('.timer'); if(timerDiv) timerDiv.textContent = count; if(count <= 0) { clearInterval(timer); setTimeout(() => { splash.remove(); window.location.href = window.location.pathname; }, 100); } }, 1000); } else { const checkInterval = setInterval(() => { if(productos.length > 0) { clearInterval(checkInterval); const product = productos.find(p => String(p.id) === String(productId)); if(product) window.openPP(product.id); else toast('Producto no encontrado', 'err'); } }, 200); } } }
 document.getElementById('backToHomeBtn')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 document.getElementById('logo-home')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 document.getElementById('logo-home-product-page')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
