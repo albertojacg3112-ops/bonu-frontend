@@ -4795,9 +4795,8 @@ document.addEventListener('click', function(e) {
   if(btn) closeModal(btn.dataset.close);
 });
 function addImagenesPrevia(urls, container) { if(!container) return; container.innerHTML = ''; urls.forEach((url, idx) => { const div = document.createElement('div'); div.className = 'img-preview-item'; div.innerHTML = `<img src="${url}" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27400%27%20height=%27400%27%3E%3Crect%20width=%27400%27%20height=%27400%27%20rx=%2748%27%20fill=%27%23f3f4f6%27/%3E%3Crect%20x=%2712%27%20y=%2712%27%20width=%27376%27%20height=%27376%27%20rx=%2740%27%20fill=%27none%27%20stroke=%27%23d1d5db%27%20stroke-width=%276%27%20stroke-dasharray=%2714%2010%27/%3E%3Ctext%20x=%2750%25%27%20y=%2747%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2764%27%20font-weight=%27bold%27%20fill=%27%23c9ced6%27%20text-anchor=%27middle%27%3EBON%C3%9C%3C/text%3E%3Ctext%20x=%2750%25%27%20y=%2759%25%27%20font-family=%27system-ui,sans-serif%27%20font-size=%2722%27%20fill=%27%23b3b9c2%27%20text-anchor=%27middle%27%3Eimagen%20no%20disponible%3C/text%3E%3C/svg%3E'"><div class="img-remove" data-idx="${idx}">×</div>`; container.appendChild(div); }); container.querySelectorAll('.img-remove').forEach(btn => { btn.addEventListener('click', (e) => { const idx = parseInt(btn.dataset.idx); urls.splice(idx, 1); addImagenesPrevia(urls, container); }); }); }
-function showHomeAndHideOthers() { document.getElementById('home-content').style.display = 'block'; document.getElementById('product-page').classList.add('hidden'); document.getElementById('search-page').classList.add('hidden'); document.getElementById('main-header').style.display = ''; document.getElementById('backToHomeBtn').style.display = 'none'; if(relatedSliderInterval) { clearInterval(relatedSliderInterval); relatedSliderInterval = null; } for(let key in autoSliderIntervals) { clearInterval(autoSliderIntervals[key]); delete autoSliderIntervals[key]; } document.title = 'Bonü - Global Marketplace Enterprise'; window.history.pushState({}, '', '/'); }
+function showHomeAndHideOthers() { document.getElementById('home-content').style.display = 'block'; document.getElementById('product-page').classList.add('hidden'); document.getElementById('search-page').classList.add('hidden'); document.getElementById('main-header').style.display = ''; document.getElementById('backToHomeBtn').style.display = 'none'; if(relatedSliderInterval) { clearInterval(relatedSliderInterval); relatedSliderInterval = null; } for(let key in autoSliderIntervals) { clearInterval(autoSliderIntervals[key]); delete autoSliderIntervals[key]; } document.title = 'Bonü - Global Marketplace Enterprise'; /* [FIX-URL-PRODUCTO] no cambiar la URL si es una ruta de producto */ if (!/^\/producto\//.test(window.location.pathname)) { window.history.pushState({}, '', '/'); } }
 function showBackToHomeBtn() { const btn = document.getElementById('backToHomeBtn'); if(btn) btn.style.display = 'flex'; }
-
 // =====================================================================
 // FUNCIÓN PARA CAMBIAR PESTAÑAS ADMIN - CORREGIDA
 // =====================================================================
@@ -5729,8 +5728,16 @@ window.__HERO_RESERVA = {
   "imgmxj6pwmvppmc5de": "/hero-local/n7.jpg?v=1",
   "imgmxj6qa9qfn8cj20": "/hero-local/n8.jpg?v=1",
   "imgmxj6qvnw3sxssr5": "/hero-local/n9.jpg?v=1",
-  "imgmxj6r8vqpet4tiq": "/hero-local/n10.jpg?v=1"
-}; /* [HERO-RESERVA-DATA v9.7] /hero-reserva/ = set 5-dic (ya en el hosting).
+  "imgmxj6r8vqpet4tiq": "/hero-local/n10.jpg?v=1",
+  /* [FIX-ONRENDER] URLs viejas de Render → copias locales */
+  "https://bonu-backend.onrender.com/img-db/imgmyahfrbxqelzih8.jpg": "/hero-local/n1.jpg?v=1",
+  "https://bonu-backend.onrender.com/img-db/imgmyahgxjdn3fr5jx.jpg": "/hero-local/n2.jpg?v=1",
+  "https://bonu-backend.onrender.com/img-db/imgmyahhzzvlhf0d9p.jpg": "/hero-local/n3.jpg?v=1",
+  "https://bonu-backend.onrender.com/img-db/imgmyahj1zlutmi37z.jpg": "/hero-local/n4.jpg?v=1",
+  "https://bonu-backend.onrender.com/img-db/imgmyahlyj8mtmlkh3.jpg": "/hero-local/n5.jpg?v=1",
+  "https://bonu-backend.onrender.com/img-db/imgmyahpighhkdzbdg.jpg": "/hero-local/n6.jpg?v=1"
+};
+/* [HERO-RESERVA-DATA v9.7] /hero-reserva/ = set 5-dic (ya en el hosting).
    /hero-local/ = set nuevo 10 slides actuales (subir carpeta). */
 window.__HERO_LOCAL_SET = [
   "/hero-local/n1.jpg?v=1",
@@ -7508,8 +7515,15 @@ window.openPP = async function(id) {
       p = pfs;
     }
   }
-  if(!p) return;
-  ppProduct = p;
+  /* [FIX-OPENPP-BACKEND] si no está en la lista local, pedirlo al backend */
+  if (!p) {
+    try {
+      const r = await fetch('https://bonu-backend.alberto-jacg3112.workers.dev/api/products/' + encodeURIComponent(id));
+      const j = await r.json();
+      if (j && j.success && j.producto) p = j.producto;
+    } catch (e) {}
+  }
+  if(!p) { toast('Producto no encontrado', 'warn'); return; }  ppProduct = p;
   ppQty = 1;
   /* [VOLVER-FUNCIONA 2026-12-11] recuerda de dónde vino el cliente (categoría o inicio) y su scroll */
   const __spAbierta = document.getElementById('search-page');
@@ -14350,8 +14364,43 @@ console.log('%c✅ Bonü Marketplace v26.0 - ADMIN MEJORADO CON TODAS LAS FUNCIO
   }
   window.addEventListener('load', __bonuBooteoSeguro);
 })();
-function handleProductUrl() { const path = window.location.pathname; const match = path.match(/\/producto\/(.+)/); if(match && match[1]) { const productId = match[1]; const urlParams = new URLSearchParams(window.location.search); if(urlParams.has('ref') && urlParams.get('ref') === 'compartido') { const splash = document.createElement('div'); splash.className = 'splash-screen'; splash.innerHTML = `<div class="logo">Bonü</div><div class="sub">Global Marketplace Enterprise</div><div class="timer">3</div><div class="text-sm mt-4">Redirigiendo...</div>`; document.body.appendChild(splash); let count = 3; const timer = setInterval(() => { count--; const timerDiv = splash.querySelector('.timer'); if(timerDiv) timerDiv.textContent = count; if(count <= 0) { clearInterval(timer); setTimeout(() => { splash.remove(); window.location.href = window.location.pathname; }, 100); } }, 1000); } else { const checkInterval = setInterval(() => { if(productos.length > 0) { clearInterval(checkInterval); const product = productos.find(p => String(p.id) === String(productId)); if(product) window.openPP(product.id); else toast('Producto no encontrado', 'err'); } }, 200); } } }
-document.getElementById('backToHomeBtn')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+function handleProductUrl() {
+  const path = window.location.pathname;
+  const match = path.match(/\/producto\/(.+)/);
+  if (!match || !match[1]) return;
+  const productId = match[1];
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has('ref') && urlParams.get('ref') === 'compartido') {
+    const splash = document.createElement('div');
+    splash.className = 'splash-screen';
+    splash.innerHTML = `<div class="logo">Bonü</div><div class="sub">Global Marketplace Enterprise</div><div class="timer">3</div><div class="text-sm mt-4">Redirigiendo...</div>`;
+    document.body.appendChild(splash);
+    let count = 3;
+    const timer = setInterval(() => {
+      count--;
+      const timerDiv = splash.querySelector('.timer');
+      if (timerDiv) timerDiv.textContent = count;
+      if (count <= 0) {
+        clearInterval(timer);
+        setTimeout(() => {
+          splash.remove();
+          window.location.href = window.location.pathname;
+        }, 100);
+      }
+    }, 1000);
+    return;
+  }
+    /* [DEEPLINK-FIX 2026-12-31] no exige la lista: si no llega en 3s abre directo (openPP ya pide al Worker) */
+  let __dpIntentos = 0;
+  const checkInterval = setInterval(() => {
+    __dpIntentos++;
+    const product = productos.find(p => String(p.id) === String(productId));
+    if (product || __dpIntentos >= 10) {
+      clearInterval(checkInterval);
+      window.openPP(product ? product.id : productId);
+    }
+  }, 300);
+}document.getElementById('backToHomeBtn')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 document.getElementById('logo-home')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 document.getElementById('logo-home-product-page')?.addEventListener('click', () => { showHomeAndHideOthers(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 /* [VOLVER-FUNCIONA 2026-12-11] El botón Volver de la ficha del producto YA FUNCIONA:
